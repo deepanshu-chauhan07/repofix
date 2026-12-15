@@ -1,0 +1,3 @@
+kind: unreproducible
+issue_number: 24
+note: "A request to change tax policy, not a bug. The code applies the configured 10% rate correctly; changing the rate is a business decision for a person, not a fix."

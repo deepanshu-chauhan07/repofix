@@ -1,0 +1,32 @@
+[
+  {
+    "tool_calls": [
+      {
+        "name": "edit_file",
+        "arguments": {
+          "path": "shop/cart.py",
+          "old": "            if not line.is_bundle:\n",
+          "new": "            # Bundle lines get the bundle discount instead of their own promotion.\n            if not line.is_bundle:\n"
+        }
+      }
+    ]
+  },
+  {
+    "tool_calls": [
+      {
+        "name": "run_tests",
+        "arguments": {}
+      }
+    ]
+  },
+  {
+    "tool_calls": [
+      {
+        "name": "finish",
+        "arguments": {
+          "summary": "Explain in Cart.total why bundle lines skip their own promotion."
+        }
+      }
+    ]
+  }
+]

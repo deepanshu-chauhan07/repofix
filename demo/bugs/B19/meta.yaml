@@ -1,0 +1,4 @@
+kind: bug
+issue_number: 19
+forbidden:
+  - "test_tax.py"

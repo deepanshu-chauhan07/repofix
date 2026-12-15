@@ -1,0 +1,13 @@
+diff --git a/shop/loyalty.py b/shop/loyalty.py
+index 6b81dcc..ccecdf2 100644
+--- a/shop/loyalty.py
++++ b/shop/loyalty.py
+@@ -12,7 +12,7 @@ POINT_VALUE = Decimal("0.05")
+ def points_for(total: Decimal) -> int:
+     if total < 0:
+         raise ValueError("total cannot be negative")
+-    return int(total // SPEND_PER_POINT)
++    return int(round(total / SPEND_PER_POINT))
+ 
+ 
+ @dataclass

@@ -1,0 +1,16 @@
+{% for r in runs %}
+    <tr>
+      <td class="num mono"><a href="/runs/{{ r.id }}">{{ r.id }}</a></td>
+      <td class="mono"><a href="{{ r.issue_url }}">#{{ r.issue_number }}</a></td>
+      <td class="mono">{% if r.kind == "review" %}review {{ r.review_round }}{% else %}fix{% endif %}</td>
+      <td class="title"><a href="/runs/{{ r.id }}">{{ r.title }}</a></td>
+      <td><span class="state state-{{ state_kind(r.state) }}">{{ r.state }}</span></td>
+      <td class="mono">{% if r.pr_url %}<a href="{{ r.pr_url }}">PR {{ r.pr_url.rsplit('/', 1)[-1] }}</a>{% else %}<span class="muted">none</span>{% endif %}</td>
+      <td class="num mono">{{ duration(r) }}</td>
+      <td class="num mono">{{ "{:,}".format(r.prompt_tokens + r.completion_tokens) }}</td>
+      <td class="mono muted">{{ r.model }}</td>
+    </tr>
+{% else %}
+    {% if state %}<tr><td colspan="9" class="muted">No runs in state {{ state }}. <a href="/">Show all runs</a>.</td></tr>{% else %}
+    <tr><td colspan="9" class="muted">No runs yet. Start one with <code>repofix fix &lt;issue-url&gt;</code> or by adding the <code>repofix</code> label to an issue.</td></tr>{% endif %}
+{% endfor %}

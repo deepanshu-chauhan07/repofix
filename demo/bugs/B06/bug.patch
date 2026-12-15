@@ -1,0 +1,13 @@
+diff --git a/shop/shipping.py b/shop/shipping.py
+index 2cd7e04..0f483de 100644
+--- a/shop/shipping.py
++++ b/shop/shipping.py
+@@ -17,7 +17,7 @@ def shipping_cost(weight_kg: Decimal, order_total: Decimal) -> Decimal:
+         raise ValueError("weight must be positive")
+     if order_total >= FREE_SHIPPING_THRESHOLD:
+         return Decimal("0.00")
+-    for max_kg, price in RATES:
++    for max_kg, price in sorted(RATES, reverse=True):
+         if weight_kg <= max_kg:
+             return price
+     raise ValueError("parcels over 20 kg need a freight quote")

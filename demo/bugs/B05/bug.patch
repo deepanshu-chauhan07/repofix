@@ -1,0 +1,23 @@
+diff --git a/shop/reports.py b/shop/reports.py
+index 370a1fd..1c522d8 100644
+--- a/shop/reports.py
++++ b/shop/reports.py
+@@ -3,7 +3,6 @@
+ from collections import defaultdict
+ from datetime import date
+ from decimal import Decimal
+-from zoneinfo import ZoneInfo
+ 
+ from shop.orders import Order
+ 
+@@ -20,9 +19,8 @@ def top_products(orders: list[Order], n: int = 3) -> list[str]:
+ 
+ 
+ def daily_sales(orders: list[Order], tz: str = STORE_TIMEZONE) -> dict[date, Decimal]:
+-    zone = ZoneInfo(tz)
+     totals: dict[date, Decimal] = defaultdict(lambda: Decimal("0"))
+     for o in orders:
+-        day = o.created_at.astimezone(zone).date()
++        day = o.created_at.date()
+         totals[day] += o.total
+     return dict(sorted(totals.items()))

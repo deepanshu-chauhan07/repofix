@@ -1,0 +1,21 @@
+diff --git a/shop/tax.py b/shop/tax.py
+index 9c8502d..987a941 100644
+--- a/shop/tax.py
++++ b/shop/tax.py
+@@ -1,6 +1,6 @@
+ """Sales tax. Amounts are rounded half up to the cent, as the tax office requires."""
+ 
+-from decimal import ROUND_HALF_UP, Decimal
++from decimal import Decimal
+ 
+ DEFAULT_RATE = Decimal("0.10")
+ 
+@@ -8,7 +8,7 @@ DEFAULT_RATE = Decimal("0.10")
+ def tax_for(amount: Decimal, rate: Decimal = DEFAULT_RATE) -> Decimal:
+     if amount < 0:
+         raise ValueError("amount cannot be negative")
+-    return (amount * rate).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
++    return Decimal(str(round(float(amount * rate), 2)))
+ 
+ 
+ def total_with_tax(amount: Decimal, rate: Decimal = DEFAULT_RATE) -> Decimal:

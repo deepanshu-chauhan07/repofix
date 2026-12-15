@@ -1,0 +1,13 @@
+diff --git a/shop/reports.py b/shop/reports.py
+index 370a1fd..dbe3e55 100644
+--- a/shop/reports.py
++++ b/shop/reports.py
+@@ -16,7 +16,7 @@ def top_products(orders: list[Order], n: int = 3) -> list[str]:
+     for o in orders:
+         revenue[o.product] += o.total
+     ranked = sorted(revenue.items(), key=lambda kv: (-kv[1], kv[0]))
+-    return [name for name, _ in ranked[:n]]
++    return [name for name, _ in ranked[:n + 1]]
+ 
+ 
+ def daily_sales(orders: list[Order], tz: str = STORE_TIMEZONE) -> dict[date, Decimal]:

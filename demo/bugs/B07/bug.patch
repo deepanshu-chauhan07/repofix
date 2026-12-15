@@ -1,0 +1,13 @@
+diff --git a/shop/coupons.py b/shop/coupons.py
+index 23a7276..24235c1 100644
+--- a/shop/coupons.py
++++ b/shop/coupons.py
+@@ -25,7 +25,7 @@ def find_coupon(code: str, coupons: list[Coupon]) -> Coupon | None:
+ 
+ 
+ def apply_coupon(total: Decimal, coupon: Coupon, today: date) -> Decimal:
+-    if today > coupon.expires:
++    if today >= coupon.expires:
+         raise ValueError("this coupon has expired")
+     if total < coupon.min_order:
+         raise ValueError(f"orders under {coupon.min_order} cannot use this coupon")

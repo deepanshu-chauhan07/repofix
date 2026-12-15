@@ -1,0 +1,13 @@
+diff --git a/shop/money.py b/shop/money.py
+index 3f8deb0..bb1a7d4 100644
+--- a/shop/money.py
++++ b/shop/money.py
+@@ -16,6 +16,5 @@ def split_payment(total: Decimal, parts: int) -> list[Decimal]:
+     """Split a total into `parts` amounts that add up exactly; earlier parts take the extra cents."""
+     if parts < 1:
+         raise ValueError("parts must be at least 1")
+-    cents = int((total * 100).to_integral_value(rounding=ROUND_HALF_UP))
+-    base, extra = divmod(cents, parts)
+-    return [(Decimal(base + (1 if i < extra else 0)) / 100).quantize(CENT) for i in range(parts)]
++    share = (total / parts).quantize(CENT, rounding=ROUND_HALF_UP)
++    return [share] * parts

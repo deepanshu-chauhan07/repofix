@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Runs</h1>
+<p class="summary">
+  <a href="/"{% if not state %} aria-current="true"{% endif %}>{{ total }} run{{ "" if total == 1 else "s" }}</a>
+  {% for s, label, n in counts %} · <a href="/?state={{ s }}"{% if state == s %} aria-current="true"{% endif %}>{{ n }} {{ label }}</a>{% endfor %}
+  {% if state %} · showing <span class="mono">{{ state }}</span>, <a href="/">all</a>{% endif %}
+</p>
+<table class="grid">
+  <thead><tr>
+    <th class="num">Run</th><th>Issue</th><th>Type</th><th>Title</th><th>State</th><th>PR</th>
+    <th class="num">Duration</th><th class="num">Tokens</th><th>Model</th>
+  </tr></thead>
+  <tbody id="live" data-stream="/stream" data-partial="/?partial=1{% if state %}&amp;state={{ state|urlencode }}{% endif %}">{% include "_runs_rows.html" %}</tbody>
+</table>
+{% endblock %}

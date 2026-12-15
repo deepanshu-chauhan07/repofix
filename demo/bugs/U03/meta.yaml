@@ -1,0 +1,3 @@
+kind: unreproducible
+issue_number: 25
+note: "Works as designed. The reported total is correct: the Mug has a 20% promotion and the Tea a 10% promotion, so 25.00 becomes 20.50."

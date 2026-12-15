@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Policy · RepoFix{% endblock %}
+{% block main %}
+<h1>Policy</h1>
+<p class="muted">The <code>.repofix.yml</code> each repo's newest run used. RepoFix reads it from the default branch
+at the start of every run and enforces it in code.</p>
+{% if not repos %}
+<p class="muted">{% if has_runs %}No run has loaded a policy yet.{% else %}No runs yet.{% endif %}</p>
+{% endif %}
+{% for r in repos %}
+<section>
+  <h2 class="mono">{{ r.repo }}</h2>
+  <p>Source: {{ r.view.source }} (<a href="/runs/{{ r.run_id }}">run #{{ r.run_id }}</a>)</p>
+  {% if r.view.error is not none %}
+  <p class="state state-critical">Invalid: {{ r.view.error }}</p>
+  {% else %}{% with rows = r.view.rows %}{% include "_policy_table.html" %}{% endwith %}{% endif %}
+</section>
+{% endfor %}
+<section>
+  <h2>Defaults</h2>
+  <p class="muted">Used when a repo has no <code>.repofix.yml</code>. Add .repofix.yml to a repo's default branch to
+  change these. Check it with <code>repofix policy</code>.</p>
+  {% with rows = defaults %}{% include "_policy_table.html" %}{% endwith %}
+</section>
+{% endblock %}

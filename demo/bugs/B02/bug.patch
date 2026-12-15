@@ -1,0 +1,28 @@
+diff --git a/shop/export.py b/shop/export.py
+index c676ed1..bd47c8c 100644
+--- a/shop/export.py
++++ b/shop/export.py
+@@ -1,7 +1,5 @@
+ """CSV export of orders for the finance team's spreadsheet."""
+ 
+-import csv
+-import io
+ import json
+ 
+ from shop.orders import Order
+@@ -10,12 +8,10 @@ HEADER = ["order_id", "product", "qty", "total"]
+ 
+ 
+ def orders_to_csv(orders: list[Order]) -> str:
+-    buf = io.StringIO()
+-    writer = csv.writer(buf, lineterminator="\n")
+-    writer.writerow(HEADER)
++    rows = [",".join(HEADER)]
+     for o in orders:
+-        writer.writerow([o.order_id, o.product, o.qty, f"{o.total:.2f}"])
+-    return buf.getvalue()
++        rows.append(",".join([o.order_id, o.product, str(o.qty), f"{o.total:.2f}"]))
++    return "\n".join(rows) + "\n"
+ 
+ 
+ def orders_to_json(orders: list[Order]) -> str:

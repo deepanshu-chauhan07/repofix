@@ -1,0 +1,12 @@
+diff --git a/shop/cart.py b/shop/cart.py
+index 1b94fa5..ba620ba 100644
+--- a/shop/cart.py
++++ b/shop/cart.py
+@@ -54,6 +54,5 @@ class Cart:
+     def total(self) -> Decimal:
+         total = self.subtotal()
+         for line in self.lines:
+-            if not line.is_bundle:
+-                total -= line.discount()
++            total -= line.discount()
+         return total - self.bundle_discount()

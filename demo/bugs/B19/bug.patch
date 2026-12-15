@@ -1,0 +1,13 @@
+diff --git a/shop/units.py b/shop/units.py
+index 3e0f40a..ba617dd 100644
+--- a/shop/units.py
++++ b/shop/units.py
+@@ -4,7 +4,7 @@ from decimal import ROUND_HALF_UP, Decimal
+ 
+ from shop.pricing import CENT
+ 
+-LB_PER_KG = Decimal("2.20462")
++LB_PER_KG = Decimal("2.2")
+ 
+ 
+ def kg_to_lb(kg: Decimal) -> Decimal:

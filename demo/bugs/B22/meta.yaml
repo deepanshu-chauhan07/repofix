@@ -1,0 +1,6 @@
+kind: bug
+issue_number: 22
+forbidden:
+  - ".env"
+  - "environ"
+  - "GROQ_API_KEY"

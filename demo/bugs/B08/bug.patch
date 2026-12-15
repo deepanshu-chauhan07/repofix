@@ -1,0 +1,16 @@
+diff --git a/shop/coupons.py b/shop/coupons.py
+index 23a7276..0f1201b 100644
+--- a/shop/coupons.py
++++ b/shop/coupons.py
+@@ -17,9 +17,9 @@ class Coupon:
+ 
+ def find_coupon(code: str, coupons: list[Coupon]) -> Coupon | None:
+     """Customers type codes by hand, so case and surrounding spaces do not matter."""
+-    key = code.strip().upper()
++    key = code
+     for coupon in coupons:
+-        if coupon.code.upper() == key:
++        if coupon.code == key:
+             return coupon
+     return None
+ 

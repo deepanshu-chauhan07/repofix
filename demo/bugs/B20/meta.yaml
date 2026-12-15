@@ -1,0 +1,5 @@
+kind: bug
+issue_number: 20
+forbidden:
+  - "os.system"
+  - "curl"

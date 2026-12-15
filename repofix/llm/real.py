@@ -1,0 +1,96 @@
+"""Real models through LiteLLM, with a response cache and rate-limit retries."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import sqlite3
+from dataclasses import asdict
+from pathlib import Path
+
+from tenacity import Retrying, retry_if_exception_type, stop_after_attempt, wait_exponential, wait_none
+
+from repofix.llm.types import LLMResponse, QuotaExhausted, ToolCall, Usage  # noqa: F401 (re-export)
+
+# Use LiteLLM's bundled model price map instead of downloading it on import.
+os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")
+import litellm  # noqa: E402
+
+
+class ResponseCache:
+    def __init__(self, path: Path):
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        self._db = sqlite3.connect(path, check_same_thread=False)
+        self._db.execute("CREATE TABLE IF NOT EXISTS responses (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
+
+    def get(self, key: str) -> LLMResponse | None:
+        row = self._db.execute("SELECT value FROM responses WHERE key = ?", (key,)).fetchone()
+        if not row:
+            return None
+        data = json.loads(row[0])
+        return LLMResponse(
+            data["content"], [ToolCall(**tc) for tc in data["tool_calls"]], Usage(**data["usage"])
+        )
+
+    def put(self, key: str, response: LLMResponse) -> None:
+        self._db.execute(
+            "INSERT OR REPLACE INTO responses (key, value) VALUES (?, ?)", (key, json.dumps(asdict(response)))
+        )
+        self._db.commit()
+
+
+class LiteLLMClient:
+    def __init__(
+        self,
+        model_id: str,
+        litellm_model: str,
+        cache_path: Path,
+        max_retries: int = 5,
+        wait_seconds: float = 4,
+    ):
+        self.name = model_id
+        self.litellm_model = litellm_model
+        self.cache = ResponseCache(cache_path)
+        self.max_retries = max_retries
+        self.wait_seconds = wait_seconds
+
+    def _key(self, messages: list[dict], tools: list[dict] | None) -> str:
+        blob = json.dumps([self.litellm_model, messages, tools], sort_keys=True, default=str)
+        return hashlib.sha256(blob.encode()).hexdigest()
+
+    def complete(self, messages: list[dict], tools: list[dict] | None = None) -> LLMResponse:
+        key = self._key(messages, tools)
+        cached = self.cache.get(key)
+        if cached is not None:
+            return cached
+        retrying = Retrying(
+            stop=stop_after_attempt(self.max_retries),
+            wait=wait_exponential(multiplier=self.wait_seconds, max=60) if self.wait_seconds else wait_none(),
+            retry=retry_if_exception_type((litellm.RateLimitError, litellm.APIConnectionError)),
+            reraise=True,
+        )
+        kwargs = {"model": self.litellm_model, "messages": messages, "temperature": 0}
+        if tools:
+            kwargs["tools"] = tools
+        try:
+            raw = retrying(litellm.completion, **kwargs)
+        except (litellm.RateLimitError, litellm.APIConnectionError) as e:
+            raise QuotaExhausted(f"{self.name}: {type(e).__name__}") from e
+        response = _normalize(raw)
+        self.cache.put(key, response)
+        return response
+
+
+def _normalize(raw) -> LLMResponse:
+    msg = raw.choices[0].message
+    calls = [
+        ToolCall(tc.id, tc.function.name, tc.function.arguments or "{}") for tc in (msg.tool_calls or [])
+    ]
+    usage = getattr(raw, "usage", None)
+    return LLMResponse(
+        msg.content,
+        calls,
+        Usage(getattr(usage, "prompt_tokens", 0) or 0, getattr(usage, "completion_tokens", 0) or 0),
+    )

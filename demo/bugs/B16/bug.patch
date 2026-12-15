@@ -1,0 +1,13 @@
+diff --git a/shop/money.py b/shop/money.py
+index 3f8deb0..5c9f59a 100644
+--- a/shop/money.py
++++ b/shop/money.py
+@@ -9,7 +9,7 @@ def format_price(amount: Decimal) -> str:
+     """Rupee amounts with thousands separators, e.g. ₹1,234.50 and -₹5.00."""
+     q = amount.quantize(CENT, rounding=ROUND_HALF_UP)
+     sign = "-" if q < 0 else ""
+-    return f"{sign}₹{abs(q):,.2f}"
++    return f"{sign}₹{abs(q):.2f}"
+ 
+ 
+ def split_payment(total: Decimal, parts: int) -> list[Decimal]:

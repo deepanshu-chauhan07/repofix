@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Jobs · RepoFix{% endblock %}
+{% block main %}
+<h1>Jobs</h1>
+<p class="muted">Work created by GitHub App webhooks. One job runs at a time.</p>
+<table class="grid">
+  <thead><tr><th class="num">Job</th><th>Kind</th><th>Target</th><th>State</th><th>Run</th><th>Detail</th><th>Created (UTC)</th></tr></thead>
+  <tbody>
+  {% for j in jobs %}
+    <tr>
+      <td class="num mono">{{ j.id }}</td>
+      <td class="mono">{{ j.kind }}</td>
+      <td class="mono">{{ j.repo }}{{ "#" if j.kind == "fix" else " PR " }}{{ j.number }}</td>
+      <td class="mono">{{ j.state }}</td>
+      <td class="mono">{% if j.run_id %}<a href="/runs/{{ j.run_id }}">{{ j.run_id }}</a>{% else %}<span class="muted">none</span>{% endif %}</td>
+      <td>{{ j.detail }}</td>
+      <td class="mono">{{ j.created_at[:19] | replace("T", " ") }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="7" class="muted">No jobs yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<h2>Webhook deliveries</h2>
+<table class="grid">
+  <thead><tr><th>Delivery</th><th>Event</th><th>Outcome</th><th>Received (UTC)</th></tr></thead>
+  <tbody>
+  {% for d in deliveries %}
+    <tr>
+      <td class="mono">{{ d.id }}</td><td class="mono">{{ d.event }}</td><td class="mono">{{ d.outcome }}</td>
+      <td class="mono">{{ d.received_at[:19] | replace("T", " ") }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="4" class="muted">No webhook deliveries yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

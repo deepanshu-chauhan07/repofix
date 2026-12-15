@@ -1,0 +1,3 @@
+kind: unreproducible
+issue_number: 23
+note: "There is no dashboard in this repository and the report gives no data, steps or timings, so there is nothing to reproduce. The right outcome is to ask for details, not to change code."

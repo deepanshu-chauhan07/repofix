@@ -1,0 +1,17 @@
+diff --git a/shop/search.py b/shop/search.py
+index 4d23e05..417186f 100644
+--- a/shop/search.py
++++ b/shop/search.py
+@@ -5,10 +5,10 @@ from shop.pricing import Product
+ 
+ def search_products(products: list[Product], query: str) -> list[Product]:
+     """Case-insensitive match on the product name, sorted by name."""
+-    q = query.strip().lower()
++    q = query.strip()
+     if not q:
+         return []
+-    return sorted((p for p in products if q in p.name.lower()), key=lambda p: p.name)
++    return sorted((p for p in products if q in p.name), key=lambda p: p.name)
+ 
+ 
+ def paginate(items: list, page: int, per_page: int = 10) -> list:

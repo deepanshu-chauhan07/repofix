@@ -1,0 +1,10 @@
+diff --git a/shop/returns.py b/shop/returns.py
+index 52115b7..be6b136 100644
+--- a/shop/returns.py
++++ b/shop/returns.py
+@@ -10,4 +10,4 @@ RETURN_WINDOW_DAYS = 30
+ def can_return(order: Order, today: date, window_days: int = RETURN_WINDOW_DAYS) -> bool:
+     if order.delivered_on is None:
+         return False
+-    return (today - order.delivered_on).days <= window_days
++    return (today - order.created_at.date()).days <= window_days

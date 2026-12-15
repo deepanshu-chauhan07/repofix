@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Run {{ run.id }} · RepoFix{% endblock %}
+{% block main %}
+<p class="crumbs"><a href="/">Runs</a> / {{ run.id }}</p>
+<h1><span class="mono">#{{ run.issue_number }}</span> {{ run.title }}</h1>
+<div id="live" data-stream="/runs/{{ run.id }}/stream" data-partial="/runs/{{ run.id }}/live">
+{% include "_run_live.html" %}
+</div>
+{% endblock %}

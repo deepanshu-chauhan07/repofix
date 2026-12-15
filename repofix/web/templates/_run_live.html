@@ -1,0 +1,108 @@
+<p class="runhead"><span class="state state-{{ state_kind(run.state) }}">{{ run.state }}</span>
+  · {% if run.kind == "review" %}review round {{ run.review_round }}{% else %}fix{% endif %}
+  · <span class="mono">{{ run.model }}</span> · <span class="mono">{{ duration(run) }}</span>
+  · {% if run.pr_url %}<a class="mono" href="{{ run.pr_url }}">PR {{ run.pr_url.rsplit('/', 1)[-1] }}</a>{% else %}<span class="muted">no PR</span>{% endif %}
+  {% if run.reason and run.state in ("NEEDS_HUMAN", "FAILED") %}<br><span class="muted">{{ run.reason }}</span>{% endif %}</p>
+<dl class="facts">
+  <div><dt>Type</dt><dd>{% if run.kind == "review" %}review round {{ run.review_round }} of <a href="/runs/{{ run.parent_run_id }}">run #{{ run.parent_run_id }}</a>{% else %}fix{% endif %}</dd></div>
+  <div><dt>State</dt><dd><span class="state state-{{ state_kind(run.state) }}">{{ run.state }}</span></dd></div>
+  <div><dt>Reason</dt><dd>{{ run.reason or "" }}</dd></div>
+  <div><dt>Repo</dt><dd class="mono"><a href="{{ run.issue_url }}">{{ run.repo }}</a></dd></div>
+  <div><dt>Base</dt><dd class="mono">{{ (run.base_sha or "")[:10] }}</dd></div>
+  <div><dt>Model</dt><dd class="mono">{{ run.model }}</dd></div>
+  <div><dt>Tokens</dt><dd class="mono">{{ "{:,}".format(run.prompt_tokens + run.completion_tokens) }}</dd></div>
+  <div><dt>Duration</dt><dd class="mono">{{ duration(run) }}</dd></div>
+  <div><dt>Pull request</dt><dd class="mono">{% if run.pr_url %}<a href="{{ run.pr_url }}">{{ run.pr_url }}</a>{% else %}none{% endif %}</dd></div>
+</dl>
+
+{% if reviews %}
+<section>
+  <h2>Review rounds</h2>
+  <table class="grid">
+    <thead><tr><th class="num">Round</th><th class="num">Run</th><th>State</th><th>Started (UTC)</th></tr></thead>
+    <tbody>
+    {% for r in reviews %}
+      <tr>
+        <td class="num mono">{{ r.review_round }}</td>
+        <td class="num mono"><a href="/runs/{{ r.id }}">{{ r.id }}</a></td>
+        <td><span class="state state-{{ state_kind(r.state) }}">{{ r.state }}</span></td>
+        <td class="mono">{{ r.started_at[:19].replace("T", " ") }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
+<section>
+  <h2>Timeline</h2>
+  <table class="grid">
+    <thead><tr><th>Time (UTC)</th><th>State</th><th>Detail</th></tr></thead>
+    <tbody>
+    {% for e in events %}
+      <tr><td class="mono">{{ e.ts[11:19] }}</td><td class="mono">{{ e.state }}</td><td>{{ e.detail }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Proof gate</h2>
+  {% if proof %}
+  <table class="grid">
+    <thead><tr><th>Check</th><th>Result</th><th>Detail</th></tr></thead>
+    <tbody>
+    {% for c in proof %}
+      <tr>
+        <td class="mono">{{ c.name }}</td>
+        <td><span class="state state-{{ 'good' if c.passed else 'critical' }}">{{ "passed" if c.passed else "failed" }}</span></td>
+        <td>{{ c.detail }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="muted">The proof gate did not run.</p>{% endif %}
+</section>
+
+<section>
+  <h2>Change</h2>
+  {% if diff %}
+  <pre class="diff">{% for cls, line in diff %}<span class="{{ cls }}">{{ line }}</span>
+{% endfor %}</pre>
+  {% else %}<p class="muted">No change was produced.</p>{% endif %}
+</section>
+
+<section>
+  <h2>Policy</h2>
+  {% if policy %}
+  <p>Source: {{ policy.source }}</p>
+  {% if policy.error is not none %}<p class="state state-critical">Invalid: {{ policy.error }}</p>
+  {% else %}{% with rows = policy.rows %}{% include "_policy_table.html" %}{% endwith %}{% endif %}
+  {% else %}<p class="muted">No policy was loaded for this run.</p>{% endif %}
+</section>
+
+<section>
+  <h2>Sandbox log</h2>
+  {% if run.log %}<pre class="log">{{ run.log }}</pre>{% else %}<p class="muted">No sandbox log.</p>{% endif %}
+</section>
+
+<section>
+  <h2>Agent steps <span class="muted">({{ steps | length }})</span></h2>
+  {% if steps %}
+  <table class="grid steps">
+    <thead><tr><th class="num">#</th><th>Phase</th><th>Tool</th><th>Arguments</th><th>Result</th><th class="num">Tokens</th></tr></thead>
+    <tbody>
+    {% for s in steps %}
+      <tr>
+        <td class="num mono">{{ loop.index }}</td>
+        <td class="mono">{{ s.phase }}</td>
+        <td class="mono">{{ s.tool }}</td>
+        <td class="mono args">{{ s.args | tojson }}</td>
+        <td><details><summary class="mono">{{ s.result.splitlines()[0][:90] if s.result else "" }}</summary><pre>{{ s.result }}</pre></details></td>
+        <td class="num mono">{{ s.tokens or "" }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="muted">No agent steps recorded.</p>{% endif %}
+</section>

@@ -1,0 +1,13 @@
+diff --git a/shop/cart.py b/shop/cart.py
+index 1b94fa5..f55e226 100644
+--- a/shop/cart.py
++++ b/shop/cart.py
+@@ -42,7 +42,7 @@ class Cart:
+ 
+     def item_count(self) -> int:
+         """Number of items, counting quantities (shown on the cart badge)."""
+-        return sum(line.qty for line in self.lines)
++        return len(self.lines)
+ 
+     def subtotal(self) -> Decimal:
+         return sum((line.amount for line in self.lines), Decimal("0"))

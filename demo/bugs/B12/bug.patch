@@ -1,0 +1,13 @@
+diff --git a/shop/customers.py b/shop/customers.py
+index bad590c..1e1e37e 100644
+--- a/shop/customers.py
++++ b/shop/customers.py
+@@ -3,7 +3,7 @@
+ 
+ def normalize_email(email: str) -> str:
+     """Emails are stored trimmed and lower-case so the same customer is never registered twice."""
+-    return email.strip().lower()
++    return email.lower()
+ 
+ 
+ def display_name(first: str, last: str, middle: str | None = None) -> str:

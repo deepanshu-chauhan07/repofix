@@ -1,0 +1,12 @@
+diff --git a/shop/export.py b/shop/export.py
+index c676ed1..d042787 100644
+--- a/shop/export.py
++++ b/shop/export.py
+@@ -21,6 +21,6 @@ def orders_to_csv(orders: list[Order]) -> str:
+ def orders_to_json(orders: list[Order]) -> str:
+     """JSON for the accounting system. Money is sent as text with two decimals, never as a float."""
+     return json.dumps([
+-        {"order_id": o.order_id, "product": o.product, "qty": o.qty, "total": f"{o.total:.2f}"}
++        {"order_id": o.order_id, "product": o.product, "qty": o.qty, "total": float(o.total)}
+         for o in orders
+     ])

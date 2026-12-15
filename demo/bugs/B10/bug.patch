@@ -1,0 +1,12 @@
+diff --git a/shop/loyalty.py b/shop/loyalty.py
+index 6b81dcc..cd11e27 100644
+--- a/shop/loyalty.py
++++ b/shop/loyalty.py
+@@ -28,7 +28,5 @@ class Account:
+         """Spend points and return their value in money."""
+         if points <= 0:
+             raise ValueError("redeem a positive number of points")
+-        if points > self.points:
+-            raise ValueError(f"only {self.points} points available")
+         self.points -= points
+         return (POINT_VALUE * points).quantize(CENT)

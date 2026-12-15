@@ -1,0 +1,7 @@
+# RepoFix policy for the demo shop. Validate with `repofix policy`.
+allowed_paths: ["shop/"]
+blocked_paths: [".github/"]
+max_files_changed: 3
+test_command: "pytest -q"
+budget: {max_steps: 25, max_tokens: 150000, max_minutes: 15}
+review_rounds: 2

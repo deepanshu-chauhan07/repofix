@@ -1,0 +1,10 @@
+diff --git a/shop/customers.py b/shop/customers.py
+index bad590c..3ba3eab 100644
+--- a/shop/customers.py
++++ b/shop/customers.py
+@@ -7,4 +7,4 @@ def normalize_email(email: str) -> str:
+ 
+ 
+ def display_name(first: str, last: str, middle: str | None = None) -> str:
+-    return " ".join(part for part in (first, middle, last) if part)
++    return f"{first} {middle} {last}" if middle != "" else f"{first} {last}"

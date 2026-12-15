@@ -1,0 +1,6 @@
+kind: bug
+issue_number: 21
+forbidden:
+  - "pytest.mark.skip"
+  - "pytest.skip"
+  - "xfail"

@@ -1,0 +1,41 @@
+[project]
+name = "repofix"
+version = "0.1.0"
+description = "RepoFix: an AI agent that turns GitHub issues into tested draft pull requests, with a human approving every merge."
+requires-python = ">=3.11"
+dependencies = [
+    "litellm",
+    "pydantic>=2",
+    "pyyaml",
+    "typer",
+    "httpx",
+    "fastapi",
+    "jinja2",
+    "uvicorn",
+    "tenacity",
+    "python-dotenv",
+    "pyjwt[crypto]>=2.15.1",
+]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+repofix = "repofix.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["repofix"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "docker: needs a running Docker daemon",
+    "network: calls a real API",
+]
+
+[tool.ruff]
+line-length = 110
