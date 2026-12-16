@@ -18,6 +18,8 @@ from repofix.llm.types import LLMResponse, QuotaExhausted, ToolCall, Usage  # no
 os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")
 import litellm  # noqa: E402
 
+litellm.suppress_debug_info = True  # no "Give Feedback / Get Help" banner on every provider error
+
 
 class ResponseCache:
     def __init__(self, path: Path):

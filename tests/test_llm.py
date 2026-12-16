@@ -260,3 +260,10 @@ def test_retry_tells_the_model_why_its_call_was_rejected(tmp_path, monkeypatch):
     assert rejection in note["content"]
     assert "write_test" in note["content"] and "run_tests" in note["content"]
     assert messages == [{"role": "user", "content": "q"}]  # the caller's list is not changed
+
+
+def test_litellm_help_banner_is_switched_off():
+    # LiteLLM prints a "Give Feedback / Get Help" banner on every provider error; it buried the bench output.
+    import repofix.llm.real  # noqa: F401
+
+    assert litellm.suppress_debug_info is True
