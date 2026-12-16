@@ -157,7 +157,7 @@ Shorter cuts (2 and 5 minutes) are in [client-pack/05-demo-video-script.md](clie
 
 **Screen:** VS Code: `repofix/pipeline.py`, `repofix/proof.py`, `repofix/tools.py`, `repofix/review.py`; then terminal `uv run pytest -q` result line.
 
-> The code is plain Python: the pipeline, the proof gate, the tools and the review loop, each in its own file. There are 411 automated tests, and every rule I mentioned has a test that pins it.
+> The code is plain Python: the pipeline, the proof gate, the tools and the review loop, each in its own file. There are 412 automated tests, and every rule I mentioned has a test that pins it.
 
 ## Chapter 12. Deploying for a client, and close (14:45-15:30)
 

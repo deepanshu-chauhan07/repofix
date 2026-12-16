@@ -30,7 +30,7 @@ Every number here is measured and traceable to a file in this repo. Numbers that
   *(tests/test_injection.py, docs/milestones/M4.md)*
 - Caught a real model's broken change before it reached a PR. In a live review round, Llama 3.1 8B renamed a loop variable only in the header, and the proof gate failed it (44 passed, 3 failed). Nothing was pushed, and the PR was handed back with a comment.
   *(docs/milestones/M4.md, run 10)*
-- Shipped with **411 automated tests**, a live dashboard (runs, jobs, policy, benchmark), and a client deployment pack: architecture, install guide, runbook and results report.
+- Shipped with **412 automated tests**, a live dashboard (runs, jobs, policy, benchmark), and a client deployment pack: architecture, install guide, runbook and results report.
   *(uv run pytest; docs/client-pack/)*
 
 ## Pending (do not use until measured)
