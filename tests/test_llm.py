@@ -112,3 +112,57 @@ def test_models_yaml_has_no_paid_provider():
     models = load_models()
     assert {"fake", "ollama-llama3.1-8b", "groq-gpt-oss-120b", "groq-gpt-oss-20b"} <= set(models)
     assert all(not v.startswith(("openai/", "anthropic/", "gemini/")) for v in models.values())
+
+
+TOOLS = [
+    {"type": "function", "function": {"name": "write_test", "parameters": {}}},
+    {"type": "function", "function": {"name": "run_tests", "parameters": {}}},
+]
+
+
+def _complete_text(tmp_path, monkeypatch, content, tools=TOOLS):
+    monkeypatch.setattr(litellm, "completion", lambda **kw: _fake_litellm_response(content))
+    return LiteLLMClient("m", "ollama_chat/x", tmp_path / "c.sqlite").complete(
+        [{"role": "user", "content": "q"}], tools
+    )
+
+
+def test_tool_call_written_as_text_becomes_a_tool_call(tmp_path, monkeypatch):
+    # Some local models (qwen2.5-coder through Ollama) put the call in the reply text.
+    r = _complete_text(tmp_path, monkeypatch, '{"name": "run_tests", "arguments": {"targets": ["tests/t.py"]}}')
+    assert [(tc.name, json.loads(tc.arguments)) for tc in r.tool_calls] == [
+        ("run_tests", {"targets": ["tests/t.py"]})
+    ]
+    assert r.tool_calls[0].id
+
+
+def test_text_tool_call_inside_a_code_fence_or_tags(tmp_path, monkeypatch):
+    fenced = '```json\n{"name": "write_test", "arguments": {"content": "x"}}\n```'
+    assert _complete_text(tmp_path, monkeypatch, fenced).tool_calls[0].name == "write_test"
+    tagged = '<tool_call>\n{"name": "run_tests", "arguments": {}}\n</tool_call>'
+    assert _complete_text(tmp_path / "b", monkeypatch, tagged).tool_calls[0].name == "run_tests"
+
+
+def test_text_naming_an_unoffered_tool_stays_text(tmp_path, monkeypatch):
+    r = _complete_text(tmp_path, monkeypatch, '{"name": "delete_repo", "arguments": {}}')
+    assert r.tool_calls == []
+    assert "delete_repo" in r.content
+
+
+def test_text_json_without_tools_offered_stays_text(tmp_path, monkeypatch):
+    # Triage asks for JSON with no tools; its reply must not be turned into a call.
+    r = _complete_text(tmp_path, monkeypatch, '{"name": "run_tests", "arguments": {}}', tools=None)
+    assert r.tool_calls == []
+
+
+def test_prose_with_json_stays_text(tmp_path, monkeypatch):
+    r = _complete_text(tmp_path, monkeypatch, 'I will call {"name": "run_tests", "arguments": {}} next.')
+    assert r.tool_calls == []
+
+
+def test_cached_text_reply_is_also_read_as_a_tool_call(tmp_path, monkeypatch):
+    content = '{"name": "run_tests", "arguments": {}}'
+    c = LiteLLMClient("m", "ollama_chat/x", tmp_path / "c.sqlite")
+    c.cache.put(c._key([{"role": "user", "content": "q"}], TOOLS), LLMResponse(content, [], Usage(1, 1)))
+    monkeypatch.setattr(litellm, "completion", lambda **kw: pytest.fail("cache should be used"))
+    assert c.complete([{"role": "user", "content": "q"}], TOOLS).tool_calls[0].name == "run_tests"

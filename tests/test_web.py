@@ -232,3 +232,4 @@ def test_run_page_header_line_has_key_facts(client):
 def test_css_polish():
     css = (WEB / "static" / "style.css").read_text()
     assert "position: sticky" in css and ":focus-visible" in css and "tabular-nums" in css
+    assert ".grid td.num { white-space: nowrap; }" in css   # "3/3 (100.0%)" stays on one line

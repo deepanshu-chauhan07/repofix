@@ -2,5 +2,6 @@
 models:
   - {id: fake, litellm_model: fake}                                   # scripted replies, tests and offline demos
   - {id: ollama-llama3.1-8b, litellm_model: ollama_chat/llama3.1:8b}  # local, unlimited, slow on CPU
+  - {id: ollama-qwen2.5-coder-7b, litellm_model: ollama_chat/qwen2.5-coder:7b}  # local code model, unlimited, slow on CPU
   - {id: groq-gpt-oss-120b, litellm_model: groq/openai/gpt-oss-120b}  # Groq free tier, main real model
   - {id: groq-gpt-oss-20b, litellm_model: groq/openai/gpt-oss-20b}    # Groq free tier, smaller

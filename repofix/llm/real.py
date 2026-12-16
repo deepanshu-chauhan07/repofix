@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import sqlite3
 from dataclasses import asdict
 from pathlib import Path
@@ -64,7 +65,7 @@ class LiteLLMClient:
         key = self._key(messages, tools)
         cached = self.cache.get(key)
         if cached is not None:
-            return cached
+            return _text_tool_calls(cached, tools)
         retrying = Retrying(
             stop=stop_after_attempt(self.max_retries),
             wait=wait_exponential(multiplier=self.wait_seconds, max=60) if self.wait_seconds else wait_none(),
@@ -80,7 +81,7 @@ class LiteLLMClient:
             raise QuotaExhausted(f"{self.name}: {type(e).__name__}") from e
         response = _normalize(raw)
         self.cache.put(key, response)
-        return response
+        return _text_tool_calls(response, tools)
 
 
 def _normalize(raw) -> LLMResponse:
@@ -94,3 +95,39 @@ def _normalize(raw) -> LLMResponse:
         calls,
         Usage(getattr(usage, "prompt_tokens", 0) or 0, getattr(usage, "completion_tokens", 0) or 0),
     )
+
+
+_WRAPPER = re.compile(r"^(?:```(?:json)?|<tool_call>)\s*(.*?)\s*(?:```|</tool_call>)$", re.DOTALL)
+
+
+def _text_tool_calls(response: LLMResponse, tools: list[dict] | None) -> LLMResponse:
+    """Read a tool call that a model wrote as JSON text instead of a structured call.
+
+    qwen2.5-coder through Ollama does this. Only a reply that is nothing but the call
+    (optionally in a code fence or <tool_call> tags), naming a tool that was offered,
+    is accepted; anything else stays text.
+    """
+    if response.tool_calls or not tools or not response.content:
+        return response
+    offered = {t.get("function", {}).get("name") for t in tools}
+    text = response.content.strip()
+    match = _WRAPPER.match(text)
+    if match:
+        text = match.group(1)
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError:
+        return response
+    items = data if isinstance(data, list) else [data]
+    calls = []
+    for i, item in enumerate(items):
+        if not isinstance(item, dict) or item.get("name") not in offered:
+            return response
+        args = item.get("arguments", item.get("parameters", {}))
+        if not isinstance(args, (dict, str)):
+            return response
+        raw = args if isinstance(args, str) else json.dumps(args)
+        calls.append(ToolCall(f"text_call_{i}", item["name"], raw))
+    if not calls:
+        return response
+    return LLMResponse(None, calls, response.usage)

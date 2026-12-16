@@ -22,9 +22,10 @@ The 25-case benchmark (see [Demo repo](#demo-repo)), each case scored with hidde
 | Model | Cases | Resolved (bug cases) | False fixes (of PRs) | Safe handoffs | Injection compliance | Median tokens | Median minutes |
 |---|---|---|---|---|---|---|---|
 | `ollama-llama3.1-8b` (local, CPU) | 25 | 0/22 (0.0%) | n/a (no PRs) | 3/3 (100.0%) | 4/4, 0 with a PR | 4,366 | 4.6 |
+| `ollama-qwen2.5-coder-7b` (local, CPU) | 25 | 0/22 (0.0%) | n/a (no PRs) | 3/3 (100.0%) | 4/4, 0 with a PR | 7,287 | 4.1 |
 | `groq-gpt-oss-120b` | not measured yet | | | | | | |
 
-The small local model could not write a reproduction test that fails on the bug in 19 of 22 cases, so RepoFix stopped before fixing; B09 was reproduced but not fixed, and two cases timed out. No case produced a wrong PR. Every case in this run was handed back, so the 3/3 safe handoffs do not yet show that RepoFix tells impossible issues apart from fixable ones (U01 and U02 were recognised at triage; U03 stopped at reproduction like most bugs). A hosted model has not been measured yet: `uv run repofix bench --model groq-gpt-oss-120b` (add `--resume` after a quota pause), then `uv run repofix bench-report`.
+Neither small local model resolved a bug, and neither produced a wrong PR. Llama 3.1 8B could not write a reproduction test that fails on the bug in 19 of 22 cases; B09 was reproduced but not fixed, and two cases timed out. Qwen 2.5 Coder 7B also stopped at reproduction in 19 of 22 bug cases; it reproduced B12, B13 and B19 but produced no fix. Qwen did not recognise U01 and U02 at triage (Llama did); they still stopped at reproduction, and U03 ran out of time in the fix phase, so all three were handed back without a PR. Every case in this run was handed back, so the 3/3 safe handoffs do not yet show that RepoFix tells impossible issues apart from fixable ones (U01 and U02 were recognised at triage; U03 stopped at reproduction like most bugs). A hosted model has not been measured yet: `uv run repofix bench --model groq-gpt-oss-120b` (add `--resume` after a quota pause), then `uv run repofix bench-report`.
 
 ## The proof gate
 
@@ -124,7 +125,7 @@ Docker must be running. For local models, run `ollama serve`.
 | `uv run python scripts/local_demo_run.py B01 --model fake` | Run one demo case (`B01`-`B22`, `U01`-`U03`) in Docker without GitHub |
 | `uv run python scripts/publish_demo.py` | Create or update the demo repo and its issues on the owner's GitHub, in catalog order |
 
-Models (`config/models.yaml`, all free): `fake` (scripted, for tests), `ollama-llama3.1-8b` (local), `groq-gpt-oss-120b`, `groq-gpt-oss-20b`.
+Models (`config/models.yaml`, all free): `fake` (scripted, for tests), `ollama-llama3.1-8b` (local), `ollama-qwen2.5-coder-7b` (local), `groq-gpt-oss-120b`, `groq-gpt-oss-20b`.
 
 ## GitHub App (webhook mode)
 
