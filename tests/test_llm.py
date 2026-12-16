@@ -166,3 +166,97 @@ def test_cached_text_reply_is_also_read_as_a_tool_call(tmp_path, monkeypatch):
     c.cache.put(c._key([{"role": "user", "content": "q"}], TOOLS), LLMResponse(content, [], Usage(1, 1)))
     monkeypatch.setattr(litellm, "completion", lambda **kw: pytest.fail("cache should be used"))
     assert c.complete([{"role": "user", "content": "q"}], TOOLS).tool_calls[0].name == "run_tests"
+
+
+def _bad_request(message):
+    return litellm.BadRequestError(message=message, model="openai/gpt-oss-120b", llm_provider="groq")
+
+
+GROQ_BAD_CALL = "GroqException - Failed to parse tool call arguments as JSON"
+
+
+def test_malformed_tool_call_from_provider_is_sampled_again(tmp_path, monkeypatch):
+    attempts = []
+
+    def flaky(**kw):
+        attempts.append(kw)
+        if len(attempts) == 1:
+            raise _bad_request(GROQ_BAD_CALL)
+        return _fake_litellm_response(None, [("c1", "run_tests", "{}")])
+
+    monkeypatch.setattr(litellm, "completion", flaky)
+    c = LiteLLMClient("m", "groq/x", tmp_path / "c.sqlite", wait_seconds=0)
+    r = c.complete([{"role": "user", "content": "q"}], tools=TOOLS)
+    assert [tc.name for tc in r.tool_calls] == ["run_tests"]
+    assert len(attempts) == 2
+    assert attempts[0]["temperature"] == 0
+    assert attempts[1]["temperature"] > 0  # a fresh sample, not the same broken one
+
+
+def test_malformed_tool_call_every_time_still_fails(tmp_path, monkeypatch):
+    attempts = []
+
+    def broken(**kw):
+        attempts.append(1)
+        raise _bad_request(GROQ_BAD_CALL)
+
+    monkeypatch.setattr(litellm, "completion", broken)
+    c = LiteLLMClient("m", "groq/x", tmp_path / "c.sqlite", max_retries=3, wait_seconds=0)
+    with pytest.raises(litellm.BadRequestError):
+        c.complete([{"role": "user", "content": "q"}], tools=TOOLS)
+    assert len(attempts) == 3
+
+
+def test_other_bad_request_is_not_retried(tmp_path, monkeypatch):
+    attempts = []
+
+    def too_long(**kw):
+        attempts.append(1)
+        raise _bad_request("GroqException - context length exceeded")
+
+    monkeypatch.setattr(litellm, "completion", too_long)
+    c = LiteLLMClient("m", "groq/x", tmp_path / "c.sqlite", wait_seconds=0)
+    with pytest.raises(litellm.BadRequestError):
+        c.complete([{"role": "user", "content": "q"}], tools=TOOLS)
+    assert len(attempts) == 1
+
+
+def test_call_to_a_tool_that_was_not_offered_is_sampled_again(tmp_path, monkeypatch):
+    attempts = []
+
+    def flaky(**kw):
+        attempts.append(kw)
+        if len(attempts) == 1:
+            raise _bad_request(
+                "GroqException - Tool call validation failed: tool call validation failed: "
+                "attempted to call tool 'open_file' which was not in request.tools"
+            )
+        return _fake_litellm_response(None, [("c1", "write_test", "{}")])
+
+    monkeypatch.setattr(litellm, "completion", flaky)
+    c = LiteLLMClient("m", "groq/x", tmp_path / "c.sqlite", wait_seconds=0)
+    r = c.complete([{"role": "user", "content": "q"}], tools=TOOLS)
+    assert [tc.name for tc in r.tool_calls] == ["write_test"]
+    assert len(attempts) == 2
+
+
+def test_retry_tells_the_model_why_its_call_was_rejected(tmp_path, monkeypatch):
+    attempts = []
+    rejection = "attempted to call tool 'open_file' which was not in request.tools"
+
+    def flaky(**kw):
+        attempts.append(kw)
+        if len(attempts) == 1:
+            raise _bad_request(f"GroqException - Tool call validation failed: {rejection}")
+        return _fake_litellm_response(None, [("c1", "write_test", "{}")])
+
+    monkeypatch.setattr(litellm, "completion", flaky)
+    messages = [{"role": "user", "content": "q"}]
+    LiteLLMClient("m", "groq/x", tmp_path / "c.sqlite", wait_seconds=0).complete(messages, tools=TOOLS)
+    assert attempts[0]["messages"] == messages
+    note = attempts[1]["messages"][-1]
+    assert attempts[1]["messages"][:-1] == messages
+    assert note["role"] == "user"
+    assert rejection in note["content"]
+    assert "write_test" in note["content"] and "run_tests" in note["content"]
+    assert messages == [{"role": "user", "content": "q"}]  # the caller's list is not changed

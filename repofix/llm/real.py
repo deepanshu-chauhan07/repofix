@@ -75,13 +75,41 @@ class LiteLLMClient:
         kwargs = {"model": self.litellm_model, "messages": messages, "temperature": 0}
         if tools:
             kwargs["tools"] = tools
-        try:
-            raw = retrying(litellm.completion, **kwargs)
-        except (litellm.RateLimitError, litellm.APIConnectionError) as e:
-            raise QuotaExhausted(f"{self.name}: {type(e).__name__}") from e
+        for attempt in range(1, self.max_retries + 1):
+            try:
+                raw = retrying(litellm.completion, **kwargs)
+                break
+            except (litellm.RateLimitError, litellm.APIConnectionError) as e:
+                raise QuotaExhausted(f"{self.name}: {type(e).__name__}") from e
+            except litellm.BadRequestError as e:
+                # The provider rejected the model's own tool call: broken JSON, or a tool it was not offered (Groq).
+                # Asking again unchanged tends to repeat it, so tell the model why and sample once more.
+                if not _malformed_tool_call(e) or attempt == self.max_retries:
+                    raise
+                kwargs["messages"] = [*messages, _rejection_note(e, tools)]
+                kwargs["temperature"] = RESAMPLE_TEMPERATURE
         response = _normalize(raw)
         self.cache.put(key, response)
         return _text_tool_calls(response, tools)
+
+
+RESAMPLE_TEMPERATURE = 0.3
+_MALFORMED_TOOL_CALL = ("failed to parse tool call arguments", "tool call validation failed", "tool_use_failed")
+
+
+def _malformed_tool_call(error: Exception) -> bool:
+    text = str(error).lower()
+    return any(marker in text for marker in _MALFORMED_TOOL_CALL)
+
+
+def _rejection_note(error: Exception, tools: list[dict] | None) -> dict:
+    reason = str(error).split("Exception - ")[-1].strip()[:400]
+    names = ", ".join(t.get("function", {}).get("name", "?") for t in tools or [])
+    return {
+        "role": "user",
+        "content": f"Your last reply was rejected by the API: {reason}\n"
+        f"Reply again. Call only one of these tools: {names}, with arguments as valid JSON.",
+    }
 
 
 def _normalize(raw) -> LLMResponse:
