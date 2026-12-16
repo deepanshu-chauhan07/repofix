@@ -7,3 +7,5 @@ __pycache__/
 *.pyc
 .superpowers/
 .pytest_cache/
+site/
+.site-forbidden

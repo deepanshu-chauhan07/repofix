@@ -2,6 +2,8 @@
 
 RepoFix is an AI coding agent that turns a GitHub issue into a tested draft pull request.
 
+**Live dashboard (read-only snapshot of real runs):** https://deepanshu-chauhan07.github.io/repofix/ · rebuilt with `uv run python scripts/build_site.py`
+
 1. It reads the issue and checks that it is a bug report.
 2. It clones the repo into a Docker sandbox: no network, CPU and memory limits, non-root user.
 3. It writes a new test that **fails** on the current code because of the reported bug.
