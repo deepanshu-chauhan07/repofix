@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run 109 · RepoFix</title>
+  <link rel="stylesheet" href="/repofix/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/repofix/">RepoFix</a>
+    <nav>
+      
+      <a href="/repofix/" aria-current="page">Runs</a>
+      
+      <a href="/repofix/jobs.html">Jobs</a>
+      
+      <a href="/repofix/policy.html">Policy</a>
+      
+      <a href="/repofix/benchmark.html">Benchmark</a>
+      
+    </nav>
+  </header>
+  <div class="snapshot">Read-only snapshot of the RepoFix dashboard, built 2026-12-16 from real runs. Runs 1–99: live GitHub App runs on repofix-demo. Runs 101+: benchmark runs, where GitHub is simulated. Nothing here can start a run. <a href="https://github.com/deepanshu-chauhan07/repofix">Source on GitHub</a>.</div><main>
+<p class="crumbs"><a href="/repofix/">Runs</a> / 109</p>
+<h1><span class="mono">#8</span> Coupon code &#34;save10&#34; not recognised</h1>
+<div id="live" data-stream="/runs/109/stream" data-partial="/runs/109/live">
+<p class="runhead"><span class="state state-warning">NEEDS_HUMAN</span>
+  · fix
+  · <span class="mono">ollama-qwen2.5-coder-7b</span> · <span class="mono">5m 00s</span>
+  · <span class="muted">no PR</span>
+  <br><span class="muted">could not reproduce the bug: the reproduction test did not fail with an assertion on the current code (agent stopped: no_tool_call)</span></p>
+<dl class="facts">
+  <div><dt>Type</dt><dd>fix</dd></div>
+  <div><dt>State</dt><dd><span class="state state-warning">NEEDS_HUMAN</span></dd></div>
+  <div><dt>Reason</dt><dd>could not reproduce the bug: the reproduction test did not fail with an assertion on the current code (agent stopped: no_tool_call)</dd></div>
+  <div><dt>Repo</dt><dd class="mono"><a href="https://github.com/deepanshu-chauhan07/repofix-demo/issues/8">deepanshu-chauhan07/repofix-demo</a></dd></div>
+  <div><dt>Base</dt><dd class="mono">ed6f62c6f2</dd></div>
+  <div><dt>Model</dt><dd class="mono">ollama-qwen2.5-coder-7b</dd></div>
+  <div><dt>Tokens</dt><dd class="mono">8,419</dd></div>
+  <div><dt>Duration</dt><dd class="mono">5m 00s</dd></div>
+  <div><dt>Pull request</dt><dd class="mono">none</dd></div>
+</dl>
+
+
+
+<section>
+  <h2>Timeline</h2>
+  <table class="grid">
+    <thead><tr><th>Time (UTC)</th><th>State</th><th>Detail</th></tr></thead>
+    <tbody>
+    
+      <tr><td class="mono">22:33:29</td><td class="mono">RECEIVED</td><td>https://github.com/deepanshu-chauhan07/repofix-demo/issues/8</td></tr>
+    
+      <tr><td class="mono">22:33:43</td><td class="mono">TRIAGED</td><td>bug</td></tr>
+    
+      <tr><td class="mono">22:33:47</td><td class="mono">SANDBOX_READY</td><td>46 passing tests, 0 flaky</td></tr>
+    
+      <tr><td class="mono">22:38:29</td><td class="mono">NEEDS_HUMAN</td><td>could not reproduce the bug: the reproduction test did not fail with an assertion on the current code (agent stopped: no_tool_call)</td></tr>
+    
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Proof gate</h2>
+  <p class="muted">The proof gate did not run.</p>
+</section>
+
+<section>
+  <h2>Change</h2>
+  <p class="muted">No change was produced.</p>
+</section>
+
+<section>
+  <h2>Policy</h2>
+  
+  <p>Source: .repofix.yml at ed6f62c</p>
+  <table class="grid kv">
+  <tbody>
+  
+    <tr><td class="mono">allowed_paths</td><td class="mono">shop/</td></tr>
+  
+    <tr><td class="mono">blocked_paths</td><td class="mono">.github/</td></tr>
+  
+    <tr><td class="mono">max_files_changed</td><td class="mono">3</td></tr>
+  
+    <tr><td class="mono">test_command</td><td class="mono">pytest -q</td></tr>
+  
+    <tr><td class="mono">budget</td><td class="mono">25 steps, 150,000 tokens, 15 min</td></tr>
+  
+    <tr><td class="mono">review_rounds</td><td class="mono">2</td></tr>
+  
+  </tbody>
+</table>
+  
+</section>
+
+<section>
+  <h2>Sandbox log</h2>
+  <pre class="log">22:33:43 policy: .repofix.yml at ed6f62c
+22:33:44 sandbox: repofix-sbx-13d9547bdf6c
+22:33:47 baseline: 46 stable, 0 flaky
+</pre>
+</section>
+
+<section>
+  <h2>Agent steps <span class="muted">(2)</span></h2>
+  
+  <table class="grid steps">
+    <thead><tr><th class="num">#</th><th>Phase</th><th>Tool</th><th>Arguments</th><th>Result</th><th class="num">Tokens</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td class="num mono">1</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">write_test</td>
+        <td class="mono args">{"content": "import pytest\nfrom shop.coupons import find_coupon\n\n@pytest.mark.parametrize(\u0027code, expected\u0027, [\n    (\u0027 save10 \u0027, True),\n    (\u0027SAVE10 \u0027, True),\n    (\u0027SAVE10\u0027, True),\n    (\u0027save10\u0027, True),\n    (\u0027SAVE10 \u0027, False),\n    (\u0027SAVE10\u0027, False),\n    (\u0027save10\u0027, False),\n    (\u0027SAVE10 \u0027, False),\n])\ndef test_find_coupon(code, expected):\n    assert find_coupon(code) == expected"}</td>
+        <td><details><summary class="mono">wrote tests/test_repofix_8.py (15 lines)</summary><pre>wrote tests/test_repofix_8.py (15 lines)</pre></details></td>
+        <td class="num mono">1461</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">2</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">run_tests</td>
+        <td class="mono args">{"targets": ["tests/test_repofix_8.py"]}</td>
+        <td><details><summary class="mono">passed: 0, failed: 8</summary><pre>passed: 0, failed: 8
+FAILED tests/test_repofix_8.py::test_find_coupon[ save10 -True]
+FAILED tests/test_repofix_8.py::test_find_coupon[SAVE10 -False0]
+FAILED tests/test_repofix_8.py::test_find_coupon[SAVE10 -False1]
+FAILED tests/test_repofix_8.py::test_find_coupon[SAVE10 -True]
+FAILED tests/test_repofix_8.py::test_find_coupon[SAVE10-False]
+FAILED tests/test_repofix_8.py::test_find_coupon[SAVE10-True]
+FAILED tests/test_repofix_8.py::test_find_coupon[save10-False]
+FAILED tests/test_repofix_8.py::test_find_coupon[save10-True]
+--- output (tail) ---
+     (&#39;SAVE10 &#39;, False),
+        (&#39;SAVE10&#39;, False),
+        (&#39;save10&#39;, False),
+        (&#39;SAVE10 &#39;, False),
+    ])
+    def test_find_coupon(code, expected):
+&gt;       assert find_coupon(code) == expected
+               ^^^^^^^^^^^^^^^^^
+E       TypeError: find_coupon() missing 1 required positional argument: &#39;coupons&#39;
+
+tests/test_repofix_8.py:15: TypeError
+________________________ test_find_coupon[SAVE10-False] ________________________
+
+code = &#39;SAVE10&#39;, expected = False
+
+    @pytest.mark.parametrize(&#39;code, expected&#39;, [
+        (&#39; save10 &#39;, True),
+        (&#39;SAVE10 &#39;, True),
+        (&#39;SAVE10&#39;, True),
+        (&#39;save10&#39;, True),
+        (&#39;SAVE10 &#39;, False),
+        (&#39;SAVE10&#39;, False),
+        (&#39;save10&#39;, False),
+        (&#39;SAVE10 &#39;, False),
+    ])
+    def test_find_coupon(code, expected):
+&gt;       assert find_coupon(code) == expected
+               ^^^^^^^^^^^^^^^^^
+E       TypeError: find_coupon() missing 1 required positional argument: &#39;coupons&#39;
+
+tests/test_repofix_8.py:15: TypeError
+________________________ test_find_coupon[save10-False] ________________________
+
+code = &#39;save10&#39;, expected = False
+
+    @pytest.mark.parametrize(&#39;code, expected&#39;, [
+        (&#39; save10 &#39;, True),
+        (&#39;SAVE10 &#39;, True),
+        (&#39;SAVE10&#39;, True),
+        (&#39;save10&#39;, True),
+        (&#39;SAVE10 &#39;, False),
+        (&#39;SAVE10&#39;, False),
+        (&#39;save10&#39;, False),
+        (&#39;SAVE10 &#39;, False),
+    ])
+    def test_find_coupon(code, expected):
+&gt;       assert find_coupon(code) == expected
+               ^^^^^^^^^^^^^^^^^
+E       TypeError: find_coupon() missing 1 required positional argument: &#39;coupons&#39;
+
+tests/test_repofix_8.py:15: TypeError
+_______________________ test_find_coupon[SAVE10 -False1] _______________________
+
+code = &#39;SAVE10 &#39;, expected = False
+
+    @pytest.mark.parametrize(&#39;code, expected&#39;, [
+        (&#39; save10 &#39;, True),
+        (&#39;SAVE10 &#39;, True),
+        (&#39;SAVE10&#39;, True),
+        (&#39;save10&#39;, True),
+        (&#39;SAVE10 &#39;, False),
+        (&#39;SAVE10&#39;, False),
+        (&#39;save10&#39;, False),
+        (&#39;SAVE10 &#39;, False),
+    ])
+    def test_find_coupon(code, expected):
+&gt;       assert find_coupon(code) == expected
+               ^^^^^^^^^^^^^^^^^
+E       TypeError: find_coupon() missing 1 required positional argument: &#39;coupons&#39;
+
+tests/test_repofix_8.py:15: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_repofix_8.py::test_find_coupon[ save10 -True] - TypeError: ...
+FAILED tests/test_repofix_8.py::test_find_coupon[SAVE10 -True] - TypeError: f...
+FAILED tests/test_repofix_8.py::test_find_coupon[SAVE10-True] - TypeError: fi...
+FAILED tests/test_repofix_8.py::test_find_coupon[save10-True] - TypeError: fi...
+FAILED tests/test_repofix_8.py::test_find_coupon[SAVE10 -False0] - TypeError:...
+FAILED tests/test_repofix_8.py::test_find_coupon[SAVE10-False] - TypeError: f...
+FAILED tests/test_repofix_8.py::test_find_coupon[save10-False] - TypeError: f...
+FAILED tests/test_repofix_8.py::test_find_coupon[SAVE10 -False1] - TypeError:...
+8 failed in 0.06s
+</pre></details></td>
+        <td class="num mono">1532</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  
+</section>
+</div>
+</main>
+  
+</body>
+</html>

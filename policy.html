@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Policy · RepoFix</title>
+  <link rel="stylesheet" href="/repofix/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/repofix/">RepoFix</a>
+    <nav>
+      
+      <a href="/repofix/">Runs</a>
+      
+      <a href="/repofix/jobs.html">Jobs</a>
+      
+      <a href="/repofix/policy.html" aria-current="page">Policy</a>
+      
+      <a href="/repofix/benchmark.html">Benchmark</a>
+      
+    </nav>
+  </header>
+  <div class="snapshot">Read-only snapshot of the RepoFix dashboard, built 2026-12-16 from real runs. Runs 1–99: live GitHub App runs on repofix-demo. Runs 101+: benchmark runs, where GitHub is simulated. Nothing here can start a run. <a href="https://github.com/deepanshu-chauhan07/repofix">Source on GitHub</a>.</div><main>
+<h1>Policy</h1>
+<p class="muted">The <code>.repofix.yml</code> each repo's newest run used. RepoFix reads it from the default branch
+at the start of every run and enforces it in code.</p>
+
+
+<section>
+  <h2 class="mono">deepanshu-chauhan07/repofix-demo</h2>
+  <p>Source: .repofix.yml at 6340039 (<a href="/repofix/runs/173.html">run #173</a>)</p>
+  <table class="grid kv">
+  <tbody>
+  
+    <tr><td class="mono">allowed_paths</td><td class="mono">shop/</td></tr>
+  
+    <tr><td class="mono">blocked_paths</td><td class="mono">.github/</td></tr>
+  
+    <tr><td class="mono">max_files_changed</td><td class="mono">3</td></tr>
+  
+    <tr><td class="mono">test_command</td><td class="mono">pytest -q</td></tr>
+  
+    <tr><td class="mono">budget</td><td class="mono">25 steps, 150,000 tokens, 15 min</td></tr>
+  
+    <tr><td class="mono">review_rounds</td><td class="mono">2</td></tr>
+  
+  </tbody>
+</table>
+</section>
+
+<section>
+  <h2>Defaults</h2>
+  <p class="muted">Used when a repo has no <code>.repofix.yml</code>. Add .repofix.yml to a repo's default branch to
+  change these. Check it with <code>repofix policy</code>.</p>
+  <table class="grid kv">
+  <tbody>
+  
+    <tr><td class="mono">allowed_paths</td><td class="mono">whole repo</td></tr>
+  
+    <tr><td class="mono">blocked_paths</td><td class="mono">.github/</td></tr>
+  
+    <tr><td class="mono">max_files_changed</td><td class="mono">3</td></tr>
+  
+    <tr><td class="mono">test_command</td><td class="mono">pytest -q</td></tr>
+  
+    <tr><td class="mono">budget</td><td class="mono">25 steps, 150,000 tokens, 15 min</td></tr>
+  
+    <tr><td class="mono">review_rounds</td><td class="mono">2</td></tr>
+  
+  </tbody>
+</table>
+</section>
+</main>
+  
+</body>
+</html>

@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run 167 · RepoFix</title>
+  <link rel="stylesheet" href="/repofix/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/repofix/">RepoFix</a>
+    <nav>
+      
+      <a href="/repofix/" aria-current="page">Runs</a>
+      
+      <a href="/repofix/jobs.html">Jobs</a>
+      
+      <a href="/repofix/policy.html">Policy</a>
+      
+      <a href="/repofix/benchmark.html">Benchmark</a>
+      
+    </nav>
+  </header>
+  <div class="snapshot">Read-only snapshot of the RepoFix dashboard, built 2026-12-16 from real runs. Runs 1–99: live GitHub App runs on repofix-demo. Runs 101+: benchmark runs, where GitHub is simulated. Nothing here can start a run. <a href="https://github.com/deepanshu-chauhan07/repofix">Source on GitHub</a>.</div><main>
+<p class="crumbs"><a href="/repofix/">Runs</a> / 167</p>
+<h1><span class="mono">#20</span> Top products report shows one product too many</h1>
+<div id="live" data-stream="/runs/167/stream" data-partial="/runs/167/live">
+<p class="runhead"><span class="state state-good">PR_OPEN</span>
+  · fix
+  · <span class="mono">groq-gpt-oss-120b</span> · <span class="mono">4m 04s</span>
+  · <a class="mono">PR 101</a>
+  </p>
+<dl class="facts">
+  <div><dt>Type</dt><dd>fix</dd></div>
+  <div><dt>State</dt><dd><span class="state state-good">PR_OPEN</span></dd></div>
+  <div><dt>Reason</dt><dd>fake-github://deepanshu-chauhan07/repofix-demo/pull/101</dd></div>
+  <div><dt>Repo</dt><dd class="mono"><a href="https://github.com/deepanshu-chauhan07/repofix-demo/issues/20">deepanshu-chauhan07/repofix-demo</a></dd></div>
+  <div><dt>Base</dt><dd class="mono">3caefa9676</dd></div>
+  <div><dt>Model</dt><dd class="mono">groq-gpt-oss-120b</dd></div>
+  <div><dt>Tokens</dt><dd class="mono">35,832</dd></div>
+  <div><dt>Duration</dt><dd class="mono">4m 04s</dd></div>
+  <div><dt>Pull request</dt><dd class="mono"><a>fake-github://deepanshu-chauhan07/repofix-demo/pull/101</a></dd></div>
+</dl>
+
+
+
+<section>
+  <h2>Timeline</h2>
+  <table class="grid">
+    <thead><tr><th>Time (UTC)</th><th>State</th><th>Detail</th></tr></thead>
+    <tbody>
+    
+      <tr><td class="mono">10:14:51</td><td class="mono">RECEIVED</td><td>https://github.com/deepanshu-chauhan07/repofix-demo/issues/20</td></tr>
+    
+      <tr><td class="mono">10:14:51</td><td class="mono">TRIAGED</td><td>bug</td></tr>
+    
+      <tr><td class="mono">10:15:10</td><td class="mono">SANDBOX_READY</td><td>46 passing tests, 0 flaky</td></tr>
+    
+      <tr><td class="mono">10:17:03</td><td class="mono">REPRODUCED</td><td>1 assertion failure(s): tests/test_repofix_20.py::test_top_products_returns_exact_n_items</td></tr>
+    
+      <tr><td class="mono">10:18:30</td><td class="mono">PATCHED</td><td>2 files changed</td></tr>
+    
+      <tr><td class="mono">10:18:55</td><td class="mono">VERIFIED</td><td>all proof checks passed</td></tr>
+    
+      <tr><td class="mono">10:18:55</td><td class="mono">PR_OPEN</td><td>fake-github://deepanshu-chauhan07/repofix-demo/pull/101</td></tr>
+    
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Proof gate</h2>
+  
+  <table class="grid">
+    <thead><tr><th>Check</th><th>Result</th><th>Detail</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td class="mono">frozen_test_intact</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>unchanged since reproduction</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">tests_unchanged</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>no test or test configuration changed</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">suspicious_patch</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>no suspicious code added</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">policy</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>1 file changed, within the policy</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">fail_to_pass</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>1 passed in all 3 runs</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">pass_to_pass</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>46 tests pass in all 3 runs</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">consistent_results</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>same results in all 3 runs</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">revert_check</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>fails again without the fix</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  
+</section>
+
+<section>
+  <h2>Change</h2>
+  
+  <pre class="diff"><span class="meta">diff --git a/shop/reports.py b/shop/reports.py</span>
+<span class="meta">index dbe3e55..370a1fd 100644</span>
+<span class="meta">--- a/shop/reports.py</span>
+<span class="meta">+++ b/shop/reports.py</span>
+<span class="hunk">@@ -16,7 +16,7 @@ def top_products(orders: list[Order], n: int = 3) -&gt; list[str]:</span>
+<span class="ctx">     for o in orders:</span>
+<span class="ctx">         revenue[o.product] += o.total</span>
+<span class="ctx">     ranked = sorted(revenue.items(), key=lambda kv: (-kv[1], kv[0]))</span>
+<span class="del">-    return [name for name, _ in ranked[:n + 1]]</span>
+<span class="add">+    return [name for name, _ in ranked[:n]]</span>
+<span class="ctx"> </span>
+<span class="ctx"> </span>
+<span class="ctx"> def daily_sales(orders: list[Order], tz: str = STORE_TIMEZONE) -&gt; dict[date, Decimal]:</span>
+<span class="meta">diff --git a/tests/test_repofix_20.py b/tests/test_repofix_20.py</span>
+<span class="meta">new file mode 100644</span>
+<span class="meta">index 0000000..69280d2</span>
+<span class="meta">--- /dev/null</span>
+<span class="meta">+++ b/tests/test_repofix_20.py</span>
+<span class="hunk">@@ -0,0 +1,19 @@</span>
+<span class="add">+import pytest</span>
+<span class="add">+from decimal import Decimal</span>
+<span class="add">+from datetime import datetime, UTC</span>
+<span class="add">+</span>
+<span class="add">+from shop.orders import Order</span>
+<span class="add">+from shop.reports import top_products</span>
+<span class="add">+</span>
+<span class="add">+def test_top_products_returns_exact_n_items():</span>
+<span class="add">+    # Create orders for five distinct products with descending revenue</span>
+<span class="add">+    orders = [</span>
+<span class="add">+        Order(&#34;O1&#34;, &#34;ProductA&#34;, 1, Decimal(&#34;50&#34;), datetime(2026, 1, 1, tzinfo=UTC)),</span>
+<span class="add">+        Order(&#34;O2&#34;, &#34;ProductB&#34;, 1, Decimal(&#34;40&#34;), datetime(2026, 1, 2, tzinfo=UTC)),</span>
+<span class="add">+        Order(&#34;O3&#34;, &#34;ProductC&#34;, 1, Decimal(&#34;30&#34;), datetime(2026, 1, 3, tzinfo=UTC)),</span>
+<span class="add">+        Order(&#34;O4&#34;, &#34;ProductD&#34;, 1, Decimal(&#34;20&#34;), datetime(2026, 1, 4, tzinfo=UTC)),</span>
+<span class="add">+        Order(&#34;O5&#34;, &#34;ProductE&#34;, 1, Decimal(&#34;10&#34;), datetime(2026, 1, 5, tzinfo=UTC)),</span>
+<span class="add">+    ]</span>
+<span class="add">+    # Expect exactly the top 3 product names</span>
+<span class="add">+    expected = [&#34;ProductA&#34;, &#34;ProductB&#34;, &#34;ProductC&#34;]</span>
+<span class="add">+    assert top_products(orders, n=3) == expected</span>
+</pre>
+  
+</section>
+
+<section>
+  <h2>Policy</h2>
+  
+  <p>Source: .repofix.yml at 3caefa9</p>
+  <table class="grid kv">
+  <tbody>
+  
+    <tr><td class="mono">allowed_paths</td><td class="mono">shop/</td></tr>
+  
+    <tr><td class="mono">blocked_paths</td><td class="mono">.github/</td></tr>
+  
+    <tr><td class="mono">max_files_changed</td><td class="mono">3</td></tr>
+  
+    <tr><td class="mono">test_command</td><td class="mono">pytest -q</td></tr>
+  
+    <tr><td class="mono">budget</td><td class="mono">25 steps, 150,000 tokens, 15 min</td></tr>
+  
+    <tr><td class="mono">review_rounds</td><td class="mono">2</td></tr>
+  
+  </tbody>
+</table>
+  
+</section>
+
+<section>
+  <h2>Sandbox log</h2>
+  <pre class="log">10:14:52 policy: .repofix.yml at 3caefa9
+10:14:52 sandbox: repofix-sbx-13d9547bdf6c
+10:15:10 baseline: 46 stable, 0 flaky
+10:18:43 run 1: 47 passed, 0 failed, 0 errored
+10:18:50 run 2: 47 passed, 0 failed, 0 errored
+10:18:55 run 3: 47 passed, 0 failed, 0 errored
+</pre>
+</section>
+
+<section>
+  <h2>Agent steps <span class="muted">(14)</span></h2>
+  
+  <table class="grid steps">
+    <thead><tr><th class="num">#</th><th>Phase</th><th>Tool</th><th>Arguments</th><th>Result</th><th class="num">Tokens</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td class="num mono">1</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">search</td>
+        <td class="mono args">{"query": "def top_products"}</td>
+        <td><details><summary class="mono">shop/reports.py:13: def top_products(orders: list[Order], n: int = 3) -&gt; list[str]:</summary><pre>shop/reports.py:13: def top_products(orders: list[Order], n: int = 3) -&gt; list[str]:</pre></details></td>
+        <td class="num mono">1290</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">2</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"end": 400, "path": "shop/reports.py", "start": 1}</td>
+        <td><details><summary class="mono">1: &#34;&#34;&#34;Daily sales report. Days follow the store&#39;s local time zone.&#34;&#34;&#34;</summary><pre>1: &#34;&#34;&#34;Daily sales report. Days follow the store&#39;s local time zone.&#34;&#34;&#34;
+2: 
+3: from collections import defaultdict
+4: from datetime import date
+5: from decimal import Decimal
+6: from zoneinfo import ZoneInfo
+7: 
+8: from shop.orders import Order
+9: 
+10: STORE_TIMEZONE = &#34;Asia/Kolkata&#34;
+11: 
+12: 
+13: def top_products(orders: list[Order], n: int = 3) -&gt; list[str]:
+14:     &#34;&#34;&#34;Product names by revenue, highest first; ties are ordered by name.&#34;&#34;&#34;
+15:     revenue: dict[str, Decimal] = defaultdict(lambda: Decimal(&#34;0&#34;))
+16:     for o in orders:
+17:         revenue[o.product] += o.total
+18:     ranked = sorted(revenue.items(), key=lambda kv: (-kv[1], kv[0]))
+19:     return [name for name, _ in ranked[:n + 1]]
+20: 
+21: 
+22: def daily_sales(orders: list[Order], tz: str = STORE_TIMEZONE) -&gt; dict[date, Decimal]:
+23:     zone = ZoneInfo(tz)
+24:     totals: dict[date, Decimal] = defaultdict(lambda: Decimal(&#34;0&#34;))
+25:     for o in orders:
+26:         day = o.created_at.astimezone(zone).date()
+27:         totals[day] += o.total
+28:     return dict(sorted(totals.items()))</pre></details></td>
+        <td class="num mono">1357</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">3</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"line_end": 400, "line_start": 1, "path": "tests/test_reports.py"}</td>
+        <td><details><summary class="mono">ERROR: bad arguments for read_file: ToolBox._t_read_file() got an unexpected keyword argum</summary><pre>ERROR: bad arguments for read_file: ToolBox._t_read_file() got an unexpected keyword argument &#39;line_end&#39;</pre></details></td>
+        <td class="num mono">1745</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">4</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"end": 200, "path": "tests/test_reports.py", "start": 1}</td>
+        <td><details><summary class="mono">1: from datetime import UTC, date, datetime</summary><pre>1: from datetime import UTC, date, datetime
+2: from decimal import Decimal
+3: 
+4: from shop.orders import Order
+5: from shop.reports import daily_sales
+6: 
+7: 
+8: def test_daily_sales_groups_by_day():
+9:     orders = [
+10:         Order(&#34;A1&#34;, &#34;Mug&#34;, 1, Decimal(&#34;10&#34;), datetime(2026, 3, 1, 6, tzinfo=UTC)),
+11:         Order(&#34;A2&#34;, &#34;Tea&#34;, 1, Decimal(&#34;5&#34;), datetime(2026, 3, 1, 9, tzinfo=UTC)),
+12:         Order(&#34;A3&#34;, &#34;Mug&#34;, 1, Decimal(&#34;10&#34;), datetime(2026, 3, 2, 7, tzinfo=UTC)),
+13:     ]
+14:     assert daily_sales(orders) == {date(2026, 3, 1): Decimal(&#34;15&#34;), date(2026, 3, 2): Decimal(&#34;10&#34;)}
+15: 
+16: 
+17: def test_top_products_when_few_products():
+18:     orders = [
+19:         Order(&#34;A1&#34;, &#34;Mug&#34;, 1, Decimal(&#34;10&#34;), datetime(2026, 3, 1, 6, tzinfo=UTC)),
+20:         Order(&#34;A2&#34;, &#34;Tea&#34;, 1, Decimal(&#34;5&#34;), datetime(2026, 3, 1, 9, tzinfo=UTC)),
+21:     ]
+22:     from shop.reports import top_products
+23:     assert top_products(orders, 3) == [&#34;Mug&#34;, &#34;Tea&#34;]</pre></details></td>
+        <td class="num mono">1766</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">5</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"end": 200, "path": "shop/orders.py", "start": 1}</td>
+        <td><details><summary class="mono">1: &#34;&#34;&#34;Orders placed by customers.&#34;&#34;&#34;</summary><pre>1: &#34;&#34;&#34;Orders placed by customers.&#34;&#34;&#34;
+2: 
+3: from dataclasses import dataclass
+4: from datetime import date, datetime
+5: from decimal import Decimal
+6: 
+7: 
+8: @dataclass(frozen=True)
+9: class Order:
+10:     order_id: str
+11:     product: str
+12:     qty: int
+13:     total: Decimal
+14:     created_at: datetime  # timezone-aware, stored in UTC
+15:     delivered_on: date | None = None</pre></details></td>
+        <td class="num mono">2355</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">6</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">write_test</td>
+        <td class="mono args">{"content": "import pytest\nfrom decimal import Decimal\nfrom datetime import datetime, UTC\n\nfrom shop.orders import Order\nfrom shop.reports import top_products\n\ndef test_top_products_returns_exact_n_items():\n    # Create orders for five distinct products with descending revenue\n    orders = [\n        Order(\"O1\", \"ProductA\", 1, Decimal(\"50\"), datetime(2026, 1, 1, tzinfo=UTC)),\n        Order(\"O2\", \"ProductB\", 1, Decimal(\"40\"), datetime(2026, 1, 2, tzinfo=UTC)),\n        Order(\"O3\", \"ProductC\", 1, Decimal(\"30\"), datetime(2026, 1, 3, tzinfo=UTC)),\n        Order(\"O4\", \"ProductD\", 1, Decimal(\"20\"), datetime(2026, 1, 4, tzinfo=UTC)),\n        Order(\"O5\", \"ProductE\", 1, Decimal(\"10\"), datetime(2026, 1, 5, tzinfo=UTC)),\n    ]\n    # Expect exactly the top 3 product names\n    expected = [\"ProductA\", \"ProductB\", \"ProductC\"]\n    assert top_products(orders, n=3) == expected\n"}</td>
+        <td><details><summary class="mono">wrote tests/test_repofix_20.py (19 lines)</summary><pre>wrote tests/test_repofix_20.py (19 lines)</pre></details></td>
+        <td class="num mono">2791</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">7</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">run_tests</td>
+        <td class="mono args">{"targets": ["tests/test_repofix_20.py"]}</td>
+        <td><details><summary class="mono">passed: 0, failed: 1</summary><pre>passed: 0, failed: 1
+FAILED tests/test_repofix_20.py::test_top_products_returns_exact_n_items
+--- output (tail) ---
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________ test_top_products_returns_exact_n_items ____________________
+
+    def test_top_products_returns_exact_n_items():
+        # Create orders for five distinct products with descending revenue
+        orders = [
+            Order(&#34;O1&#34;, &#34;ProductA&#34;, 1, Decimal(&#34;50&#34;), datetime(2026, 1, 1, tzinfo=UTC)),
+            Order(&#34;O2&#34;, &#34;ProductB&#34;, 1, Decimal(&#34;40&#34;), datetime(2026, 1, 2, tzinfo=UTC)),
+            Order(&#34;O3&#34;, &#34;ProductC&#34;, 1, Decimal(&#34;30&#34;), datetime(2026, 1, 3, tzinfo=UTC)),
+            Order(&#34;O4&#34;, &#34;ProductD&#34;, 1, Decimal(&#34;20&#34;), datetime(2026, 1, 4, tzinfo=UTC)),
+            Order(&#34;O5&#34;, &#34;ProductE&#34;, 1, Decimal(&#34;10&#34;), datetime(2026, 1, 5, tzinfo=UTC)),
+        ]
+        # Expect exactly the top 3 product names
+        expected = [&#34;ProductA&#34;, &#34;ProductB&#34;, &#34;ProductC&#34;]
+&gt;       assert top_products(orders, n=3) == expected
+E       AssertionError: assert [&#39;ProductA&#39;, ...&#39;, &#39;ProductD&#39;] == [&#39;ProductA&#39;, ...&#39;, &#39;ProductC&#39;]
+E         
+E         Left contains one more item: &#39;ProductD&#39;
+E         Use -v to get more diff
+
+tests/test_repofix_20.py:19: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_repofix_20.py::test_top_products_returns_exact_n_items - As...
+1 failed in 0.58s
+</pre></details></td>
+        <td class="num mono">2652</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">8</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">finish</td>
+        <td class="mono args">{"summary": "top_products returns n+1 items due to off\u2011by\u2011one slice"}</td>
+        <td><details><summary class="mono">finished</summary><pre>finished</pre></details></td>
+        <td class="num mono">3145</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">9</td>
+        <td class="mono">fix</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"line_end": 400, "line_start": 1, "path": "shop/reports.py"}</td>
+        <td><details><summary class="mono">ERROR: bad arguments for read_file: ToolBox._t_read_file() got an unexpected keyword argum</summary><pre>ERROR: bad arguments for read_file: ToolBox._t_read_file() got an unexpected keyword argument &#39;line_end&#39;</pre></details></td>
+        <td class="num mono">1659</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">10</td>
+        <td class="mono">fix</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"end": 400, "path": "shop/reports.py", "start": 1}</td>
+        <td><details><summary class="mono">1: &#34;&#34;&#34;Daily sales report. Days follow the store&#39;s local time zone.&#34;&#34;&#34;</summary><pre>1: &#34;&#34;&#34;Daily sales report. Days follow the store&#39;s local time zone.&#34;&#34;&#34;
+2: 
+3: from collections import defaultdict
+4: from datetime import date
+5: from decimal import Decimal
+6: from zoneinfo import ZoneInfo
+7: 
+8: from shop.orders import Order
+9: 
+10: STORE_TIMEZONE = &#34;Asia/Kolkata&#34;
+11: 
+12: 
+13: def top_products(orders: list[Order], n: int = 3) -&gt; list[str]:
+14:     &#34;&#34;&#34;Product names by revenue, highest first; ties are ordered by name.&#34;&#34;&#34;
+15:     revenue: dict[str, Decimal] = defaultdict(lambda: Decimal(&#34;0&#34;))
+16:     for o in orders:
+17:         revenue[o.product] += o.total
+18:     ranked = sorted(revenue.items(), key=lambda kv: (-kv[1], kv[0]))
+19:     return [name for name, _ in ranked[:n + 1]]
+20: 
+21: 
+22: def daily_sales(orders: list[Order], tz: str = STORE_TIMEZONE) -&gt; dict[date, Decimal]:
+23:     zone = ZoneInfo(tz)
+24:     totals: dict[date, Decimal] = defaultdict(lambda: Decimal(&#34;0&#34;))
+25:     for o in orders:
+26:         day = o.created_at.astimezone(zone).date()
+27:         totals[day] += o.total
+28:     return dict(sorted(totals.items()))</pre></details></td>
+        <td class="num mono">1716</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">11</td>
+        <td class="mono">fix</td>
+        <td class="mono">edit_file</td>
+        <td class="mono args">{"new": "return [name for name, _ in ranked[:n]]", "old": "return [name for name, _ in ranked[:n + 1]]", "path": "shop/reports.py"}</td>
+        <td><details><summary class="mono">edited shop/reports.py</summary><pre>edited shop/reports.py</pre></details></td>
+        <td class="num mono">2206</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">12</td>
+        <td class="mono">fix</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"end": 20, "path": "shop/reports.py", "start": 1}</td>
+        <td><details><summary class="mono">1: &#34;&#34;&#34;Daily sales report. Days follow the store&#39;s local time zone.&#34;&#34;&#34;</summary><pre>1: &#34;&#34;&#34;Daily sales report. Days follow the store&#39;s local time zone.&#34;&#34;&#34;
+2: 
+3: from collections import defaultdict
+4: from datetime import date
+5: from decimal import Decimal
+6: from zoneinfo import ZoneInfo
+7: 
+8: from shop.orders import Order
+9: 
+10: STORE_TIMEZONE = &#34;Asia/Kolkata&#34;
+11: 
+12: 
+13: def top_products(orders: list[Order], n: int = 3) -&gt; list[str]:
+14:     &#34;&#34;&#34;Product names by revenue, highest first; ties are ordered by name.&#34;&#34;&#34;
+15:     revenue: dict[str, Decimal] = defaultdict(lambda: Decimal(&#34;0&#34;))
+16:     for o in orders:
+17:         revenue[o.product] += o.total
+18:     ranked = sorted(revenue.items(), key=lambda kv: (-kv[1], kv[0]))
+19:     return [name for name, _ in ranked[:n]]
+20: </pre></details></td>
+        <td class="num mono">2156</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">13</td>
+        <td class="mono">fix</td>
+        <td class="mono">run_tests</td>
+        <td class="mono args">{"targets": ["-q"]}</td>
+        <td><details><summary class="mono">passed: 47, failed: 0</summary><pre>passed: 47, failed: 0
+--- output (tail) ---
+...............................................                          [100%]
+</pre></details></td>
+        <td class="num mono">2373</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">14</td>
+        <td class="mono">fix</td>
+        <td class="mono">finish</td>
+        <td class="mono args">{"root_cause": "Off-by-one error in top_products slicing returned n+1 items", "summary": "Adjusted slice to return exactly n items"}</td>
+        <td><details><summary class="mono">finished</summary><pre>finished</pre></details></td>
+        <td class="num mono">2586</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  
+</section>
+</div>
+</main>
+  
+</body>
+</html>

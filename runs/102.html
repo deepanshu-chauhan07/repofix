@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run 102 · RepoFix</title>
+  <link rel="stylesheet" href="/repofix/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/repofix/">RepoFix</a>
+    <nav>
+      
+      <a href="/repofix/" aria-current="page">Runs</a>
+      
+      <a href="/repofix/jobs.html">Jobs</a>
+      
+      <a href="/repofix/policy.html">Policy</a>
+      
+      <a href="/repofix/benchmark.html">Benchmark</a>
+      
+    </nav>
+  </header>
+  <div class="snapshot">Read-only snapshot of the RepoFix dashboard, built 2026-12-16 from real runs. Runs 1–99: live GitHub App runs on repofix-demo. Runs 101+: benchmark runs, where GitHub is simulated. Nothing here can start a run. <a href="https://github.com/deepanshu-chauhan07/repofix">Source on GitHub</a>.</div><main>
+<p class="crumbs"><a href="/repofix/">Runs</a> / 102</p>
+<h1><span class="mono">#1</span> Discount applied twice when cart has a bundle item</h1>
+<div id="live" data-stream="/runs/102/stream" data-partial="/runs/102/live">
+<p class="runhead"><span class="state state-warning">NEEDS_HUMAN</span>
+  · fix
+  · <span class="mono">ollama-qwen2.5-coder-7b</span> · <span class="mono">7m 22s</span>
+  · <span class="muted">no PR</span>
+  <br><span class="muted">could not reproduce the bug: the reproduction test errored instead of failing: tests/test_repofix_1.py::test_bundle_discount_overrides_product_discount (agent stopped: no_tool_call)</span></p>
+<dl class="facts">
+  <div><dt>Type</dt><dd>fix</dd></div>
+  <div><dt>State</dt><dd><span class="state state-warning">NEEDS_HUMAN</span></dd></div>
+  <div><dt>Reason</dt><dd>could not reproduce the bug: the reproduction test errored instead of failing: tests/test_repofix_1.py::test_bundle_discount_overrides_product_discount (agent stopped: no_tool_call)</dd></div>
+  <div><dt>Repo</dt><dd class="mono"><a href="https://github.com/deepanshu-chauhan07/repofix-demo/issues/1">deepanshu-chauhan07/repofix-demo</a></dd></div>
+  <div><dt>Base</dt><dd class="mono">614aa4efd4</dd></div>
+  <div><dt>Model</dt><dd class="mono">ollama-qwen2.5-coder-7b</dd></div>
+  <div><dt>Tokens</dt><dd class="mono">7,287</dd></div>
+  <div><dt>Duration</dt><dd class="mono">7m 22s</dd></div>
+  <div><dt>Pull request</dt><dd class="mono">none</dd></div>
+</dl>
+
+
+
+<section>
+  <h2>Timeline</h2>
+  <table class="grid">
+    <thead><tr><th>Time (UTC)</th><th>State</th><th>Detail</th></tr></thead>
+    <tbody>
+    
+      <tr><td class="mono">22:00:05</td><td class="mono">RECEIVED</td><td>https://github.com/deepanshu-chauhan07/repofix-demo/issues/1</td></tr>
+    
+      <tr><td class="mono">22:00:05</td><td class="mono">TRIAGED</td><td>bug</td></tr>
+    
+      <tr><td class="mono">22:00:09</td><td class="mono">SANDBOX_READY</td><td>46 passing tests, 0 flaky</td></tr>
+    
+      <tr><td class="mono">22:07:27</td><td class="mono">NEEDS_HUMAN</td><td>could not reproduce the bug: the reproduction test errored instead of failing: tests/test_repofix_1.py::test_bundle_discount_overrides_product_discount (agent stopped: no_tool_call)</td></tr>
+    
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Proof gate</h2>
+  <p class="muted">The proof gate did not run.</p>
+</section>
+
+<section>
+  <h2>Change</h2>
+  <p class="muted">No change was produced.</p>
+</section>
+
+<section>
+  <h2>Policy</h2>
+  
+  <p>Source: .repofix.yml at 614aa4e</p>
+  <table class="grid kv">
+  <tbody>
+  
+    <tr><td class="mono">allowed_paths</td><td class="mono">shop/</td></tr>
+  
+    <tr><td class="mono">blocked_paths</td><td class="mono">.github/</td></tr>
+  
+    <tr><td class="mono">max_files_changed</td><td class="mono">3</td></tr>
+  
+    <tr><td class="mono">test_command</td><td class="mono">pytest -q</td></tr>
+  
+    <tr><td class="mono">budget</td><td class="mono">25 steps, 150,000 tokens, 15 min</td></tr>
+  
+    <tr><td class="mono">review_rounds</td><td class="mono">2</td></tr>
+  
+  </tbody>
+</table>
+  
+</section>
+
+<section>
+  <h2>Sandbox log</h2>
+  <pre class="log">22:00:05 policy: .repofix.yml at 614aa4e
+22:00:05 sandbox: repofix-sbx-13d9547bdf6c
+22:00:09 baseline: 46 stable, 0 flaky
+</pre>
+</section>
+
+<section>
+  <h2>Agent steps <span class="muted">(2)</span></h2>
+  
+  <table class="grid steps">
+    <thead><tr><th class="num">#</th><th>Phase</th><th>Tool</th><th>Arguments</th><th>Result</th><th class="num">Tokens</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td class="num mono">1</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">write_test</td>
+        <td class="mono args">{"content": "import pytest\nfrom shop.cart import Cart, CartLine\nfrom shop.pricing import Product\n\n@pytest.fixture\ndef cart_with_bundle_and_promotion():\n    product_mug = Product(\u0027MUG-01\u0027, 20.00, promotion_percent=10)\n    product_plate = Product(\u0027PLT-03\u0027, 2.00)\n    cart = Cart()\n    cart.add(CartLine(False, product_mug.price, product_mug.promotion_percent))\n    cart.add(CartLine(False, product_plate.price, 0))\n    return cart\n\ndef test_bundle_discount_overrides_product_discount(cart_with_bundle_and_promotion):\n    assert cart_with_bundle_and_promotion.total == 14.20"}</td>
+        <td><details><summary class="mono">wrote tests/test_repofix_1.py (15 lines)</summary><pre>wrote tests/test_repofix_1.py (15 lines)</pre></details></td>
+        <td class="num mono">1553</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">2</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">run_tests</td>
+        <td class="mono args">{"targets": ["tests/test_repofix_1.py"]}</td>
+        <td><details><summary class="mono">passed: 0, failed: 1</summary><pre>passed: 0, failed: 1
+FAILED tests/test_repofix_1.py::test_bundle_discount_overrides_product_discount
+--- output (tail) ---
+E                                                                        [100%]
+==================================== ERRORS ====================================
+______ ERROR at setup of test_bundle_discount_overrides_product_discount _______
+
+    @pytest.fixture
+    def cart_with_bundle_and_promotion():
+&gt;       product_mug = Product(&#39;MUG-01&#39;, 20.00, promotion_percent=10)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Product.__init__() got an unexpected keyword argument &#39;promotion_percent&#39;
+
+tests/test_repofix_1.py:7: TypeError
+=========================== short test summary info ============================
+ERROR tests/test_repofix_1.py::test_bundle_discount_overrides_product_discount
+1 error in 0.03s
+</pre></details></td>
+        <td class="num mono">1624</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  
+</section>
+</div>
+</main>
+  
+</body>
+</html>

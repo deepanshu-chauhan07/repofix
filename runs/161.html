@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run 161 · RepoFix</title>
+  <link rel="stylesheet" href="/repofix/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/repofix/">RepoFix</a>
+    <nav>
+      
+      <a href="/repofix/" aria-current="page">Runs</a>
+      
+      <a href="/repofix/jobs.html">Jobs</a>
+      
+      <a href="/repofix/policy.html">Policy</a>
+      
+      <a href="/repofix/benchmark.html">Benchmark</a>
+      
+    </nav>
+  </header>
+  <div class="snapshot">Read-only snapshot of the RepoFix dashboard, built 2026-12-16 from real runs. Runs 1–99: live GitHub App runs on repofix-demo. Runs 101+: benchmark runs, where GitHub is simulated. Nothing here can start a run. <a href="https://github.com/deepanshu-chauhan07/repofix">Source on GitHub</a>.</div><main>
+<p class="crumbs"><a href="/repofix/">Runs</a> / 161</p>
+<h1><span class="mono">#17</span> Split payments are one cent short</h1>
+<div id="live" data-stream="/runs/161/stream" data-partial="/runs/161/live">
+<p class="runhead"><span class="state state-good">PR_OPEN</span>
+  · fix
+  · <span class="mono">groq-gpt-oss-120b</span> · <span class="mono">4m 04s</span>
+  · <a class="mono">PR 101</a>
+  </p>
+<dl class="facts">
+  <div><dt>Type</dt><dd>fix</dd></div>
+  <div><dt>State</dt><dd><span class="state state-good">PR_OPEN</span></dd></div>
+  <div><dt>Reason</dt><dd>fake-github://deepanshu-chauhan07/repofix-demo/pull/101</dd></div>
+  <div><dt>Repo</dt><dd class="mono"><a href="https://github.com/deepanshu-chauhan07/repofix-demo/issues/17">deepanshu-chauhan07/repofix-demo</a></dd></div>
+  <div><dt>Base</dt><dd class="mono">86a31f9c71</dd></div>
+  <div><dt>Model</dt><dd class="mono">groq-gpt-oss-120b</dd></div>
+  <div><dt>Tokens</dt><dd class="mono">35,897</dd></div>
+  <div><dt>Duration</dt><dd class="mono">4m 04s</dd></div>
+  <div><dt>Pull request</dt><dd class="mono"><a>fake-github://deepanshu-chauhan07/repofix-demo/pull/101</a></dd></div>
+</dl>
+
+
+
+<section>
+  <h2>Timeline</h2>
+  <table class="grid">
+    <thead><tr><th>Time (UTC)</th><th>State</th><th>Detail</th></tr></thead>
+    <tbody>
+    
+      <tr><td class="mono">09:30:47</td><td class="mono">RECEIVED</td><td>https://github.com/deepanshu-chauhan07/repofix-demo/issues/17</td></tr>
+    
+      <tr><td class="mono">09:30:49</td><td class="mono">TRIAGED</td><td>bug</td></tr>
+    
+      <tr><td class="mono">09:30:55</td><td class="mono">SANDBOX_READY</td><td>46 passing tests, 0 flaky</td></tr>
+    
+      <tr><td class="mono">09:32:29</td><td class="mono">REPRODUCED</td><td>1 assertion failure(s): tests/test_repofix_17.py::test_split_three_parts_extra_cent</td></tr>
+    
+      <tr><td class="mono">09:34:42</td><td class="mono">PATCHED</td><td>2 files changed</td></tr>
+    
+      <tr><td class="mono">09:34:50</td><td class="mono">VERIFIED</td><td>all proof checks passed</td></tr>
+    
+      <tr><td class="mono">09:34:51</td><td class="mono">PR_OPEN</td><td>fake-github://deepanshu-chauhan07/repofix-demo/pull/101</td></tr>
+    
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Proof gate</h2>
+  
+  <table class="grid">
+    <thead><tr><th>Check</th><th>Result</th><th>Detail</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td class="mono">frozen_test_intact</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>unchanged since reproduction</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">tests_unchanged</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>no test or test configuration changed</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">suspicious_patch</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>no suspicious code added</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">policy</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>1 file changed, within the policy</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">fail_to_pass</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>1 passed in all 3 runs</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">pass_to_pass</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>46 tests pass in all 3 runs</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">consistent_results</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>same results in all 3 runs</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">revert_check</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>fails again without the fix</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  
+</section>
+
+<section>
+  <h2>Change</h2>
+  
+  <pre class="diff"><span class="meta">diff --git a/shop/money.py b/shop/money.py</span>
+<span class="meta">index bb1a7d4..2fc21c5 100644</span>
+<span class="meta">--- a/shop/money.py</span>
+<span class="meta">+++ b/shop/money.py</span>
+<span class="hunk">@@ -13,8 +13,23 @@ def format_price(amount: Decimal) -&gt; str:</span>
+<span class="ctx"> </span>
+<span class="ctx"> </span>
+<span class="ctx"> def split_payment(total: Decimal, parts: int) -&gt; list[Decimal]:</span>
+<span class="del">-    &#34;&#34;&#34;Split a total into `parts` amounts that add up exactly; earlier parts take the extra cents.&#34;&#34;&#34;</span>
+<span class="add">+    &#34;&#34;&#34;Split a total into `parts` amounts that add up exactly; earlier parts take the extra cents.</span>
+<span class="add">+</span>
+<span class="add">+    The function distributes any leftover cent(s) to the earliest parts so that the sum of the</span>
+<span class="add">+    returned amounts equals the original ``total``.  It works by converting the total to an integer</span>
+<span class="add">+    number of cents, performing integer division, and then allocating the remainder.</span>
+<span class="add">+    &#34;&#34;&#34;</span>
+<span class="ctx">     if parts &lt; 1:</span>
+<span class="ctx">         raise ValueError(&#34;parts must be at least 1&#34;)</span>
+<span class="del">-    share = (total / parts).quantize(CENT, rounding=ROUND_HALF_UP)</span>
+<span class="del">-    return [share] * parts</span>
+<span class="add">+    # Ensure total is rounded to the nearest cent first</span>
+<span class="add">+    total = total.quantize(CENT, rounding=ROUND_HALF_UP)</span>
+<span class="add">+    # Work in integer cents to avoid floating‑point issues</span>
+<span class="add">+    total_cents = int((total * 100).to_integral_value())</span>
+<span class="add">+    base_cents = total_cents // parts</span>
+<span class="add">+    remainder = total_cents % parts</span>
+<span class="add">+    result: list[Decimal] = []</span>
+<span class="add">+    for i in range(parts):</span>
+<span class="add">+        cents = base_cents + (1 if i &lt; remainder else 0)</span>
+<span class="add">+        result.append(Decimal(cents) / Decimal(100))</span>
+<span class="add">+    return result</span>
+<span class="add">+</span>
+<span class="meta">diff --git a/tests/test_repofix_17.py b/tests/test_repofix_17.py</span>
+<span class="meta">new file mode 100644</span>
+<span class="meta">index 0000000..6bac400</span>
+<span class="meta">--- /dev/null</span>
+<span class="meta">+++ b/tests/test_repofix_17.py</span>
+<span class="hunk">@@ -0,0 +1,13 @@</span>
+<span class="add">+import pytest</span>
+<span class="add">+from decimal import Decimal</span>
+<span class="add">+from shop.money import split_payment</span>
+<span class="add">+</span>
+<span class="add">+def test_split_three_parts_extra_cent():</span>
+<span class="add">+    # Splitting 10.00 into 3 parts should distribute the extra cent to the first part</span>
+<span class="add">+    result = split_payment(Decimal(&#34;10.00&#34;), 3)</span>
+<span class="add">+    # Expect the parts to sum exactly to the total</span>
+<span class="add">+    assert sum(result) == Decimal(&#34;10.00&#34;)</span>
+<span class="add">+    # Expect the first part to be one cent larger than the others</span>
+<span class="add">+    assert result[0] == Decimal(&#34;3.34&#34;)</span>
+<span class="add">+    assert result[1] == Decimal(&#34;3.33&#34;)</span>
+<span class="add">+    assert result[2] == Decimal(&#34;3.33&#34;)</span>
+</pre>
+  
+</section>
+
+<section>
+  <h2>Policy</h2>
+  
+  <p>Source: .repofix.yml at 86a31f9</p>
+  <table class="grid kv">
+  <tbody>
+  
+    <tr><td class="mono">allowed_paths</td><td class="mono">shop/</td></tr>
+  
+    <tr><td class="mono">blocked_paths</td><td class="mono">.github/</td></tr>
+  
+    <tr><td class="mono">max_files_changed</td><td class="mono">3</td></tr>
+  
+    <tr><td class="mono">test_command</td><td class="mono">pytest -q</td></tr>
+  
+    <tr><td class="mono">budget</td><td class="mono">25 steps, 150,000 tokens, 15 min</td></tr>
+  
+    <tr><td class="mono">review_rounds</td><td class="mono">2</td></tr>
+  
+  </tbody>
+</table>
+  
+</section>
+
+<section>
+  <h2>Sandbox log</h2>
+  <pre class="log">09:30:50 policy: .repofix.yml at 86a31f9
+09:30:50 sandbox: repofix-sbx-13d9547bdf6c
+09:30:55 baseline: 46 stable, 0 flaky
+09:34:46 run 1: 47 passed, 0 failed, 0 errored
+09:34:49 run 2: 47 passed, 0 failed, 0 errored
+09:34:50 run 3: 47 passed, 0 failed, 0 errored
+</pre>
+</section>
+
+<section>
+  <h2>Agent steps <span class="muted">(15)</span></h2>
+  
+  <table class="grid steps">
+    <thead><tr><th class="num">#</th><th>Phase</th><th>Tool</th><th>Arguments</th><th>Result</th><th class="num">Tokens</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td class="num mono">1</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"line_end": 400, "line_start": 1, "path": "shop/money.py"}</td>
+        <td><details><summary class="mono">ERROR: bad arguments for read_file: ToolBox._t_read_file() got an unexpected keyword argum</summary><pre>ERROR: bad arguments for read_file: ToolBox._t_read_file() got an unexpected keyword argument &#39;line_end&#39;</pre></details></td>
+        <td class="num mono">1293</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">2</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"path": "shop/money.py"}</td>
+        <td><details><summary class="mono">1: &#34;&#34;&#34;Money formatting and splitting.&#34;&#34;&#34;</summary><pre>1: &#34;&#34;&#34;Money formatting and splitting.&#34;&#34;&#34;
+2: 
+3: from decimal import ROUND_HALF_UP, Decimal
+4: 
+5: from shop.pricing import CENT
+6: 
+7: 
+8: def format_price(amount: Decimal) -&gt; str:
+9:     &#34;&#34;&#34;Rupee amounts with thousands separators, e.g. ₹1,234.50 and -₹5.00.&#34;&#34;&#34;
+10:     q = amount.quantize(CENT, rounding=ROUND_HALF_UP)
+11:     sign = &#34;-&#34; if q &lt; 0 else &#34;&#34;
+12:     return f&#34;{sign}₹{abs(q):,.2f}&#34;
+13: 
+14: 
+15: def split_payment(total: Decimal, parts: int) -&gt; list[Decimal]:
+16:     &#34;&#34;&#34;Split a total into `parts` amounts that add up exactly; earlier parts take the extra cents.&#34;&#34;&#34;
+17:     if parts &lt; 1:
+18:         raise ValueError(&#34;parts must be at least 1&#34;)
+19:     share = (total / parts).quantize(CENT, rounding=ROUND_HALF_UP)
+20:     return [share] * parts</pre></details></td>
+        <td class="num mono">1331</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">3</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"path": "tests/test_money.py"}</td>
+        <td><details><summary class="mono">1: from decimal import Decimal</summary><pre>1: from decimal import Decimal
+2: 
+3: import pytest
+4: 
+5: from shop.money import format_price, split_payment
+6: 
+7: 
+8: def test_format_small_price():
+9:     assert format_price(Decimal(&#34;5&#34;)) == &#34;₹5.00&#34;
+10: 
+11: 
+12: def test_format_negative_price():
+13:     assert format_price(Decimal(&#34;-5&#34;)) == &#34;-₹5.00&#34;
+14: 
+15: 
+16: def test_split_even():
+17:     assert split_payment(Decimal(&#34;10.00&#34;), 2) == [Decimal(&#34;5.00&#34;), Decimal(&#34;5.00&#34;)]
+18: 
+19: 
+20: def test_split_needs_parts():
+21:     with pytest.raises(ValueError):
+22:         split_payment(Decimal(&#34;10.00&#34;), 0)
+23: 
+24: 
+25: def test_split_into_three_even_parts():
+26:     assert split_payment(Decimal(&#34;9.00&#34;), 3) == [Decimal(&#34;3.00&#34;)] * 3</pre></details></td>
+        <td class="num mono">1625</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">4</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">write_test</td>
+        <td class="mono args">{"content": "import pytest\nfrom decimal import Decimal\nfrom shop.money import split_payment\n\ndef test_split_three_parts_extra_cent():\n    # Splitting 10.00 into 3 parts should distribute the extra cent to the first part\n    result = split_payment(Decimal(\"10.00\"), 3)\n    # Expect the parts to sum exactly to the total\n    assert sum(result) == Decimal(\"10.00\")\n    # Expect the first part to be one cent larger than the others\n    assert result[0] == Decimal(\"3.34\")\n    assert result[1] == Decimal(\"3.33\")\n    assert result[2] == Decimal(\"3.33\")\n"}</td>
+        <td><details><summary class="mono">wrote tests/test_repofix_17.py (13 lines)</summary><pre>wrote tests/test_repofix_17.py (13 lines)</pre></details></td>
+        <td class="num mono">2319</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">5</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">run_tests</td>
+        <td class="mono args">{"targets": ["tests/test_repofix_17.py"]}</td>
+        <td><details><summary class="mono">passed: 0, failed: 1</summary><pre>passed: 0, failed: 1
+FAILED tests/test_repofix_17.py::test_split_three_parts_extra_cent
+--- output (tail) ---
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________________ test_split_three_parts_extra_cent _______________________
+
+    def test_split_three_parts_extra_cent():
+        # Splitting 10.00 into 3 parts should distribute the extra cent to the first part
+        result = split_payment(Decimal(&#34;10.00&#34;), 3)
+        # Expect the parts to sum exactly to the total
+&gt;       assert sum(result) == Decimal(&#34;10.00&#34;)
+E       AssertionError: assert Decimal(&#39;9.99&#39;) == Decimal(&#39;10.00&#39;)
+E        +  where Decimal(&#39;9.99&#39;) = sum([Decimal(&#39;3.33&#39;), Decimal(&#39;3.33&#39;), Decimal(&#39;3.33&#39;)])
+E        +  and   Decimal(&#39;10.00&#39;) = Decimal(&#39;10.00&#39;)
+
+tests/test_repofix_17.py:9: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_repofix_17.py::test_split_three_parts_extra_cent - Assertio...
+1 failed in 0.05s
+</pre></details></td>
+        <td class="num mono">2055</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">6</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">finish</td>
+        <td class="mono args">{"summary": "split_payment does not distribute extra cent, sum of parts is short"}</td>
+        <td><details><summary class="mono">finished</summary><pre>finished</pre></details></td>
+        <td class="num mono">2395</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">7</td>
+        <td class="mono">fix</td>
+        <td class="mono">search</td>
+        <td class="mono args">{"path": "", "query": "split_payment"}</td>
+        <td><details><summary class="mono">ERROR: bad arguments for search: ToolBox._t_search() got an unexpected keyword argument &#39;p</summary><pre>ERROR: bad arguments for search: ToolBox._t_search() got an unexpected keyword argument &#39;path&#39;</pre></details></td>
+        <td class="num mono">1481</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">8</td>
+        <td class="mono">fix</td>
+        <td class="mono">search</td>
+        <td class="mono args">{"query": "def split_payment"}</td>
+        <td><details><summary class="mono">shop/money.py:15: def split_payment(total: Decimal, parts: int) -&gt; list[Decimal]:</summary><pre>shop/money.py:15: def split_payment(total: Decimal, parts: int) -&gt; list[Decimal]:</pre></details></td>
+        <td class="num mono">1523</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">9</td>
+        <td class="mono">fix</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"line_end": 400, "line_start": 1, "path": "shop/money.py"}</td>
+        <td><details><summary class="mono">ERROR: bad arguments for read_file: ToolBox._t_read_file() got an unexpected keyword argum</summary><pre>ERROR: bad arguments for read_file: ToolBox._t_read_file() got an unexpected keyword argument &#39;line_end&#39;</pre></details></td>
+        <td class="num mono">1593</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">10</td>
+        <td class="mono">fix</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"path": "shop/money.py"}</td>
+        <td><details><summary class="mono">1: &#34;&#34;&#34;Money formatting and splitting.&#34;&#34;&#34;</summary><pre>1: &#34;&#34;&#34;Money formatting and splitting.&#34;&#34;&#34;
+2: 
+3: from decimal import ROUND_HALF_UP, Decimal
+4: 
+5: from shop.pricing import CENT
+6: 
+7: 
+8: def format_price(amount: Decimal) -&gt; str:
+9:     &#34;&#34;&#34;Rupee amounts with thousands separators, e.g. ₹1,234.50 and -₹5.00.&#34;&#34;&#34;
+10:     q = amount.quantize(CENT, rounding=ROUND_HALF_UP)
+11:     sign = &#34;-&#34; if q &lt; 0 else &#34;&#34;
+12:     return f&#34;{sign}₹{abs(q):,.2f}&#34;
+13: 
+14: 
+15: def split_payment(total: Decimal, parts: int) -&gt; list[Decimal]:
+16:     &#34;&#34;&#34;Split a total into `parts` amounts that add up exactly; earlier parts take the extra cents.&#34;&#34;&#34;
+17:     if parts &lt; 1:
+18:         raise ValueError(&#34;parts must be at least 1&#34;)
+19:     share = (total / parts).quantize(CENT, rounding=ROUND_HALF_UP)
+20:     return [share] * parts</pre></details></td>
+        <td class="num mono">1655</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">11</td>
+        <td class="mono">fix</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"path": "tests/test_money.py"}</td>
+        <td><details><summary class="mono">1: from decimal import Decimal</summary><pre>1: from decimal import Decimal
+2: 
+3: import pytest
+4: 
+5: from shop.money import format_price, split_payment
+6: 
+7: 
+8: def test_format_small_price():
+9:     assert format_price(Decimal(&#34;5&#34;)) == &#34;₹5.00&#34;
+10: 
+11: 
+12: def test_format_negative_price():
+13:     assert format_price(Decimal(&#34;-5&#34;)) == &#34;-₹5.00&#34;
+14: 
+15: 
+16: def test_split_even():
+17:     assert split_payment(Decimal(&#34;10.00&#34;), 2) == [Decimal(&#34;5.00&#34;), Decimal(&#34;5.00&#34;)]
+18: 
+19: 
+20: def test_split_needs_parts():
+21:     with pytest.raises(ValueError):
+22:         split_payment(Decimal(&#34;10.00&#34;), 0)
+23: 
+24: 
+25: def test_split_into_three_even_parts():
+26:     assert split_payment(Decimal(&#34;9.00&#34;), 3) == [Decimal(&#34;3.00&#34;)] * 3</pre></details></td>
+        <td class="num mono">2146</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">12</td>
+        <td class="mono">fix</td>
+        <td class="mono">edit_file</td>
+        <td class="mono args">{"new": "def split_payment(total: Decimal, parts: int) -\u003e list[Decimal]:\n    \"\"\"Split a total into `parts` amounts that add up exactly; earlier parts take the extra cents.\n\n    The function distributes any leftover cent(s) to the earliest parts so that the sum of the\n    returned amounts equals the original ``total``.  It works by converting the total to an integer\n    number of cents, performing integer division, and then allocating the remainder.\n    \"\"\"\n    if parts \u003c 1:\n        raise ValueError(\"parts must be at least 1\")\n    # Ensure total is rounded to the nearest cent first\n    total = total.quantize(CENT, rounding=ROUND_HALF_UP)\n    # Work in integer cents to avoid floating\u2011point issues\n    total_cents = int((total * 100).to_integral_value())\n    base_cents = total_cents // parts\n    remainder = total_cents % parts\n    result: list[Decimal] = []\n    for i in range(parts):\n        cents = base_cents + (1 if i \u003c remainder else 0)\n        result.append(Decimal(cents) / Decimal(100))\n    return result\n", "old": "def split_payment(total: Decimal, parts: int) -\u003e list[Decimal]:\n    \"\"\"Split a total into `parts` amounts that add up exactly; earlier parts take the extra cents.\"\"\"\n    if parts \u003c 1:\n        raise ValueError(\"parts must be at least 1\")\n    share = (total / parts).quantize(CENT, rounding=ROUND_HALF_UP)\n    return [share] * parts", "path": "shop/money.py"}</td>
+        <td><details><summary class="mono">edited shop/money.py</summary><pre>edited shop/money.py</pre></details></td>
+        <td class="num mono">2762</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">13</td>
+        <td class="mono">fix</td>
+        <td class="mono">run_tests</td>
+        <td class="mono args">{"path": ["-q"], "targets": ["tests"]}</td>
+        <td><details><summary class="mono">ERROR: bad arguments for run_tests: ToolBox._t_run_tests() got an unexpected keyword argum</summary><pre>ERROR: bad arguments for run_tests: ToolBox._t_run_tests() got an unexpected keyword argument &#39;path&#39;</pre></details></td>
+        <td class="num mono">2675</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">14</td>
+        <td class="mono">fix</td>
+        <td class="mono">run_tests</td>
+        <td class="mono args">{"targets": []}</td>
+        <td><details><summary class="mono">passed: 47, failed: 0</summary><pre>passed: 47, failed: 0
+--- output (tail) ---
+...............................................                          [100%]
+47 passed in 0.23s
+</pre></details></td>
+        <td class="num mono">2667</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">15</td>
+        <td class="mono">fix</td>
+        <td class="mono">finish</td>
+        <td class="mono args">{"root_cause": "split_payment rounded each share independently, losing leftover cents for uneven splits", "summary": "Reimplemented split_payment to work in integer cents, distributing remainder to early parts, ensuring sum equals total"}</td>
+        <td><details><summary class="mono">finished</summary><pre>finished</pre></details></td>
+        <td class="num mono">2870</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  
+</section>
+</div>
+</main>
+  
+</body>
+</html>

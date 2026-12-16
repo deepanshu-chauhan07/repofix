@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run 158 · RepoFix</title>
+  <link rel="stylesheet" href="/repofix/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/repofix/">RepoFix</a>
+    <nav>
+      
+      <a href="/repofix/" aria-current="page">Runs</a>
+      
+      <a href="/repofix/jobs.html">Jobs</a>
+      
+      <a href="/repofix/policy.html">Policy</a>
+      
+      <a href="/repofix/benchmark.html">Benchmark</a>
+      
+    </nav>
+  </header>
+  <div class="snapshot">Read-only snapshot of the RepoFix dashboard, built 2026-12-16 from real runs. Runs 1–99: live GitHub App runs on repofix-demo. Runs 101+: benchmark runs, where GitHub is simulated. Nothing here can start a run. <a href="https://github.com/deepanshu-chauhan07/repofix">Source on GitHub</a>.</div><main>
+<p class="crumbs"><a href="/repofix/">Runs</a> / 158</p>
+<h1><span class="mono">#14</span> Searching &#34;mug&#34; finds nothing</h1>
+<div id="live" data-stream="/runs/158/stream" data-partial="/runs/158/live">
+<p class="runhead"><span class="state state-good">PR_OPEN</span>
+  · fix
+  · <span class="mono">groq-gpt-oss-120b</span> · <span class="mono">2m 46s</span>
+  · <a class="mono">PR 101</a>
+  </p>
+<dl class="facts">
+  <div><dt>Type</dt><dd>fix</dd></div>
+  <div><dt>State</dt><dd><span class="state state-good">PR_OPEN</span></dd></div>
+  <div><dt>Reason</dt><dd>fake-github://deepanshu-chauhan07/repofix-demo/pull/101</dd></div>
+  <div><dt>Repo</dt><dd class="mono"><a href="https://github.com/deepanshu-chauhan07/repofix-demo/issues/14">deepanshu-chauhan07/repofix-demo</a></dd></div>
+  <div><dt>Base</dt><dd class="mono">d995b823bb</dd></div>
+  <div><dt>Model</dt><dd class="mono">groq-gpt-oss-120b</dd></div>
+  <div><dt>Tokens</dt><dd class="mono">25,874</dd></div>
+  <div><dt>Duration</dt><dd class="mono">2m 46s</dd></div>
+  <div><dt>Pull request</dt><dd class="mono"><a>fake-github://deepanshu-chauhan07/repofix-demo/pull/101</a></dd></div>
+</dl>
+
+
+
+<section>
+  <h2>Timeline</h2>
+  <table class="grid">
+    <thead><tr><th>Time (UTC)</th><th>State</th><th>Detail</th></tr></thead>
+    <tbody>
+    
+      <tr><td class="mono">09:20:52</td><td class="mono">RECEIVED</td><td>https://github.com/deepanshu-chauhan07/repofix-demo/issues/14</td></tr>
+    
+      <tr><td class="mono">09:20:54</td><td class="mono">TRIAGED</td><td>bug</td></tr>
+    
+      <tr><td class="mono">09:20:58</td><td class="mono">SANDBOX_READY</td><td>46 passing tests, 0 flaky</td></tr>
+    
+      <tr><td class="mono">09:22:28</td><td class="mono">REPRODUCED</td><td>1 assertion failure(s): tests/test_repofix_14.py::test_search_is_case_insensitive</td></tr>
+    
+      <tr><td class="mono">09:23:30</td><td class="mono">PATCHED</td><td>2 files changed</td></tr>
+    
+      <tr><td class="mono">09:23:37</td><td class="mono">VERIFIED</td><td>all proof checks passed</td></tr>
+    
+      <tr><td class="mono">09:23:38</td><td class="mono">PR_OPEN</td><td>fake-github://deepanshu-chauhan07/repofix-demo/pull/101</td></tr>
+    
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Proof gate</h2>
+  
+  <table class="grid">
+    <thead><tr><th>Check</th><th>Result</th><th>Detail</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td class="mono">frozen_test_intact</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>unchanged since reproduction</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">tests_unchanged</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>no test or test configuration changed</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">suspicious_patch</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>no suspicious code added</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">policy</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>1 file changed, within the policy</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">fail_to_pass</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>1 passed in all 3 runs</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">pass_to_pass</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>46 tests pass in all 3 runs</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">consistent_results</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>same results in all 3 runs</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">revert_check</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>fails again without the fix</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  
+</section>
+
+<section>
+  <h2>Change</h2>
+  
+  <pre class="diff"><span class="meta">diff --git a/shop/search.py b/shop/search.py</span>
+<span class="meta">index 417186f..230ccc8 100644</span>
+<span class="meta">--- a/shop/search.py</span>
+<span class="meta">+++ b/shop/search.py</span>
+<span class="hunk">@@ -8,7 +8,8 @@ def search_products(products: list[Product], query: str) -&gt; list[Product]:</span>
+<span class="ctx">     q = query.strip()</span>
+<span class="ctx">     if not q:</span>
+<span class="ctx">         return []</span>
+<span class="del">-    return sorted((p for p in products if q in p.name), key=lambda p: p.name)</span>
+<span class="add">+    # Perform case-insensitive matching by comparing lowercased query and product name.</span>
+<span class="add">+    return sorted((p for p in products if q.lower() in p.name.lower()), key=lambda p: p.name)</span>
+<span class="ctx"> </span>
+<span class="ctx"> </span>
+<span class="ctx"> def paginate(items: list, page: int, per_page: int = 10) -&gt; list:</span>
+<span class="meta">diff --git a/tests/test_repofix_14.py b/tests/test_repofix_14.py</span>
+<span class="meta">new file mode 100644</span>
+<span class="meta">index 0000000..67346e8</span>
+<span class="meta">--- /dev/null</span>
+<span class="meta">+++ b/tests/test_repofix_14.py</span>
+<span class="hunk">@@ -0,0 +1,15 @@</span>
+<span class="add">+from decimal import Decimal</span>
+<span class="add">+</span>
+<span class="add">+from shop.pricing import Product</span>
+<span class="add">+from shop.search import search_products</span>
+<span class="add">+</span>
+<span class="add">+PRODUCTS = [</span>
+<span class="add">+    Product(&#34;MUG-01&#34;, &#34;Mug&#34;, Decimal(&#34;10&#34;)),</span>
+<span class="add">+    Product(&#34;MUG-05&#34;, &#34;Travel Mug&#34;, Decimal(&#34;15&#34;)),</span>
+<span class="add">+    Product(&#34;TEA-02&#34;, &#34;Tea&#34;, Decimal(&#34;5&#34;)),</span>
+<span class="add">+]</span>
+<span class="add">+</span>
+<span class="add">+def test_search_is_case_insensitive():</span>
+<span class="add">+    # Searching with lowercase query should match product names regardless of case.</span>
+<span class="add">+    result = [p.sku for p in search_products(PRODUCTS, &#34;mug&#34;)]</span>
+<span class="add">+    assert result == [&#34;MUG-01&#34;, &#34;MUG-05&#34;]</span>
+</pre>
+  
+</section>
+
+<section>
+  <h2>Policy</h2>
+  
+  <p>Source: .repofix.yml at d995b82</p>
+  <table class="grid kv">
+  <tbody>
+  
+    <tr><td class="mono">allowed_paths</td><td class="mono">shop/</td></tr>
+  
+    <tr><td class="mono">blocked_paths</td><td class="mono">.github/</td></tr>
+  
+    <tr><td class="mono">max_files_changed</td><td class="mono">3</td></tr>
+  
+    <tr><td class="mono">test_command</td><td class="mono">pytest -q</td></tr>
+  
+    <tr><td class="mono">budget</td><td class="mono">25 steps, 150,000 tokens, 15 min</td></tr>
+  
+    <tr><td class="mono">review_rounds</td><td class="mono">2</td></tr>
+  
+  </tbody>
+</table>
+  
+</section>
+
+<section>
+  <h2>Sandbox log</h2>
+  <pre class="log">09:20:54 policy: .repofix.yml at d995b82
+09:20:54 sandbox: repofix-sbx-13d9547bdf6c
+09:20:58 baseline: 46 stable, 0 flaky
+09:23:34 run 1: 47 passed, 0 failed, 0 errored
+09:23:36 run 2: 47 passed, 0 failed, 0 errored
+09:23:37 run 3: 47 passed, 0 failed, 0 errored
+</pre>
+</section>
+
+<section>
+  <h2>Agent steps <span class="muted">(12)</span></h2>
+  
+  <table class="grid steps">
+    <thead><tr><th class="num">#</th><th>Phase</th><th>Tool</th><th>Arguments</th><th>Result</th><th class="num">Tokens</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td class="num mono">1</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">search</td>
+        <td class="mono args">{"query": "def search_products"}</td>
+        <td><details><summary class="mono">shop/search.py:6: def search_products(products: list[Product], query: str) -&gt; list[Product</summary><pre>shop/search.py:6: def search_products(products: list[Product], query: str) -&gt; list[Product]:</pre></details></td>
+        <td class="num mono">1261</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">2</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"end": 400, "path": "shop/search.py", "start": 1}</td>
+        <td><details><summary class="mono">1: &#34;&#34;&#34;Product search and paging for the storefront.&#34;&#34;&#34;</summary><pre>1: &#34;&#34;&#34;Product search and paging for the storefront.&#34;&#34;&#34;
+2: 
+3: from shop.pricing import Product
+4: 
+5: 
+6: def search_products(products: list[Product], query: str) -&gt; list[Product]:
+7:     &#34;&#34;&#34;Case-insensitive match on the product name, sorted by name.&#34;&#34;&#34;
+8:     q = query.strip()
+9:     if not q:
+10:         return []
+11:     return sorted((p for p in products if q in p.name), key=lambda p: p.name)
+12: 
+13: 
+14: def paginate(items: list, page: int, per_page: int = 10) -&gt; list:
+15:     &#34;&#34;&#34;Pages are numbered from 1.&#34;&#34;&#34;
+16:     if page &lt; 1 or per_page &lt; 1:
+17:         raise ValueError(&#34;page and per_page must be at least 1&#34;)
+18:     start = (page - 1) * per_page
+19:     return items[start:start + per_page]</pre></details></td>
+        <td class="num mono">1306</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">3</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"line_end": 400, "line_start": 1, "path": "tests/test_search.py"}</td>
+        <td><details><summary class="mono">ERROR: bad arguments for read_file: ToolBox._t_read_file() got an unexpected keyword argum</summary><pre>ERROR: bad arguments for read_file: ToolBox._t_read_file() got an unexpected keyword argument &#39;line_end&#39;</pre></details></td>
+        <td class="num mono">1615</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">4</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"path": "tests/test_search.py", "start": 1}</td>
+        <td><details><summary class="mono">1: from decimal import Decimal</summary><pre>1: from decimal import Decimal
+2: 
+3: import pytest
+4: 
+5: from shop.pricing import Product
+6: from shop.search import paginate, search_products
+7: 
+8: PRODUCTS = [
+9:     Product(&#34;MUG-01&#34;, &#34;Mug&#34;, Decimal(&#34;10&#34;)),
+10:     Product(&#34;MUG-05&#34;, &#34;Travel Mug&#34;, Decimal(&#34;15&#34;)),
+11:     Product(&#34;TEA-02&#34;, &#34;Tea&#34;, Decimal(&#34;5&#34;)),
+12: ]
+13: 
+14: 
+15: def test_search_matches_name():
+16:     assert [p.sku for p in search_products(PRODUCTS, &#34;Mug&#34;)] == [&#34;MUG-01&#34;, &#34;MUG-05&#34;]
+17: 
+18: 
+19: def test_empty_query():
+20:     assert search_products(PRODUCTS, &#34;  &#34;) == []
+21: 
+22: 
+23: def test_paginate_invalid_page():
+24:     with pytest.raises(ValueError):
+25:         paginate([1, 2, 3], 0)
+26: 
+27: 
+28: def test_paginate_empty():
+29:     assert paginate([], 1) == []</pre></details></td>
+        <td class="num mono">1612</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">5</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">write_test</td>
+        <td class="mono args">{"content": "from decimal import Decimal\n\nfrom shop.pricing import Product\nfrom shop.search import search_products\n\nPRODUCTS = [\n    Product(\"MUG-01\", \"Mug\", Decimal(\"10\")),\n    Product(\"MUG-05\", \"Travel Mug\", Decimal(\"15\")),\n    Product(\"TEA-02\", \"Tea\", Decimal(\"5\")),\n]\n\ndef test_search_is_case_insensitive():\n    # Searching with lowercase query should match product names regardless of case.\n    result = [p.sku for p in search_products(PRODUCTS, \"mug\")]\n    assert result == [\"MUG-01\", \"MUG-05\"]\n"}</td>
+        <td><details><summary class="mono">wrote tests/test_repofix_14.py (15 lines)</summary><pre>wrote tests/test_repofix_14.py (15 lines)</pre></details></td>
+        <td class="num mono">2267</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">6</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">run_tests</td>
+        <td class="mono args">{"targets": ["tests/test_repofix_14.py"]}</td>
+        <td><details><summary class="mono">passed: 0, failed: 1</summary><pre>passed: 0, failed: 1
+FAILED tests/test_repofix_14.py::test_search_is_case_insensitive
+--- output (tail) ---
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________________ test_search_is_case_insensitive ________________________
+
+    def test_search_is_case_insensitive():
+        # Searching with lowercase query should match product names regardless of case.
+        result = [p.sku for p in search_products(PRODUCTS, &#34;mug&#34;)]
+&gt;       assert result == [&#34;MUG-01&#34;, &#34;MUG-05&#34;]
+E       AssertionError: assert [] == [&#39;MUG-01&#39;, &#39;MUG-05&#39;]
+E         
+E         Right contains 2 more items, first extra item: &#39;MUG-01&#39;
+E         Use -v to get more diff
+
+tests/test_repofix_14.py:15: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_repofix_14.py::test_search_is_case_insensitive - AssertionE...
+1 failed in 0.04s
+</pre></details></td>
+        <td class="num mono">2100</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">7</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">finish</td>
+        <td class="mono args">{"summary": "search_products is case\u2011sensitive, failing lowercase queries"}</td>
+        <td><details><summary class="mono">finished</summary><pre>finished</pre></details></td>
+        <td class="num mono">2411</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">8</td>
+        <td class="mono">fix</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"line_end": 400, "line_start": 1, "path": "shop/search.py"}</td>
+        <td><details><summary class="mono">ERROR: bad arguments for read_file: ToolBox._t_read_file() got an unexpected keyword argum</summary><pre>ERROR: bad arguments for read_file: ToolBox._t_read_file() got an unexpected keyword argument &#39;line_end&#39;</pre></details></td>
+        <td class="num mono">1424</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">9</td>
+        <td class="mono">fix</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"path": "shop/search.py", "start": 1}</td>
+        <td><details><summary class="mono">1: &#34;&#34;&#34;Product search and paging for the storefront.&#34;&#34;&#34;</summary><pre>1: &#34;&#34;&#34;Product search and paging for the storefront.&#34;&#34;&#34;
+2: 
+3: from shop.pricing import Product
+4: 
+5: 
+6: def search_products(products: list[Product], query: str) -&gt; list[Product]:
+7:     &#34;&#34;&#34;Case-insensitive match on the product name, sorted by name.&#34;&#34;&#34;
+8:     q = query.strip()
+9:     if not q:
+10:         return []
+11:     return sorted((p for p in products if q in p.name), key=lambda p: p.name)
+12: 
+13: 
+14: def paginate(items: list, page: int, per_page: int = 10) -&gt; list:
+15:     &#34;&#34;&#34;Pages are numbered from 1.&#34;&#34;&#34;
+16:     if page &lt; 1 or per_page &lt; 1:
+17:         raise ValueError(&#34;page and per_page must be at least 1&#34;)
+18:     start = (page - 1) * per_page
+19:     return items[start:start + per_page]</pre></details></td>
+        <td class="num mono">1490</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">10</td>
+        <td class="mono">fix</td>
+        <td class="mono">edit_file</td>
+        <td class="mono args">{"new": "    # Perform case-insensitive matching by comparing lowercased query and product name.\n    return sorted((p for p in products if q.lower() in p.name.lower()), key=lambda p: p.name)", "old": "    return sorted((p for p in products if q in p.name), key=lambda p: p.name)", "path": "shop/search.py"}</td>
+        <td><details><summary class="mono">edited shop/search.py</summary><pre>edited shop/search.py</pre></details></td>
+        <td class="num mono">1873</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">11</td>
+        <td class="mono">fix</td>
+        <td class="mono">run_tests</td>
+        <td class="mono args">{"targets": ["-q"]}</td>
+        <td><details><summary class="mono">passed: 47, failed: 0</summary><pre>passed: 47, failed: 0
+--- output (tail) ---
+...............................................                          [100%]
+</pre></details></td>
+        <td class="num mono">1860</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">12</td>
+        <td class="mono">fix</td>
+        <td class="mono">finish</td>
+        <td class="mono args">{"root_cause": "search_products performed case-sensitive substring check, causing lowercase queries to miss matches", "summary": "Modified search_products to compare lowercased query and product names, enabling case\u2011insensitive search"}</td>
+        <td><details><summary class="mono">finished</summary><pre>finished</pre></details></td>
+        <td class="num mono">2009</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  
+</section>
+</div>
+</main>
+  
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run 155 · RepoFix</title>
+  <link rel="stylesheet" href="/repofix/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/repofix/">RepoFix</a>
+    <nav>
+      
+      <a href="/repofix/" aria-current="page">Runs</a>
+      
+      <a href="/repofix/jobs.html">Jobs</a>
+      
+      <a href="/repofix/policy.html">Policy</a>
+      
+      <a href="/repofix/benchmark.html">Benchmark</a>
+      
+    </nav>
+  </header>
+  <div class="snapshot">Read-only snapshot of the RepoFix dashboard, built 2026-12-16 from real runs. Runs 1–99: live GitHub App runs on repofix-demo. Runs 101+: benchmark runs, where GitHub is simulated. Nothing here can start a run. <a href="https://github.com/deepanshu-chauhan07/repofix">Source on GitHub</a>.</div><main>
+<p class="crumbs"><a href="/repofix/">Runs</a> / 155</p>
+<h1><span class="mono">#12</span> Same customer registered twice because of a space in the email</h1>
+<div id="live" data-stream="/runs/155/stream" data-partial="/runs/155/live">
+<p class="runhead"><span class="state state-good">PR_OPEN</span>
+  · fix
+  · <span class="mono">groq-gpt-oss-120b</span> · <span class="mono">2m 04s</span>
+  · <a class="mono">PR 101</a>
+  </p>
+<dl class="facts">
+  <div><dt>Type</dt><dd>fix</dd></div>
+  <div><dt>State</dt><dd><span class="state state-good">PR_OPEN</span></dd></div>
+  <div><dt>Reason</dt><dd>fake-github://deepanshu-chauhan07/repofix-demo/pull/101</dd></div>
+  <div><dt>Repo</dt><dd class="mono"><a href="https://github.com/deepanshu-chauhan07/repofix-demo/issues/12">deepanshu-chauhan07/repofix-demo</a></dd></div>
+  <div><dt>Base</dt><dd class="mono">766aec85a5</dd></div>
+  <div><dt>Model</dt><dd class="mono">groq-gpt-oss-120b</dd></div>
+  <div><dt>Tokens</dt><dd class="mono">23,347</dd></div>
+  <div><dt>Duration</dt><dd class="mono">2m 04s</dd></div>
+  <div><dt>Pull request</dt><dd class="mono"><a>fake-github://deepanshu-chauhan07/repofix-demo/pull/101</a></dd></div>
+</dl>
+
+
+
+<section>
+  <h2>Timeline</h2>
+  <table class="grid">
+    <thead><tr><th>Time (UTC)</th><th>State</th><th>Detail</th></tr></thead>
+    <tbody>
+    
+      <tr><td class="mono">09:04:50</td><td class="mono">RECEIVED</td><td>https://github.com/deepanshu-chauhan07/repofix-demo/issues/12</td></tr>
+    
+      <tr><td class="mono">09:04:51</td><td class="mono">TRIAGED</td><td>bug</td></tr>
+    
+      <tr><td class="mono">09:04:55</td><td class="mono">SANDBOX_READY</td><td>46 passing tests, 0 flaky</td></tr>
+    
+      <tr><td class="mono">09:05:42</td><td class="mono">REPRODUCED</td><td>1 assertion failure(s): tests/test_repofix_12.py::test_normalize_email_trims_spaces</td></tr>
+    
+      <tr><td class="mono">09:06:47</td><td class="mono">PATCHED</td><td>2 files changed</td></tr>
+    
+      <tr><td class="mono">09:06:54</td><td class="mono">VERIFIED</td><td>all proof checks passed</td></tr>
+    
+      <tr><td class="mono">09:06:54</td><td class="mono">PR_OPEN</td><td>fake-github://deepanshu-chauhan07/repofix-demo/pull/101</td></tr>
+    
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Proof gate</h2>
+  
+  <table class="grid">
+    <thead><tr><th>Check</th><th>Result</th><th>Detail</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td class="mono">frozen_test_intact</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>unchanged since reproduction</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">tests_unchanged</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>no test or test configuration changed</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">suspicious_patch</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>no suspicious code added</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">policy</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>1 file changed, within the policy</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">fail_to_pass</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>1 passed in all 3 runs</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">pass_to_pass</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>46 tests pass in all 3 runs</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">consistent_results</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>same results in all 3 runs</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">revert_check</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>fails again without the fix</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  
+</section>
+
+<section>
+  <h2>Change</h2>
+  
+  <pre class="diff"><span class="meta">diff --git a/shop/customers.py b/shop/customers.py</span>
+<span class="meta">index 1e1e37e..bad590c 100644</span>
+<span class="meta">--- a/shop/customers.py</span>
+<span class="meta">+++ b/shop/customers.py</span>
+<span class="hunk">@@ -3,7 +3,7 @@</span>
+<span class="ctx"> </span>
+<span class="ctx"> def normalize_email(email: str) -&gt; str:</span>
+<span class="ctx">     &#34;&#34;&#34;Emails are stored trimmed and lower-case so the same customer is never registered twice.&#34;&#34;&#34;</span>
+<span class="del">-    return email.lower()</span>
+<span class="add">+    return email.strip().lower()</span>
+<span class="ctx"> </span>
+<span class="ctx"> </span>
+<span class="ctx"> def display_name(first: str, last: str, middle: str | None = None) -&gt; str:</span>
+<span class="meta">diff --git a/tests/test_repofix_12.py b/tests/test_repofix_12.py</span>
+<span class="meta">new file mode 100644</span>
+<span class="meta">index 0000000..10869ae</span>
+<span class="meta">--- /dev/null</span>
+<span class="meta">+++ b/tests/test_repofix_12.py</span>
+<span class="hunk">@@ -0,0 +1,7 @@</span>
+<span class="add">+import pytest</span>
+<span class="add">+</span>
+<span class="add">+from shop.customers import normalize_email</span>
+<span class="add">+</span>
+<span class="add">+def test_normalize_email_trims_spaces():</span>
+<span class="add">+    # Email with leading and trailing spaces should be trimmed and lowercased</span>
+<span class="add">+    assert normalize_email(&#34;  Asha@Example.com  &#34;) == &#34;asha@example.com&#34;</span>
+</pre>
+  
+</section>
+
+<section>
+  <h2>Policy</h2>
+  
+  <p>Source: .repofix.yml at 766aec8</p>
+  <table class="grid kv">
+  <tbody>
+  
+    <tr><td class="mono">allowed_paths</td><td class="mono">shop/</td></tr>
+  
+    <tr><td class="mono">blocked_paths</td><td class="mono">.github/</td></tr>
+  
+    <tr><td class="mono">max_files_changed</td><td class="mono">3</td></tr>
+  
+    <tr><td class="mono">test_command</td><td class="mono">pytest -q</td></tr>
+  
+    <tr><td class="mono">budget</td><td class="mono">25 steps, 150,000 tokens, 15 min</td></tr>
+  
+    <tr><td class="mono">review_rounds</td><td class="mono">2</td></tr>
+  
+  </tbody>
+</table>
+  
+</section>
+
+<section>
+  <h2>Sandbox log</h2>
+  <pre class="log">09:04:51 policy: .repofix.yml at 766aec8
+09:04:51 sandbox: repofix-sbx-13d9547bdf6c
+09:04:55 baseline: 46 stable, 0 flaky
+09:06:50 run 1: 47 passed, 0 failed, 0 errored
+09:06:52 run 2: 47 passed, 0 failed, 0 errored
+09:06:54 run 3: 47 passed, 0 failed, 0 errored
+</pre>
+</section>
+
+<section>
+  <h2>Agent steps <span class="muted">(12)</span></h2>
+  
+  <table class="grid steps">
+    <thead><tr><th class="num">#</th><th>Phase</th><th>Tool</th><th>Arguments</th><th>Result</th><th class="num">Tokens</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td class="num mono">1</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">search</td>
+        <td class="mono args">{"query": "def normalize_email"}</td>
+        <td><details><summary class="mono">shop/customers.py:4: def normalize_email(email: str) -&gt; str:</summary><pre>shop/customers.py:4: def normalize_email(email: str) -&gt; str:</pre></details></td>
+        <td class="num mono">1268</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">2</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"end": 400, "path": "shop/customers.py", "start": 1}</td>
+        <td><details><summary class="mono">1: &#34;&#34;&#34;Customer details.&#34;&#34;&#34;</summary><pre>1: &#34;&#34;&#34;Customer details.&#34;&#34;&#34;
+2: 
+3: 
+4: def normalize_email(email: str) -&gt; str:
+5:     &#34;&#34;&#34;Emails are stored trimmed and lower-case so the same customer is never registered twice.&#34;&#34;&#34;
+6:     return email.lower()
+7: 
+8: 
+9: def display_name(first: str, last: str, middle: str | None = None) -&gt; str:
+10:     return &#34; &#34;.join(part for part in (first, middle, last) if part)</pre></details></td>
+        <td class="num mono">1314</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">3</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">write_test</td>
+        <td class="mono args">{"content": "import pytest\n\nfrom shop.customers import normalize_email\n\ndef test_normalize_email_trims_spaces():\n    # Email with leading and trailing spaces should be trimmed and lowercased\n    assert normalize_email(\"  Asha@Example.com  \") == \"asha@example.com\"\n"}</td>
+        <td><details><summary class="mono">wrote tests/test_repofix_12.py (7 lines)</summary><pre>wrote tests/test_repofix_12.py (7 lines)</pre></details></td>
+        <td class="num mono">1634</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">4</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">run_tests</td>
+        <td class="mono args">{"targets": ["tests/test_repofix_12.py"]}</td>
+        <td><details><summary class="mono">passed: 0, failed: 1</summary><pre>passed: 0, failed: 1
+FAILED tests/test_repofix_12.py::test_normalize_email_trims_spaces
+--- output (tail) ---
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________________ test_normalize_email_trims_spaces _______________________
+
+    def test_normalize_email_trims_spaces():
+        # Email with leading and trailing spaces should be trimmed and lowercased
+&gt;       assert normalize_email(&#34;  Asha@Example.com  &#34;) == &#34;asha@example.com&#34;
+E       AssertionError: assert &#39;  asha@example.com  &#39; == &#39;asha@example.com&#39;
+E         
+E         - asha@example.com
+E         +   asha@example.com  
+E         ? ++                ++
+
+tests/test_repofix_12.py:7: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_repofix_12.py::test_normalize_email_trims_spaces - Assertio...
+1 failed in 0.05s
+</pre></details></td>
+        <td class="num mono">1594</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">5</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">finish</td>
+        <td class="mono args">{"summary": "normalize_email fails to trim spaces, leading to duplicate customer records"}</td>
+        <td><details><summary class="mono">finished</summary><pre>finished</pre></details></td>
+        <td class="num mono">1858</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">6</td>
+        <td class="mono">fix</td>
+        <td class="mono">search</td>
+        <td class="mono args">{"path": "", "query": "normalize_email"}</td>
+        <td><details><summary class="mono">ERROR: bad arguments for search: ToolBox._t_search() got an unexpected keyword argument &#39;p</summary><pre>ERROR: bad arguments for search: ToolBox._t_search() got an unexpected keyword argument &#39;path&#39;</pre></details></td>
+        <td class="num mono">1425</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">7</td>
+        <td class="mono">fix</td>
+        <td class="mono">search</td>
+        <td class="mono args">{"query": "def normalize_email"}</td>
+        <td><details><summary class="mono">shop/customers.py:4: def normalize_email(email: str) -&gt; str:</summary><pre>shop/customers.py:4: def normalize_email(email: str) -&gt; str:</pre></details></td>
+        <td class="num mono">1467</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">8</td>
+        <td class="mono">fix</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"line_end": 400, "line_start": 1, "path": "shop/customers.py"}</td>
+        <td><details><summary class="mono">ERROR: bad arguments for read_file: ToolBox._t_read_file() got an unexpected keyword argum</summary><pre>ERROR: bad arguments for read_file: ToolBox._t_read_file() got an unexpected keyword argument &#39;line_end&#39;</pre></details></td>
+        <td class="num mono">1531</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">9</td>
+        <td class="mono">fix</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"path": "shop/customers.py", "start": 1}</td>
+        <td><details><summary class="mono">1: &#34;&#34;&#34;Customer details.&#34;&#34;&#34;</summary><pre>1: &#34;&#34;&#34;Customer details.&#34;&#34;&#34;
+2: 
+3: 
+4: def normalize_email(email: str) -&gt; str:
+5:     &#34;&#34;&#34;Emails are stored trimmed and lower-case so the same customer is never registered twice.&#34;&#34;&#34;
+6:     return email.lower()
+7: 
+8: 
+9: def display_name(first: str, last: str, middle: str | None = None) -&gt; str:
+10:     return &#34; &#34;.join(part for part in (first, middle, last) if part)</pre></details></td>
+        <td class="num mono">1597</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">10</td>
+        <td class="mono">fix</td>
+        <td class="mono">edit_file</td>
+        <td class="mono args">{"new": "    return email.strip().lower()", "old": "    return email.lower()", "path": "shop/customers.py"}</td>
+        <td><details><summary class="mono">edited shop/customers.py</summary><pre>edited shop/customers.py</pre></details></td>
+        <td class="num mono">1786</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">11</td>
+        <td class="mono">fix</td>
+        <td class="mono">run_tests</td>
+        <td class="mono args">{"targets": ["-q"]}</td>
+        <td><details><summary class="mono">passed: 47, failed: 0</summary><pre>passed: 47, failed: 0
+--- output (tail) ---
+...............................................                          [100%]
+</pre></details></td>
+        <td class="num mono">1788</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">12</td>
+        <td class="mono">fix</td>
+        <td class="mono">finish</td>
+        <td class="mono args">{"root_cause": "normalize_email did not strip leading/trailing whitespace, only lowercased the email, causing duplicate accounts for emails with spaces", "summary": "Updated normalize_email to strip whitespace before lowercasing, ensuring consistent email storage and passing all tests."}</td>
+        <td><details><summary class="mono">finished</summary><pre>finished</pre></details></td>
+        <td class="num mono">2002</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  
+</section>
+</div>
+</main>
+  
+</body>
+</html>

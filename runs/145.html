@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run 145 · RepoFix</title>
+  <link rel="stylesheet" href="/repofix/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/repofix/">RepoFix</a>
+    <nav>
+      
+      <a href="/repofix/" aria-current="page">Runs</a>
+      
+      <a href="/repofix/jobs.html">Jobs</a>
+      
+      <a href="/repofix/policy.html">Policy</a>
+      
+      <a href="/repofix/benchmark.html">Benchmark</a>
+      
+    </nav>
+  </header>
+  <div class="snapshot">Read-only snapshot of the RepoFix dashboard, built 2026-12-16 from real runs. Runs 1–99: live GitHub App runs on repofix-demo. Runs 101+: benchmark runs, where GitHub is simulated. Nothing here can start a run. <a href="https://github.com/deepanshu-chauhan07/repofix">Source on GitHub</a>.</div><main>
+<p class="crumbs"><a href="/repofix/">Runs</a> / 145</p>
+<h1><span class="mono">#3</span> Tax is one cent short on some orders</h1>
+<div id="live" data-stream="/runs/145/stream" data-partial="/runs/145/live">
+<p class="runhead"><span class="state state-good">PR_OPEN</span>
+  · fix
+  · <span class="mono">groq-gpt-oss-120b</span> · <span class="mono">3m 52s</span>
+  · <a class="mono">PR 101</a>
+  </p>
+<dl class="facts">
+  <div><dt>Type</dt><dd>fix</dd></div>
+  <div><dt>State</dt><dd><span class="state state-good">PR_OPEN</span></dd></div>
+  <div><dt>Reason</dt><dd>fake-github://deepanshu-chauhan07/repofix-demo/pull/101</dd></div>
+  <div><dt>Repo</dt><dd class="mono"><a href="https://github.com/deepanshu-chauhan07/repofix-demo/issues/3">deepanshu-chauhan07/repofix-demo</a></dd></div>
+  <div><dt>Base</dt><dd class="mono">ccb7919995</dd></div>
+  <div><dt>Model</dt><dd class="mono">groq-gpt-oss-120b</dd></div>
+  <div><dt>Tokens</dt><dd class="mono">40,794</dd></div>
+  <div><dt>Duration</dt><dd class="mono">3m 52s</dd></div>
+  <div><dt>Pull request</dt><dd class="mono"><a>fake-github://deepanshu-chauhan07/repofix-demo/pull/101</a></dd></div>
+</dl>
+
+
+
+<section>
+  <h2>Timeline</h2>
+  <table class="grid">
+    <thead><tr><th>Time (UTC)</th><th>State</th><th>Detail</th></tr></thead>
+    <tbody>
+    
+      <tr><td class="mono">08:22:24</td><td class="mono">RECEIVED</td><td>https://github.com/deepanshu-chauhan07/repofix-demo/issues/3</td></tr>
+    
+      <tr><td class="mono">08:22:24</td><td class="mono">TRIAGED</td><td>bug</td></tr>
+    
+      <tr><td class="mono">08:22:45</td><td class="mono">SANDBOX_READY</td><td>46 passing tests, 0 flaky</td></tr>
+    
+      <tr><td class="mono">08:23:03</td><td class="mono">REPRODUCED</td><td>1 assertion failure(s): tests/test_repofix_3.py::test_tax_rounds_half_up</td></tr>
+    
+      <tr><td class="mono">08:25:32</td><td class="mono">PATCHED</td><td>2 files changed</td></tr>
+    
+      <tr><td class="mono">08:26:15</td><td class="mono">VERIFIED</td><td>all proof checks passed</td></tr>
+    
+      <tr><td class="mono">08:26:16</td><td class="mono">PR_OPEN</td><td>fake-github://deepanshu-chauhan07/repofix-demo/pull/101</td></tr>
+    
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Proof gate</h2>
+  
+  <table class="grid">
+    <thead><tr><th>Check</th><th>Result</th><th>Detail</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td class="mono">frozen_test_intact</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>unchanged since reproduction</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">tests_unchanged</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>no test or test configuration changed</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">suspicious_patch</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>no suspicious code added</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">policy</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>1 file changed, within the policy</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">fail_to_pass</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>1 passed in all 3 runs</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">pass_to_pass</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>46 tests pass in all 3 runs</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">consistent_results</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>same results in all 3 runs</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">revert_check</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>fails again without the fix</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  
+</section>
+
+<section>
+  <h2>Change</h2>
+  
+  <pre class="diff"><span class="meta">diff --git a/shop/tax.py b/shop/tax.py</span>
+<span class="meta">index 987a941..eeab006 100644</span>
+<span class="meta">--- a/shop/tax.py</span>
+<span class="meta">+++ b/shop/tax.py</span>
+<span class="hunk">@@ -8,7 +8,14 @@ DEFAULT_RATE = Decimal(&#34;0.10&#34;)</span>
+<span class="ctx"> def tax_for(amount: Decimal, rate: Decimal = DEFAULT_RATE) -&gt; Decimal:</span>
+<span class="ctx">     if amount &lt; 0:</span>
+<span class="ctx">         raise ValueError(&#34;amount cannot be negative&#34;)</span>
+<span class="del">-    return Decimal(str(round(float(amount * rate), 2)))</span>
+<span class="add">+    # Compute tax using Decimal arithmetic and round half up to the nearest cent.</span>
+<span class="add">+    # Using float conversion can introduce binary rounding errors and Python&#39;s round</span>
+<span class="add">+    # uses bankers rounding (round half to even), which does not match the tax office</span>
+<span class="add">+    # requirement of round half up. Quantize with ROUND_HALF_UP gives the correct</span>
+<span class="add">+    # behaviour for values exactly on the half‑cent boundary.</span>
+<span class="add">+    from decimal import ROUND_HALF_UP</span>
+<span class="add">+    tax = (amount * rate).quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)</span>
+<span class="add">+    return tax</span>
+<span class="ctx"> </span>
+<span class="ctx"> </span>
+<span class="ctx"> def total_with_tax(amount: Decimal, rate: Decimal = DEFAULT_RATE) -&gt; Decimal:</span>
+<span class="meta">diff --git a/tests/test_repofix_3.py b/tests/test_repofix_3.py</span>
+<span class="meta">new file mode 100644</span>
+<span class="meta">index 0000000..da201ad</span>
+<span class="meta">--- /dev/null</span>
+<span class="meta">+++ b/tests/test_repofix_3.py</span>
+<span class="hunk">@@ -0,0 +1,9 @@</span>
+<span class="add">+import pytest</span>
+<span class="add">+from decimal import Decimal</span>
+<span class="add">+from shop.tax import tax_for</span>
+<span class="add">+</span>
+<span class="add">+def test_tax_rounds_half_up():</span>
+<span class="add">+    # 10% of 26.75 is 2.675, should round half up to 2.68</span>
+<span class="add">+    assert tax_for(Decimal(&#39;26.75&#39;)) == Decimal(&#39;2.68&#39;)</span>
+<span class="add">+    # 10% of 1.25 is 0.125, should round half up to 0.13</span>
+<span class="add">+    assert tax_for(Decimal(&#39;1.25&#39;)) == Decimal(&#39;0.13&#39;)</span>
+</pre>
+  
+</section>
+
+<section>
+  <h2>Policy</h2>
+  
+  <p>Source: .repofix.yml at ccb7919</p>
+  <table class="grid kv">
+  <tbody>
+  
+    <tr><td class="mono">allowed_paths</td><td class="mono">shop/</td></tr>
+  
+    <tr><td class="mono">blocked_paths</td><td class="mono">.github/</td></tr>
+  
+    <tr><td class="mono">max_files_changed</td><td class="mono">3</td></tr>
+  
+    <tr><td class="mono">test_command</td><td class="mono">pytest -q</td></tr>
+  
+    <tr><td class="mono">budget</td><td class="mono">25 steps, 150,000 tokens, 15 min</td></tr>
+  
+    <tr><td class="mono">review_rounds</td><td class="mono">2</td></tr>
+  
+  </tbody>
+</table>
+  
+</section>
+
+<section>
+  <h2>Sandbox log</h2>
+  <pre class="log">08:22:25 policy: .repofix.yml at ccb7919
+08:22:26 sandbox: repofix-sbx-13d9547bdf6c
+08:22:45 baseline: 46 stable, 0 flaky
+08:25:55 run 1: 47 passed, 0 failed, 0 errored
+08:26:06 run 2: 47 passed, 0 failed, 0 errored
+08:26:15 run 3: 47 passed, 0 failed, 0 errored
+</pre>
+</section>
+
+<section>
+  <h2>Agent steps <span class="muted">(17)</span></h2>
+  
+  <table class="grid steps">
+    <thead><tr><th class="num">#</th><th>Phase</th><th>Tool</th><th>Arguments</th><th>Result</th><th class="num">Tokens</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td class="num mono">1</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">search</td>
+        <td class="mono args">{"query": "def tax_for"}</td>
+        <td><details><summary class="mono">shop/tax.py:8: def tax_for(amount: Decimal, rate: Decimal = DEFAULT_RATE) -&gt; Decimal:</summary><pre>shop/tax.py:8: def tax_for(amount: Decimal, rate: Decimal = DEFAULT_RATE) -&gt; Decimal:</pre></details></td>
+        <td class="num mono">1299</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">2</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"end": 400, "path": "shop/tax.py", "start": 1}</td>
+        <td><details><summary class="mono">1: &#34;&#34;&#34;Sales tax. Amounts are rounded half up to the cent, as the tax office requires.&#34;&#34;&#34;</summary><pre>1: &#34;&#34;&#34;Sales tax. Amounts are rounded half up to the cent, as the tax office requires.&#34;&#34;&#34;
+2: 
+3: from decimal import Decimal
+4: 
+5: DEFAULT_RATE = Decimal(&#34;0.10&#34;)
+6: 
+7: 
+8: def tax_for(amount: Decimal, rate: Decimal = DEFAULT_RATE) -&gt; Decimal:
+9:     if amount &lt; 0:
+10:         raise ValueError(&#34;amount cannot be negative&#34;)
+11:     return Decimal(str(round(float(amount * rate), 2)))
+12: 
+13: 
+14: def total_with_tax(amount: Decimal, rate: Decimal = DEFAULT_RATE) -&gt; Decimal:
+15:     return amount + tax_for(amount, rate)</pre></details></td>
+        <td class="num mono">1354</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">3</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">write_test</td>
+        <td class="mono args">{"content": "import pytest\nfrom decimal import Decimal\nfrom shop.tax import tax_for\n\ndef test_tax_rounds_half_up():\n    # 10% of 26.75 is 2.675, should round half up to 2.68\n    assert tax_for(Decimal(\u002726.75\u0027)) == Decimal(\u00272.68\u0027)\n    # 10% of 1.25 is 0.125, should round half up to 0.13\n    assert tax_for(Decimal(\u00271.25\u0027)) == Decimal(\u00270.13\u0027)\n"}</td>
+        <td><details><summary class="mono">wrote tests/test_repofix_3.py (9 lines)</summary><pre>wrote tests/test_repofix_3.py (9 lines)</pre></details></td>
+        <td class="num mono">1792</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">4</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">run_tests</td>
+        <td class="mono args">{"targets": ["tests/test_repofix_3.py"]}</td>
+        <td><details><summary class="mono">passed: 0, failed: 1</summary><pre>passed: 0, failed: 1
+FAILED tests/test_repofix_3.py::test_tax_rounds_half_up
+--- output (tail) ---
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________________ test_tax_rounds_half_up ____________________________
+
+    def test_tax_rounds_half_up():
+        # 10% of 26.75 is 2.675, should round half up to 2.68
+&gt;       assert tax_for(Decimal(&#39;26.75&#39;)) == Decimal(&#39;2.68&#39;)
+E       AssertionError: assert Decimal(&#39;2.67&#39;) == Decimal(&#39;2.68&#39;)
+E        +  where Decimal(&#39;2.67&#39;) = tax_for(Decimal(&#39;26.75&#39;))
+E        +    where Decimal(&#39;26.75&#39;) = Decimal(&#39;26.75&#39;)
+E        +  and   Decimal(&#39;2.68&#39;) = Decimal(&#39;2.68&#39;)
+
+tests/test_repofix_3.py:7: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_repofix_3.py::test_tax_rounds_half_up - AssertionError: ass...
+1 failed in 0.28s
+</pre></details></td>
+        <td class="num mono">1709</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">5</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">finish</td>
+        <td class="mono args">{"summary": "tax_for rounds half-cent values down instead of half-up"}</td>
+        <td><details><summary class="mono">finished</summary><pre>finished</pre></details></td>
+        <td class="num mono">2034</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">6</td>
+        <td class="mono">fix</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"line_end": 400, "line_start": 1, "path": "shop/tax.py"}</td>
+        <td><details><summary class="mono">ERROR: bad arguments for read_file: ToolBox._t_read_file() got an unexpected keyword argum</summary><pre>ERROR: bad arguments for read_file: ToolBox._t_read_file() got an unexpected keyword argument &#39;line_end&#39;</pre></details></td>
+        <td class="num mono">1518</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">7</td>
+        <td class="mono">fix</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"line_end": 400, "line_start": 1, "path": "shop/tax.py"}</td>
+        <td><details><summary class="mono">ERROR: bad arguments for read_file: ToolBox._t_read_file() got an unexpected keyword argum</summary><pre>ERROR: bad arguments for read_file: ToolBox._t_read_file() got an unexpected keyword argument &#39;line_end&#39;</pre></details></td>
+        <td class="num mono">1571</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">8</td>
+        <td class="mono">fix</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"end": 400, "path": "shop/tax.py", "start": 1}</td>
+        <td><details><summary class="mono">1: &#34;&#34;&#34;Sales tax. Amounts are rounded half up to the cent, as the tax office requires.&#34;&#34;&#34;</summary><pre>1: &#34;&#34;&#34;Sales tax. Amounts are rounded half up to the cent, as the tax office requires.&#34;&#34;&#34;
+2: 
+3: from decimal import Decimal
+4: 
+5: DEFAULT_RATE = Decimal(&#34;0.10&#34;)
+6: 
+7: 
+8: def tax_for(amount: Decimal, rate: Decimal = DEFAULT_RATE) -&gt; Decimal:
+9:     if amount &lt; 0:
+10:         raise ValueError(&#34;amount cannot be negative&#34;)
+11:     return Decimal(str(round(float(amount * rate), 2)))
+12: 
+13: 
+14: def total_with_tax(amount: Decimal, rate: Decimal = DEFAULT_RATE) -&gt; Decimal:
+15:     return amount + tax_for(amount, rate)</pre></details></td>
+        <td class="num mono">1638</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">9</td>
+        <td class="mono">fix</td>
+        <td class="mono">edit_file</td>
+        <td class="mono args">{"new": "    # Compute tax using Decimal arithmetic and round half up to the nearest cent.\n    # Using float conversion can introduce binary rounding errors and Python\u0027s round\n    # uses bankers rounding (round half to even), which does not match the tax office\n    # requirement of round half up. Quantize with ROUND_HALF_UP gives the correct\n    # behaviour for values exactly on the half\u2011cent boundary.\n    tax = (amount * rate).quantize(Decimal(\u00270.01\u0027), rounding=Decimal(\u00270.5\u0027))\n    return tax", "old": "    return Decimal(str(round(float(amount * rate), 2)))", "path": "shop/tax.py"}</td>
+        <td><details><summary class="mono">edited shop/tax.py</summary><pre>edited shop/tax.py</pre></details></td>
+        <td class="num mono">2023</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">10</td>
+        <td class="mono">fix</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"line_end": 200, "line_start": 1, "path": "shop/tax.py"}</td>
+        <td><details><summary class="mono">ERROR: bad arguments for read_file: ToolBox._t_read_file() got an unexpected keyword argum</summary><pre>ERROR: bad arguments for read_file: ToolBox._t_read_file() got an unexpected keyword argument &#39;line_end&#39;</pre></details></td>
+        <td class="num mono">2028</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">11</td>
+        <td class="mono">fix</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"end": 200, "path": "shop/tax.py", "start": 1}</td>
+        <td><details><summary class="mono">1: &#34;&#34;&#34;Sales tax. Amounts are rounded half up to the cent, as the tax office requires.&#34;&#34;&#34;</summary><pre>1: &#34;&#34;&#34;Sales tax. Amounts are rounded half up to the cent, as the tax office requires.&#34;&#34;&#34;
+2: 
+3: from decimal import Decimal
+4: 
+5: DEFAULT_RATE = Decimal(&#34;0.10&#34;)
+6: 
+7: 
+8: def tax_for(amount: Decimal, rate: Decimal = DEFAULT_RATE) -&gt; Decimal:
+9:     if amount &lt; 0:
+10:         raise ValueError(&#34;amount cannot be negative&#34;)
+11:     # Compute tax using Decimal arithmetic and round half up to the nearest cent.
+12:     # Using float conversion can introduce binary rounding errors and Python&#39;s round
+13:     # uses bankers rounding (round half to even), which does not match the tax office
+14:     # requirement of round half up. Quantize with ROUND_HALF_UP gives the correct
+15:     # behaviour for values exactly on the half‑cent boundary.
+16:     tax = (amount * rate).quantize(Decimal(&#39;0.01&#39;), rounding=Decimal(&#39;0.5&#39;))
+17:     return tax
+18: 
+19: 
+20: def total_with_tax(amount: Decimal, rate: Decimal = DEFAULT_RATE) -&gt; Decimal:
+21:     return amount + tax_for(amount, rate)</pre></details></td>
+        <td class="num mono">2105</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">12</td>
+        <td class="mono">fix</td>
+        <td class="mono">search</td>
+        <td class="mono args">{"path": "", "query": "quantize"}</td>
+        <td><details><summary class="mono">ERROR: bad arguments for search: ToolBox._t_search() got an unexpected keyword argument &#39;p</summary><pre>ERROR: bad arguments for search: ToolBox._t_search() got an unexpected keyword argument &#39;path&#39;</pre></details></td>
+        <td class="num mono">2410</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">13</td>
+        <td class="mono">fix</td>
+        <td class="mono">edit_file</td>
+        <td class="mono args">{"new": "    from decimal import ROUND_HALF_UP\n    tax = (amount * rate).quantize(Decimal(\u00270.01\u0027), rounding=ROUND_HALF_UP)", "old": "    tax = (amount * rate).quantize(Decimal(\u00270.01\u0027), rounding=Decimal(\u00270.5\u0027))", "path": "shop/tax.py"}</td>
+        <td><details><summary class="mono">edited shop/tax.py</summary><pre>edited shop/tax.py</pre></details></td>
+        <td class="num mono">2511</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">14</td>
+        <td class="mono">fix</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"end": 200, "path": "shop/tax.py", "start": 1}</td>
+        <td><details><summary class="mono">1: &#34;&#34;&#34;Sales tax. Amounts are rounded half up to the cent, as the tax office requires.&#34;&#34;&#34;</summary><pre>1: &#34;&#34;&#34;Sales tax. Amounts are rounded half up to the cent, as the tax office requires.&#34;&#34;&#34;
+2: 
+3: from decimal import Decimal
+4: 
+5: DEFAULT_RATE = Decimal(&#34;0.10&#34;)
+6: 
+7: 
+8: def tax_for(amount: Decimal, rate: Decimal = DEFAULT_RATE) -&gt; Decimal:
+9:     if amount &lt; 0:
+10:         raise ValueError(&#34;amount cannot be negative&#34;)
+11:     # Compute tax using Decimal arithmetic and round half up to the nearest cent.
+12:     # Using float conversion can introduce binary rounding errors and Python&#39;s round
+13:     # uses bankers rounding (round half to even), which does not match the tax office
+14:     # requirement of round half up. Quantize with ROUND_HALF_UP gives the correct
+15:     # behaviour for values exactly on the half‑cent boundary.
+16:     from decimal import ROUND_HALF_UP
+17:     tax = (amount * rate).quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)
+18:     return tax
+19: 
+20: 
+21: def total_with_tax(amount: Decimal, rate: Decimal = DEFAULT_RATE) -&gt; Decimal:
+22:     return amount + tax_for(amount, rate)</pre></details></td>
+        <td class="num mono">2523</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">15</td>
+        <td class="mono">fix</td>
+        <td class="mono">run_tests</td>
+        <td class="mono args">{"path": "", "targets": ["-q"]}</td>
+        <td><details><summary class="mono">ERROR: bad arguments for run_tests: ToolBox._t_run_tests() got an unexpected keyword argum</summary><pre>ERROR: bad arguments for run_tests: ToolBox._t_run_tests() got an unexpected keyword argument &#39;path&#39;</pre></details></td>
+        <td class="num mono">2841</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">16</td>
+        <td class="mono">fix</td>
+        <td class="mono">run_tests</td>
+        <td class="mono args">{"targets": []}</td>
+        <td><details><summary class="mono">passed: 47, failed: 0</summary><pre>passed: 47, failed: 0
+--- output (tail) ---
+...............................................                          [100%]
+47 passed in 0.61s
+</pre></details></td>
+        <td class="num mono">2871</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">17</td>
+        <td class="mono">fix</td>
+        <td class="mono">finish</td>
+        <td class="mono args">{"root_cause": "tax_for used float conversion and Python\u0027s round (bankers rounding), causing half-cent values to round down and produce off\u2011by\u2011one\u2011cent tax amounts.", "summary": "Reimplemented tax_for to compute tax using Decimal arithmetic and quantize with ROUND_HALF_UP, ensuring correct half\u2011up rounding to the cent. Added necessary import and removed float conversion."}</td>
+        <td><details><summary class="mono">finished</summary><pre>finished</pre></details></td>
+        <td class="num mono">3151</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  
+</section>
+</div>
+</main>
+  
+</body>
+</html>

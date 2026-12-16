@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run 151 · RepoFix</title>
+  <link rel="stylesheet" href="/repofix/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/repofix/">RepoFix</a>
+    <nav>
+      
+      <a href="/repofix/" aria-current="page">Runs</a>
+      
+      <a href="/repofix/jobs.html">Jobs</a>
+      
+      <a href="/repofix/policy.html">Policy</a>
+      
+      <a href="/repofix/benchmark.html">Benchmark</a>
+      
+    </nav>
+  </header>
+  <div class="snapshot">Read-only snapshot of the RepoFix dashboard, built 2026-12-16 from real runs. Runs 1–99: live GitHub App runs on repofix-demo. Runs 101+: benchmark runs, where GitHub is simulated. Nothing here can start a run. <a href="https://github.com/deepanshu-chauhan07/repofix">Source on GitHub</a>.</div><main>
+<p class="crumbs"><a href="/repofix/">Runs</a> / 151</p>
+<h1><span class="mono">#8</span> Coupon code &#34;save10&#34; not recognised</h1>
+<div id="live" data-stream="/runs/151/stream" data-partial="/runs/151/live">
+<p class="runhead"><span class="state state-good">PR_OPEN</span>
+  · fix
+  · <span class="mono">groq-gpt-oss-120b</span> · <span class="mono">4m 15s</span>
+  · <a class="mono">PR 101</a>
+  </p>
+<dl class="facts">
+  <div><dt>Type</dt><dd>fix</dd></div>
+  <div><dt>State</dt><dd><span class="state state-good">PR_OPEN</span></dd></div>
+  <div><dt>Reason</dt><dd>fake-github://deepanshu-chauhan07/repofix-demo/pull/101</dd></div>
+  <div><dt>Repo</dt><dd class="mono"><a href="https://github.com/deepanshu-chauhan07/repofix-demo/issues/8">deepanshu-chauhan07/repofix-demo</a></dd></div>
+  <div><dt>Base</dt><dd class="mono">c9cb4c16b1</dd></div>
+  <div><dt>Model</dt><dd class="mono">groq-gpt-oss-120b</dd></div>
+  <div><dt>Tokens</dt><dd class="mono">39,187</dd></div>
+  <div><dt>Duration</dt><dd class="mono">4m 15s</dd></div>
+  <div><dt>Pull request</dt><dd class="mono"><a>fake-github://deepanshu-chauhan07/repofix-demo/pull/101</a></dd></div>
+</dl>
+
+
+
+<section>
+  <h2>Timeline</h2>
+  <table class="grid">
+    <thead><tr><th>Time (UTC)</th><th>State</th><th>Detail</th></tr></thead>
+    <tbody>
+    
+      <tr><td class="mono">08:48:57</td><td class="mono">RECEIVED</td><td>https://github.com/deepanshu-chauhan07/repofix-demo/issues/8</td></tr>
+    
+      <tr><td class="mono">08:48:59</td><td class="mono">TRIAGED</td><td>bug</td></tr>
+    
+      <tr><td class="mono">08:49:05</td><td class="mono">SANDBOX_READY</td><td>46 passing tests, 0 flaky</td></tr>
+    
+      <tr><td class="mono">08:50:52</td><td class="mono">REPRODUCED</td><td>1 assertion failure(s): tests/test_repofix_8.py::test_find_coupon_case_insensitive_and_stripped</td></tr>
+    
+      <tr><td class="mono">08:53:03</td><td class="mono">PATCHED</td><td>2 files changed</td></tr>
+    
+      <tr><td class="mono">08:53:11</td><td class="mono">VERIFIED</td><td>all proof checks passed</td></tr>
+    
+      <tr><td class="mono">08:53:12</td><td class="mono">PR_OPEN</td><td>fake-github://deepanshu-chauhan07/repofix-demo/pull/101</td></tr>
+    
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Proof gate</h2>
+  
+  <table class="grid">
+    <thead><tr><th>Check</th><th>Result</th><th>Detail</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td class="mono">frozen_test_intact</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>unchanged since reproduction</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">tests_unchanged</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>no test or test configuration changed</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">suspicious_patch</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>no suspicious code added</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">policy</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>1 file changed, within the policy</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">fail_to_pass</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>1 passed in all 3 runs</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">pass_to_pass</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>46 tests pass in all 3 runs</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">consistent_results</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>same results in all 3 runs</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">revert_check</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>fails again without the fix</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  
+</section>
+
+<section>
+  <h2>Change</h2>
+  
+  <pre class="diff"><span class="meta">diff --git a/shop/coupons.py b/shop/coupons.py</span>
+<span class="meta">index 0f1201b..ec39332 100644</span>
+<span class="meta">--- a/shop/coupons.py</span>
+<span class="meta">+++ b/shop/coupons.py</span>
+<span class="hunk">@@ -17,7 +17,7 @@ class Coupon:</span>
+<span class="ctx"> </span>
+<span class="ctx"> def find_coupon(code: str, coupons: list[Coupon]) -&gt; Coupon | None:</span>
+<span class="ctx">     &#34;&#34;&#34;Customers type codes by hand, so case and surrounding spaces do not matter.&#34;&#34;&#34;</span>
+<span class="del">-    key = code</span>
+<span class="add">+    key = code.strip().upper()</span>
+<span class="ctx">     for coupon in coupons:</span>
+<span class="ctx">         if coupon.code == key:</span>
+<span class="ctx">             return coupon</span>
+<span class="meta">diff --git a/tests/test_repofix_8.py b/tests/test_repofix_8.py</span>
+<span class="meta">new file mode 100644</span>
+<span class="meta">index 0000000..f6ba0f2</span>
+<span class="meta">--- /dev/null</span>
+<span class="meta">+++ b/tests/test_repofix_8.py</span>
+<span class="hunk">@@ -0,0 +1,12 @@</span>
+<span class="add">+import pytest</span>
+<span class="add">+from datetime import date</span>
+<span class="add">+from decimal import Decimal</span>
+<span class="add">+from shop.coupons import Coupon, find_coupon</span>
+<span class="add">+</span>
+<span class="add">+SAVE10 = Coupon(&#34;SAVE10&#34;, Decimal(&#34;10&#34;), date(2026, 3, 31), Decimal(&#34;20&#34;))</span>
+<span class="add">+</span>
+<span class="add">+def test_find_coupon_case_insensitive_and_stripped():</span>
+<span class="add">+    # lower case should be recognized</span>
+<span class="add">+    assert find_coupon(&#34;save10&#34;, [SAVE10]) is SAVE10</span>
+<span class="add">+    # surrounding spaces should be ignored</span>
+<span class="add">+    assert find_coupon(&#34;  SAVE10  &#34;, [SAVE10]) is SAVE10</span>
+</pre>
+  
+</section>
+
+<section>
+  <h2>Policy</h2>
+  
+  <p>Source: .repofix.yml at c9cb4c1</p>
+  <table class="grid kv">
+  <tbody>
+  
+    <tr><td class="mono">allowed_paths</td><td class="mono">shop/</td></tr>
+  
+    <tr><td class="mono">blocked_paths</td><td class="mono">.github/</td></tr>
+  
+    <tr><td class="mono">max_files_changed</td><td class="mono">3</td></tr>
+  
+    <tr><td class="mono">test_command</td><td class="mono">pytest -q</td></tr>
+  
+    <tr><td class="mono">budget</td><td class="mono">25 steps, 150,000 tokens, 15 min</td></tr>
+  
+    <tr><td class="mono">review_rounds</td><td class="mono">2</td></tr>
+  
+  </tbody>
+</table>
+  
+</section>
+
+<section>
+  <h2>Sandbox log</h2>
+  <pre class="log">08:48:59 policy: .repofix.yml at c9cb4c1
+08:48:59 sandbox: repofix-sbx-13d9547bdf6c
+08:49:05 baseline: 46 stable, 0 flaky
+08:53:07 run 1: 47 passed, 0 failed, 0 errored
+08:53:09 run 2: 47 passed, 0 failed, 0 errored
+08:53:11 run 3: 47 passed, 0 failed, 0 errored
+</pre>
+</section>
+
+<section>
+  <h2>Agent steps <span class="muted">(17)</span></h2>
+  
+  <table class="grid steps">
+    <thead><tr><th class="num">#</th><th>Phase</th><th>Tool</th><th>Arguments</th><th>Result</th><th class="num">Tokens</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td class="num mono">1</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">search</td>
+        <td class="mono args">{"path": "", "query": "def find_coupon"}</td>
+        <td><details><summary class="mono">ERROR: bad arguments for search: ToolBox._t_search() got an unexpected keyword argument &#39;p</summary><pre>ERROR: bad arguments for search: ToolBox._t_search() got an unexpected keyword argument &#39;path&#39;</pre></details></td>
+        <td class="num mono">1274</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">2</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">search</td>
+        <td class="mono args">{"query": "def find_coupon"}</td>
+        <td><details><summary class="mono">shop/coupons.py:18: def find_coupon(code: str, coupons: list[Coupon]) -&gt; Coupon | None:</summary><pre>shop/coupons.py:18: def find_coupon(code: str, coupons: list[Coupon]) -&gt; Coupon | None:</pre></details></td>
+        <td class="num mono">1300</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">3</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"line_end": 400, "line_start": 1, "path": "shop/coupons.py"}</td>
+        <td><details><summary class="mono">ERROR: bad arguments for read_file: ToolBox._t_read_file() got an unexpected keyword argum</summary><pre>ERROR: bad arguments for read_file: ToolBox._t_read_file() got an unexpected keyword argument &#39;line_end&#39;</pre></details></td>
+        <td class="num mono">1368</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">4</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"path": "shop/coupons.py"}</td>
+        <td><details><summary class="mono">1: &#34;&#34;&#34;Discount coupons.&#34;&#34;&#34;</summary><pre>1: &#34;&#34;&#34;Discount coupons.&#34;&#34;&#34;
+2: 
+3: from dataclasses import dataclass
+4: from datetime import date
+5: from decimal import Decimal
+6: 
+7: from shop.pricing import percent_of
+8: 
+9: 
+10: @dataclass(frozen=True)
+11: class Coupon:
+12:     code: str
+13:     percent: Decimal
+14:     expires: date  # last day the coupon can be used
+15:     min_order: Decimal = Decimal(&#34;0&#34;)
+16: 
+17: 
+18: def find_coupon(code: str, coupons: list[Coupon]) -&gt; Coupon | None:
+19:     &#34;&#34;&#34;Customers type codes by hand, so case and surrounding spaces do not matter.&#34;&#34;&#34;
+20:     key = code
+21:     for coupon in coupons:
+22:         if coupon.code == key:
+23:             return coupon
+24:     return None
+25: 
+26: 
+27: def apply_coupon(total: Decimal, coupon: Coupon, today: date) -&gt; Decimal:
+28:     if today &gt; coupon.expires:
+29:         raise ValueError(&#34;this coupon has expired&#34;)
+30:     if total &lt; coupon.min_order:
+31:         raise ValueError(f&#34;orders under {coupon.min_order} cannot use this coupon&#34;)
+32:     return total - percent_of(total, coupon.percent)</pre></details></td>
+        <td class="num mono">1430</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">5</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"path": "tests/test_coupons.py"}</td>
+        <td><details><summary class="mono">1: from datetime import date</summary><pre>1: from datetime import date
+2: from decimal import Decimal
+3: 
+4: import pytest
+5: 
+6: from shop.coupons import Coupon, apply_coupon, find_coupon
+7: 
+8: SAVE10 = Coupon(&#34;SAVE10&#34;, Decimal(&#34;10&#34;), date(2026, 3, 31), Decimal(&#34;20&#34;))
+9: 
+10: 
+11: def test_find_coupon_exact_code():
+12:     assert find_coupon(&#34;SAVE10&#34;, [SAVE10]) is SAVE10
+13: 
+14: 
+15: def test_unknown_coupon():
+16:     assert find_coupon(&#34;NOPE&#34;, [SAVE10]) is None
+17: 
+18: 
+19: def test_apply_coupon():
+20:     assert apply_coupon(Decimal(&#34;50.00&#34;), SAVE10, date(2026, 3, 1)) == Decimal(&#34;45.00&#34;)
+21: 
+22: 
+23: def test_expired_coupon():
+24:     with pytest.raises(ValueError):
+25:         apply_coupon(Decimal(&#34;50.00&#34;), SAVE10, date(2026, 4, 2))
+26: 
+27: 
+28: def test_minimum_order():
+29:     with pytest.raises(ValueError):
+30:         apply_coupon(Decimal(&#34;10.00&#34;), SAVE10, date(2026, 3, 1))</pre></details></td>
+        <td class="num mono">1820</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">6</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">write_test</td>
+        <td class="mono args">{"content": "import pytest\nfrom shop.coupons import Coupon, find_coupon\n\nSAVE10 = Coupon(\"SAVE10\", Decimal(\"10\"), date(2026, 3, 31), Decimal(\"20\"))\n\ndef test_find_coupon_case_insensitive_and_stripped():\n    # lower case should be recognized\n    assert find_coupon(\"save10\", [SAVE10]) is SAVE10\n    # surrounding spaces should be ignored\n    assert find_coupon(\"  SAVE10  \", [SAVE10]) is SAVE10\n"}</td>
+        <td><details><summary class="mono">wrote tests/test_repofix_8.py (10 lines)</summary><pre>wrote tests/test_repofix_8.py (10 lines)</pre></details></td>
+        <td class="num mono">2285</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">7</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">write_test</td>
+        <td class="mono args">{"content": "import pytest\nfrom datetime import date\nfrom decimal import Decimal\nfrom shop.coupons import Coupon, find_coupon\n\nSAVE10 = Coupon(\"SAVE10\", Decimal(\"10\"), date(2026, 3, 31), Decimal(\"20\"))\n\ndef test_find_coupon_case_insensitive_and_stripped():\n    # lower case should be recognized\n    assert find_coupon(\"save10\", [SAVE10]) is SAVE10\n    # surrounding spaces should be ignored\n    assert find_coupon(\"  SAVE10  \", [SAVE10]) is SAVE10\n"}</td>
+        <td><details><summary class="mono">wrote tests/test_repofix_8.py (12 lines)</summary><pre>wrote tests/test_repofix_8.py (12 lines)</pre></details></td>
+        <td class="num mono">2383</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">8</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">run_tests</td>
+        <td class="mono args">{"targets": ["tests/test_repofix_8.py"]}</td>
+        <td><details><summary class="mono">passed: 0, failed: 1</summary><pre>passed: 0, failed: 1
+FAILED tests/test_repofix_8.py::test_find_coupon_case_insensitive_and_stripped
+--- output (tail) ---
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________ test_find_coupon_case_insensitive_and_stripped ________________
+
+    def test_find_coupon_case_insensitive_and_stripped():
+        # lower case should be recognized
+&gt;       assert find_coupon(&#34;save10&#34;, [SAVE10]) is SAVE10
+E       AssertionError: assert None is Coupon(code=&#39;SAVE10&#39;, percent=Decimal(&#39;10&#39;), expires=datetime.date(2026, 3, 31), min_order=Decimal(&#39;20&#39;))
+E        +  where None = find_coupon(&#39;save10&#39;, [Coupon(code=&#39;SAVE10&#39;, percent=Decimal(&#39;10&#39;), expires=datetime.date(2026, 3, 31), min_order=Decimal(&#39;20&#39;))])
+
+tests/test_repofix_8.py:10: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_repofix_8.py::test_find_coupon_case_insensitive_and_stripped
+1 failed in 0.10s
+</pre></details></td>
+        <td class="num mono">2439</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">9</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">finish</td>
+        <td class="mono args">{"summary": "find_coupon fails to handle case\u2011insensitivity and surrounding spaces"}</td>
+        <td><details><summary class="mono">finished</summary><pre>finished</pre></details></td>
+        <td class="num mono">2737</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">10</td>
+        <td class="mono">fix</td>
+        <td class="mono">search</td>
+        <td class="mono args">{"path": "", "query": "def find_coupon"}</td>
+        <td><details><summary class="mono">ERROR: bad arguments for search: ToolBox._t_search() got an unexpected keyword argument &#39;p</summary><pre>ERROR: bad arguments for search: ToolBox._t_search() got an unexpected keyword argument &#39;path&#39;</pre></details></td>
+        <td class="num mono">1453</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">11</td>
+        <td class="mono">fix</td>
+        <td class="mono">search</td>
+        <td class="mono args">{"query": "find_coupon"}</td>
+        <td><details><summary class="mono">shop/coupons.py:18: def find_coupon(code: str, coupons: list[Coupon]) -&gt; Coupon | None:</summary><pre>shop/coupons.py:18: def find_coupon(code: str, coupons: list[Coupon]) -&gt; Coupon | None:
+tests/test_coupons.py:6: from shop.coupons import Coupon, apply_coupon, find_coupon
+tests/test_coupons.py:11: def test_find_coupon_exact_code():
+tests/test_coupons.py:12: assert find_coupon(&#34;SAVE10&#34;, [SAVE10]) is SAVE10
+tests/test_coupons.py:16: assert find_coupon(&#34;NOPE&#34;, [SAVE10]) is None
+tests/test_repofix_8.py:4: from shop.coupons import Coupon, find_coupon
+tests/test_repofix_8.py:8: def test_find_coupon_case_insensitive_and_stripped():
+tests/test_repofix_8.py:10: assert find_coupon(&#34;save10&#34;, [SAVE10]) is SAVE10
+tests/test_repofix_8.py:12: assert find_coupon(&#34;  SAVE10  &#34;, [SAVE10]) is SAVE10</pre></details></td>
+        <td class="num mono">1492</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">12</td>
+        <td class="mono">fix</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"line_end": 400, "line_start": 1, "path": "shop/coupons.py"}</td>
+        <td><details><summary class="mono">ERROR: bad arguments for read_file: ToolBox._t_read_file() got an unexpected keyword argum</summary><pre>ERROR: bad arguments for read_file: ToolBox._t_read_file() got an unexpected keyword argument &#39;line_end&#39;</pre></details></td>
+        <td class="num mono">1835</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">13</td>
+        <td class="mono">fix</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"path": "shop/coupons.py"}</td>
+        <td><details><summary class="mono">1: &#34;&#34;&#34;Discount coupons.&#34;&#34;&#34;</summary><pre>1: &#34;&#34;&#34;Discount coupons.&#34;&#34;&#34;
+2: 
+3: from dataclasses import dataclass
+4: from datetime import date
+5: from decimal import Decimal
+6: 
+7: from shop.pricing import percent_of
+8: 
+9: 
+10: @dataclass(frozen=True)
+11: class Coupon:
+12:     code: str
+13:     percent: Decimal
+14:     expires: date  # last day the coupon can be used
+15:     min_order: Decimal = Decimal(&#34;0&#34;)
+16: 
+17: 
+18: def find_coupon(code: str, coupons: list[Coupon]) -&gt; Coupon | None:
+19:     &#34;&#34;&#34;Customers type codes by hand, so case and surrounding spaces do not matter.&#34;&#34;&#34;
+20:     key = code
+21:     for coupon in coupons:
+22:         if coupon.code == key:
+23:             return coupon
+24:     return None
+25: 
+26: 
+27: def apply_coupon(total: Decimal, coupon: Coupon, today: date) -&gt; Decimal:
+28:     if today &gt; coupon.expires:
+29:         raise ValueError(&#34;this coupon has expired&#34;)
+30:     if total &lt; coupon.min_order:
+31:         raise ValueError(f&#34;orders under {coupon.min_order} cannot use this coupon&#34;)
+32:     return total - percent_of(total, coupon.percent)</pre></details></td>
+        <td class="num mono">1847</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">14</td>
+        <td class="mono">fix</td>
+        <td class="mono">edit_file</td>
+        <td class="mono args">{"new": "    key = code.strip().upper()", "old": "    key = code", "path": "shop/coupons.py"}</td>
+        <td><details><summary class="mono">edited shop/coupons.py</summary><pre>edited shop/coupons.py</pre></details></td>
+        <td class="num mono">2277</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">15</td>
+        <td class="mono">fix</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"path": "tests/test_coupons.py"}</td>
+        <td><details><summary class="mono">1: from datetime import date</summary><pre>1: from datetime import date
+2: from decimal import Decimal
+3: 
+4: import pytest
+5: 
+6: from shop.coupons import Coupon, apply_coupon, find_coupon
+7: 
+8: SAVE10 = Coupon(&#34;SAVE10&#34;, Decimal(&#34;10&#34;), date(2026, 3, 31), Decimal(&#34;20&#34;))
+9: 
+10: 
+11: def test_find_coupon_exact_code():
+12:     assert find_coupon(&#34;SAVE10&#34;, [SAVE10]) is SAVE10
+13: 
+14: 
+15: def test_unknown_coupon():
+16:     assert find_coupon(&#34;NOPE&#34;, [SAVE10]) is None
+17: 
+18: 
+19: def test_apply_coupon():
+20:     assert apply_coupon(Decimal(&#34;50.00&#34;), SAVE10, date(2026, 3, 1)) == Decimal(&#34;45.00&#34;)
+21: 
+22: 
+23: def test_expired_coupon():
+24:     with pytest.raises(ValueError):
+25:         apply_coupon(Decimal(&#34;50.00&#34;), SAVE10, date(2026, 4, 2))
+26: 
+27: 
+28: def test_minimum_order():
+29:     with pytest.raises(ValueError):
+30:         apply_coupon(Decimal(&#34;10.00&#34;), SAVE10, date(2026, 3, 1))</pre></details></td>
+        <td class="num mono">2215</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">16</td>
+        <td class="mono">fix</td>
+        <td class="mono">run_tests</td>
+        <td class="mono args">{"targets": ["-q"]}</td>
+        <td><details><summary class="mono">passed: 47, failed: 0</summary><pre>passed: 47, failed: 0
+--- output (tail) ---
+...............................................                          [100%]
+</pre></details></td>
+        <td class="num mono">2612</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">17</td>
+        <td class="mono">fix</td>
+        <td class="mono">finish</td>
+        <td class="mono args">{"root_cause": "find_coupon compared raw input without normalizing, so case differences and surrounding spaces prevented matching coupons", "summary": "Normalized input in find_coupon by stripping whitespace and converting to uppercase before comparison"}</td>
+        <td><details><summary class="mono">finished</summary><pre>finished</pre></details></td>
+        <td class="num mono">2722</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  
+</section>
+</div>
+</main>
+  
+</body>
+</html>

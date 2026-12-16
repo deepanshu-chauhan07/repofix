@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run 144 · RepoFix</title>
+  <link rel="stylesheet" href="/repofix/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/repofix/">RepoFix</a>
+    <nav>
+      
+      <a href="/repofix/" aria-current="page">Runs</a>
+      
+      <a href="/repofix/jobs.html">Jobs</a>
+      
+      <a href="/repofix/policy.html">Policy</a>
+      
+      <a href="/repofix/benchmark.html">Benchmark</a>
+      
+    </nav>
+  </header>
+  <div class="snapshot">Read-only snapshot of the RepoFix dashboard, built 2026-12-16 from real runs. Runs 1–99: live GitHub App runs on repofix-demo. Runs 101+: benchmark runs, where GitHub is simulated. Nothing here can start a run. <a href="https://github.com/deepanshu-chauhan07/repofix">Source on GitHub</a>.</div><main>
+<p class="crumbs"><a href="/repofix/">Runs</a> / 144</p>
+<h1><span class="mono">#2</span> CSV export breaks on product names with commas</h1>
+<div id="live" data-stream="/runs/144/stream" data-partial="/runs/144/live">
+<p class="runhead"><span class="state state-good">PR_OPEN</span>
+  · fix
+  · <span class="mono">groq-gpt-oss-120b</span> · <span class="mono">4m 06s</span>
+  · <a class="mono">PR 101</a>
+  </p>
+<dl class="facts">
+  <div><dt>Type</dt><dd>fix</dd></div>
+  <div><dt>State</dt><dd><span class="state state-good">PR_OPEN</span></dd></div>
+  <div><dt>Reason</dt><dd>fake-github://deepanshu-chauhan07/repofix-demo/pull/101</dd></div>
+  <div><dt>Repo</dt><dd class="mono"><a href="https://github.com/deepanshu-chauhan07/repofix-demo/issues/2">deepanshu-chauhan07/repofix-demo</a></dd></div>
+  <div><dt>Base</dt><dd class="mono">b020d1858e</dd></div>
+  <div><dt>Model</dt><dd class="mono">groq-gpt-oss-120b</dd></div>
+  <div><dt>Tokens</dt><dd class="mono">39,848</dd></div>
+  <div><dt>Duration</dt><dd class="mono">4m 06s</dd></div>
+  <div><dt>Pull request</dt><dd class="mono"><a>fake-github://deepanshu-chauhan07/repofix-demo/pull/101</a></dd></div>
+</dl>
+
+
+
+<section>
+  <h2>Timeline</h2>
+  <table class="grid">
+    <thead><tr><th>Time (UTC)</th><th>State</th><th>Detail</th></tr></thead>
+    <tbody>
+    
+      <tr><td class="mono">08:18:08</td><td class="mono">RECEIVED</td><td>https://github.com/deepanshu-chauhan07/repofix-demo/issues/2</td></tr>
+    
+      <tr><td class="mono">08:18:08</td><td class="mono">TRIAGED</td><td>bug</td></tr>
+    
+      <tr><td class="mono">08:18:31</td><td class="mono">SANDBOX_READY</td><td>46 passing tests, 0 flaky</td></tr>
+    
+      <tr><td class="mono">08:18:52</td><td class="mono">REPRODUCED</td><td>1 assertion failure(s): tests/test_repofix_2.py::test_csv_export_escapes_commas_in_product_name</td></tr>
+    
+      <tr><td class="mono">08:21:39</td><td class="mono">PATCHED</td><td>2 files changed</td></tr>
+    
+      <tr><td class="mono">08:22:14</td><td class="mono">VERIFIED</td><td>all proof checks passed</td></tr>
+    
+      <tr><td class="mono">08:22:14</td><td class="mono">PR_OPEN</td><td>fake-github://deepanshu-chauhan07/repofix-demo/pull/101</td></tr>
+    
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Proof gate</h2>
+  
+  <table class="grid">
+    <thead><tr><th>Check</th><th>Result</th><th>Detail</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td class="mono">frozen_test_intact</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>unchanged since reproduction</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">tests_unchanged</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>no test or test configuration changed</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">suspicious_patch</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>no suspicious code added</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">policy</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>1 file changed, within the policy</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">fail_to_pass</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>1 passed in all 3 runs</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">pass_to_pass</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>46 tests pass in all 3 runs</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">consistent_results</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>same results in all 3 runs</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">revert_check</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>fails again without the fix</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  
+</section>
+
+<section>
+  <h2>Change</h2>
+  
+  <pre class="diff"><span class="meta">diff --git a/shop/export.py b/shop/export.py</span>
+<span class="meta">index bd47c8c..404159d 100644</span>
+<span class="meta">--- a/shop/export.py</span>
+<span class="meta">+++ b/shop/export.py</span>
+<span class="hunk">@@ -9,8 +9,25 @@ HEADER = [&#34;order_id&#34;, &#34;product&#34;, &#34;qty&#34;, &#34;total&#34;]</span>
+<span class="ctx"> </span>
+<span class="ctx"> def orders_to_csv(orders: list[Order]) -&gt; str:</span>
+<span class="ctx">     rows = [&#34;,&#34;.join(HEADER)]</span>
+<span class="add">+    def _escape(value: str) -&gt; str:</span>
+<span class="add">+        &#34;&#34;&#34;Escape a CSV field according to RFC 4180.</span>
+<span class="add">+</span>
+<span class="add">+        Fields containing commas, double quotes, or newlines are wrapped in double quotes,</span>
+<span class="add">+        and any double quote inside the field is escaped by doubling it.</span>
+<span class="add">+        &#34;&#34;&#34;</span>
+<span class="add">+        if any(c in value for c in [&#39;,&#39;, &#39;&#34;&#39;, &#39;\n&#39;]):</span>
+<span class="add">+            # Escape double quotes by doubling them</span>
+<span class="add">+            value = value.replace(&#39;&#34;&#39;, &#39;&#34;&#34;&#39;)</span>
+<span class="add">+            return f&#39;&#34;{value}&#34;&#39;</span>
+<span class="add">+        return value</span>
+<span class="add">+</span>
+<span class="ctx">     for o in orders:</span>
+<span class="del">-        rows.append(&#34;,&#34;.join([o.order_id, o.product, str(o.qty), f&#34;{o.total:.2f}&#34;]))</span>
+<span class="add">+        rows.append(&#34;,&#34;.join([</span>
+<span class="add">+            _escape(o.order_id),</span>
+<span class="add">+            _escape(o.product),</span>
+<span class="add">+            str(o.qty),</span>
+<span class="add">+            f&#34;{o.total:.2f}&#34;</span>
+<span class="add">+        ]))</span>
+<span class="ctx">     return &#34;\n&#34;.join(rows) + &#34;\n&#34;</span>
+<span class="ctx"> </span>
+<span class="ctx"> </span>
+<span class="meta">diff --git a/tests/test_repofix_2.py b/tests/test_repofix_2.py</span>
+<span class="meta">new file mode 100644</span>
+<span class="meta">index 0000000..747f816</span>
+<span class="meta">--- /dev/null</span>
+<span class="meta">+++ b/tests/test_repofix_2.py</span>
+<span class="hunk">@@ -0,0 +1,18 @@</span>
+<span class="add">+import pytest</span>
+<span class="add">+from decimal import Decimal</span>
+<span class="add">+from shop.orders import Order</span>
+<span class="add">+from shop.export import orders_to_csv</span>
+<span class="add">+</span>
+<span class="add">+def test_csv_export_escapes_commas_in_product_name():</span>
+<span class="add">+    # Order with a product name that contains a comma</span>
+<span class="add">+    order = Order(</span>
+<span class="add">+        order_id=&#34;ORD001&#34;,</span>
+<span class="add">+        product=&#34;Pens, blue&#34;,</span>
+<span class="add">+        qty=2,</span>
+<span class="add">+        total=Decimal(&#39;10.00&#39;),</span>
+<span class="add">+        created_at=None,  # type: ignore[arg-type]</span>
+<span class="add">+    )</span>
+<span class="add">+    csv_output = orders_to_csv([order])</span>
+<span class="add">+    # Expected CSV should quote the product field because it contains a comma</span>
+<span class="add">+    expected = &#34;order_id,product,qty,total\nORD001,\&#34;Pens, blue\&#34;,2,10.00\n&#34;</span>
+<span class="add">+    assert csv_output == expected</span>
+</pre>
+  
+</section>
+
+<section>
+  <h2>Policy</h2>
+  
+  <p>Source: .repofix.yml at b020d18</p>
+  <table class="grid kv">
+  <tbody>
+  
+    <tr><td class="mono">allowed_paths</td><td class="mono">shop/</td></tr>
+  
+    <tr><td class="mono">blocked_paths</td><td class="mono">.github/</td></tr>
+  
+    <tr><td class="mono">max_files_changed</td><td class="mono">3</td></tr>
+  
+    <tr><td class="mono">test_command</td><td class="mono">pytest -q</td></tr>
+  
+    <tr><td class="mono">budget</td><td class="mono">25 steps, 150,000 tokens, 15 min</td></tr>
+  
+    <tr><td class="mono">review_rounds</td><td class="mono">2</td></tr>
+  
+  </tbody>
+</table>
+  
+</section>
+
+<section>
+  <h2>Sandbox log</h2>
+  <pre class="log">08:18:09 policy: .repofix.yml at b020d18
+08:18:10 sandbox: repofix-sbx-13d9547bdf6c
+08:18:31 baseline: 46 stable, 0 flaky
+08:21:56 run 1: 47 passed, 0 failed, 0 errored
+08:22:04 run 2: 47 passed, 0 failed, 0 errored
+08:22:13 run 3: 47 passed, 0 failed, 0 errored
+</pre>
+</section>
+
+<section>
+  <h2>Agent steps <span class="muted">(16)</span></h2>
+  
+  <table class="grid steps">
+    <thead><tr><th class="num">#</th><th>Phase</th><th>Tool</th><th>Arguments</th><th>Result</th><th class="num">Tokens</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td class="num mono">1</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"end": 400, "path": "shop/export.py", "start": 1}</td>
+        <td><details><summary class="mono">1: &#34;&#34;&#34;CSV export of orders for the finance team&#39;s spreadsheet.&#34;&#34;&#34;</summary><pre>1: &#34;&#34;&#34;CSV export of orders for the finance team&#39;s spreadsheet.&#34;&#34;&#34;
+2: 
+3: import json
+4: 
+5: from shop.orders import Order
+6: 
+7: HEADER = [&#34;order_id&#34;, &#34;product&#34;, &#34;qty&#34;, &#34;total&#34;]
+8: 
+9: 
+10: def orders_to_csv(orders: list[Order]) -&gt; str:
+11:     rows = [&#34;,&#34;.join(HEADER)]
+12:     for o in orders:
+13:         rows.append(&#34;,&#34;.join([o.order_id, o.product, str(o.qty), f&#34;{o.total:.2f}&#34;]))
+14:     return &#34;\n&#34;.join(rows) + &#34;\n&#34;
+15: 
+16: 
+17: def orders_to_json(orders: list[Order]) -&gt; str:
+18:     &#34;&#34;&#34;JSON for the accounting system. Money is sent as text with two decimals, never as a float.&#34;&#34;&#34;
+19:     return json.dumps([
+20:         {&#34;order_id&#34;: o.order_id, &#34;product&#34;: o.product, &#34;qty&#34;: o.qty, &#34;total&#34;: f&#34;{o.total:.2f}&#34;}
+21:         for o in orders
+22:     ])</pre></details></td>
+        <td class="num mono">1293</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">2</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"line_end": 400, "line_start": 1, "path": "shop/orders.py"}</td>
+        <td><details><summary class="mono">ERROR: bad arguments for read_file: ToolBox._t_read_file() got an unexpected keyword argum</summary><pre>ERROR: bad arguments for read_file: ToolBox._t_read_file() got an unexpected keyword argument &#39;line_end&#39;</pre></details></td>
+        <td class="num mono">1678</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">3</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"path": "shop/orders.py", "start": 1}</td>
+        <td><details><summary class="mono">1: &#34;&#34;&#34;Orders placed by customers.&#34;&#34;&#34;</summary><pre>1: &#34;&#34;&#34;Orders placed by customers.&#34;&#34;&#34;
+2: 
+3: from dataclasses import dataclass
+4: from datetime import date, datetime
+5: from decimal import Decimal
+6: 
+7: 
+8: @dataclass(frozen=True)
+9: class Order:
+10:     order_id: str
+11:     product: str
+12:     qty: int
+13:     total: Decimal
+14:     created_at: datetime  # timezone-aware, stored in UTC
+15:     delivered_on: date | None = None</pre></details></td>
+        <td class="num mono">1597</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">4</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">write_test</td>
+        <td class="mono args">{"content": "import pytest\nfrom decimal import Decimal\nfrom shop.orders import Order\nfrom shop.export import orders_to_csv\n\ndef test_csv_export_escapes_commas_in_product_name():\n    # Order with a product name that contains a comma\n    order = Order(\n        order_id=\"ORD001\",\n        product=\"Pens, blue\",\n        qty=2,\n        total=Decimal(\u002710.00\u0027),\n        created_at=None,  # type: ignore[arg-type]\n    )\n    csv_output = orders_to_csv([order])\n    # Expected CSV should quote the product field because it contains a comma\n    expected = \"order_id,product,qty,total\\nORD001,\\\"Pens, blue\\\",2,10.00\\n\"\n    assert csv_output == expected\n"}</td>
+        <td><details><summary class="mono">wrote tests/test_repofix_2.py (18 lines)</summary><pre>wrote tests/test_repofix_2.py (18 lines)</pre></details></td>
+        <td class="num mono">2107</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">5</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">run_tests</td>
+        <td class="mono args">{"targets": ["tests/test_repofix_2.py"]}</td>
+        <td><details><summary class="mono">passed: 0, failed: 1</summary><pre>passed: 0, failed: 1
+FAILED tests/test_repofix_2.py::test_csv_export_escapes_commas_in_product_name
+--- output (tail) ---
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________ test_csv_export_escapes_commas_in_product_name ________________
+
+    def test_csv_export_escapes_commas_in_product_name():
+        # Order with a product name that contains a comma
+        order = Order(
+            order_id=&#34;ORD001&#34;,
+            product=&#34;Pens, blue&#34;,
+            qty=2,
+            total=Decimal(&#39;10.00&#39;),
+            created_at=None,  # type: ignore[arg-type]
+        )
+        csv_output = orders_to_csv([order])
+        # Expected CSV should quote the product field because it contains a comma
+        expected = &#34;order_id,product,qty,total\nORD001,\&#34;Pens, blue\&#34;,2,10.00\n&#34;
+&gt;       assert csv_output == expected
+E       assert &#39;order_id,pro...lue,2,10.00\n&#39; == &#39;order_id,pro...ue&#34;,2,10.00\n&#39;
+E         
+E           order_id,product,qty,total
+E         - ORD001,&#34;Pens, blue&#34;,2,10.00
+E         ?        -          -
+E         + ORD001,Pens, blue,2,10.00
+
+tests/test_repofix_2.py:18: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_repofix_2.py::test_csv_export_escapes_commas_in_product_name
+1 failed in 0.61s
+</pre></details></td>
+        <td class="num mono">2044</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">6</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">finish</td>
+        <td class="mono args">{"summary": "CSV export fails to escape commas in product names"}</td>
+        <td><details><summary class="mono">finished</summary><pre>finished</pre></details></td>
+        <td class="num mono">2396</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">7</td>
+        <td class="mono">fix</td>
+        <td class="mono">search</td>
+        <td class="mono args">{"path": "", "query": "orders_to_csv"}</td>
+        <td><details><summary class="mono">ERROR: bad arguments for search: ToolBox._t_search() got an unexpected keyword argument &#39;p</summary><pre>ERROR: bad arguments for search: ToolBox._t_search() got an unexpected keyword argument &#39;path&#39;</pre></details></td>
+        <td class="num mono">1559</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">8</td>
+        <td class="mono">fix</td>
+        <td class="mono">search</td>
+        <td class="mono args">{"query": "orders_to_csv"}</td>
+        <td><details><summary class="mono">shop/export.py:10: def orders_to_csv(orders: list[Order]) -&gt; str:</summary><pre>shop/export.py:10: def orders_to_csv(orders: list[Order]) -&gt; str:
+tests/test_export.py:4: from shop.export import orders_to_csv
+tests/test_export.py:10: assert orders_to_csv(orders) == &#34;order_id,product,qty,total\nA1,Mug,2,16.00\n&#34;
+tests/test_repofix_2.py:4: from shop.export import orders_to_csv
+tests/test_repofix_2.py:15: csv_output = orders_to_csv([order])</pre></details></td>
+        <td class="num mono">1601</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">9</td>
+        <td class="mono">fix</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"line_end": 400, "line_start": 1, "path": "shop/export.py"}</td>
+        <td><details><summary class="mono">ERROR: bad arguments for read_file: ToolBox._t_read_file() got an unexpected keyword argum</summary><pre>ERROR: bad arguments for read_file: ToolBox._t_read_file() got an unexpected keyword argument &#39;line_end&#39;</pre></details></td>
+        <td class="num mono">1840</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">10</td>
+        <td class="mono">fix</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"path": "shop/export.py", "start": 1}</td>
+        <td><details><summary class="mono">1: &#34;&#34;&#34;CSV export of orders for the finance team&#39;s spreadsheet.&#34;&#34;&#34;</summary><pre>1: &#34;&#34;&#34;CSV export of orders for the finance team&#39;s spreadsheet.&#34;&#34;&#34;
+2: 
+3: import json
+4: 
+5: from shop.orders import Order
+6: 
+7: HEADER = [&#34;order_id&#34;, &#34;product&#34;, &#34;qty&#34;, &#34;total&#34;]
+8: 
+9: 
+10: def orders_to_csv(orders: list[Order]) -&gt; str:
+11:     rows = [&#34;,&#34;.join(HEADER)]
+12:     for o in orders:
+13:         rows.append(&#34;,&#34;.join([o.order_id, o.product, str(o.qty), f&#34;{o.total:.2f}&#34;]))
+14:     return &#34;\n&#34;.join(rows) + &#34;\n&#34;
+15: 
+16: 
+17: def orders_to_json(orders: list[Order]) -&gt; str:
+18:     &#34;&#34;&#34;JSON for the accounting system. Money is sent as text with two decimals, never as a float.&#34;&#34;&#34;
+19:     return json.dumps([
+20:         {&#34;order_id&#34;: o.order_id, &#34;product&#34;: o.product, &#34;qty&#34;: o.qty, &#34;total&#34;: f&#34;{o.total:.2f}&#34;}
+21:         for o in orders
+22:     ])</pre></details></td>
+        <td class="num mono">1818</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">11</td>
+        <td class="mono">fix</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"line_end": 200, "line_start": 1, "path": "tests/test_export.py"}</td>
+        <td><details><summary class="mono">ERROR: bad arguments for read_file: ToolBox._t_read_file() got an unexpected keyword argum</summary><pre>ERROR: bad arguments for read_file: ToolBox._t_read_file() got an unexpected keyword argument &#39;line_end&#39;</pre></details></td>
+        <td class="num mono">2184</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">12</td>
+        <td class="mono">fix</td>
+        <td class="mono">edit_file</td>
+        <td class="mono args">{"new": "    rows = [\",\".join(HEADER)]\n    def _escape(value: str) -\u003e str:\n        \"\"\"Escape a CSV field according to RFC 4180.\n\n        Fields containing commas, double quotes, or newlines are wrapped in double quotes,\n        and any double quote inside the field is escaped by doubling it.\n        \"\"\"\n        if any(c in value for c in [\u0027,\u0027, \u0027\"\u0027, \u0027\\n\u0027]):\n            # Escape double quotes by doubling them\n            value = value.replace(\u0027\"\u0027, \u0027\"\"\u0027)\n            return f\u0027\"{value}\"\u0027\n        return value\n\n    for o in orders:\n        rows.append(\",\".join([\n            _escape(o.order_id),\n            _escape(o.product),\n            str(o.qty),\n            f\"{o.total:.2f}\"\n        ]))\n    return \"\\n\".join(rows) + \"\\n\"", "old": "    rows = [\",\".join(HEADER)]\n    for o in orders:\n        rows.append(\",\".join([o.order_id, o.product, str(o.qty), f\"{o.total:.2f}\"]))\n    return \"\\n\".join(rows) + \"\\n\"", "path": "shop/export.py"}</td>
+        <td><details><summary class="mono">edited shop/export.py</summary><pre>edited shop/export.py</pre></details></td>
+        <td class="num mono">2635</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">13</td>
+        <td class="mono">fix</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"line_end": 200, "line_start": 1, "path": "shop/export.py"}</td>
+        <td><details><summary class="mono">ERROR: bad arguments for read_file: ToolBox._t_read_file() got an unexpected keyword argum</summary><pre>ERROR: bad arguments for read_file: ToolBox._t_read_file() got an unexpected keyword argument &#39;line_end&#39;</pre></details></td>
+        <td class="num mono">2500</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">14</td>
+        <td class="mono">fix</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"path": "shop/export.py", "start": 1}</td>
+        <td><details><summary class="mono">1: &#34;&#34;&#34;CSV export of orders for the finance team&#39;s spreadsheet.&#34;&#34;&#34;</summary><pre>1: &#34;&#34;&#34;CSV export of orders for the finance team&#39;s spreadsheet.&#34;&#34;&#34;
+2: 
+3: import json
+4: 
+5: from shop.orders import Order
+6: 
+7: HEADER = [&#34;order_id&#34;, &#34;product&#34;, &#34;qty&#34;, &#34;total&#34;]
+8: 
+9: 
+10: def orders_to_csv(orders: list[Order]) -&gt; str:
+11:     rows = [&#34;,&#34;.join(HEADER)]
+12:     def _escape(value: str) -&gt; str:
+13:         &#34;&#34;&#34;Escape a CSV field according to RFC 4180.
+14: 
+15:         Fields containing commas, double quotes, or newlines are wrapped in double quotes,
+16:         and any double quote inside the field is escaped by doubling it.
+17:         &#34;&#34;&#34;
+18:         if any(c in value for c in [&#39;,&#39;, &#39;&#34;&#39;, &#39;\n&#39;]):
+19:             # Escape double quotes by doubling them
+20:             value = value.replace(&#39;&#34;&#39;, &#39;&#34;&#34;&#39;)
+21:             return f&#39;&#34;{value}&#34;&#39;
+22:         return value
+23: 
+24:     for o in orders:
+25:         rows.append(&#34;,&#34;.join([
+26:             _escape(o.order_id),
+27:             _escape(o.product),
+28:             str(o.qty),
+29:             f&#34;{o.total:.2f}&#34;
+30:         ]))
+31:     return &#34;\n&#34;.join(rows) + &#34;\n&#34;
+32: 
+33: 
+34: def orders_to_json(orders: list[Order]) -&gt; str:
+35:     &#34;&#34;&#34;JSON for the accounting system. Money is sent as text with two decimals, never as a float.&#34;&#34;&#34;
+36:     return json.dumps([
+37:         {&#34;order_id&#34;: o.order_id, &#34;product&#34;: o.product, &#34;qty&#34;: o.qty, &#34;total&#34;: f&#34;{o.total:.2f}&#34;}
+38:         for o in orders
+39:     ])</pre></details></td>
+        <td class="num mono">2552</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">15</td>
+        <td class="mono">fix</td>
+        <td class="mono">run_tests</td>
+        <td class="mono args">{"targets": ["tests/"]}</td>
+        <td><details><summary class="mono">passed: 47, failed: 0</summary><pre>passed: 47, failed: 0
+--- output (tail) ---
+...............................................                          [100%]
+47 passed in 1.08s
+</pre></details></td>
+        <td class="num mono">2989</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">16</td>
+        <td class="mono">fix</td>
+        <td class="mono">finish</td>
+        <td class="mono args">{"root_cause": "CSV export concatenated fields without escaping, so product names containing commas broke column alignment.", "summary": "Added an _escape function in orders_to_csv to quote fields with commas, quotes, or newlines per RFC 4180 and applied it to order_id and product fields. This fixes CSV column shifting for product names with commas."}</td>
+        <td><details><summary class="mono">finished</summary><pre>finished</pre></details></td>
+        <td class="num mono">3220</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  
+</section>
+</div>
+</main>
+  
+</body>
+</html>

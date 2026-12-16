@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run 125 · RepoFix</title>
+  <link rel="stylesheet" href="/repofix/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/repofix/">RepoFix</a>
+    <nav>
+      
+      <a href="/repofix/" aria-current="page">Runs</a>
+      
+      <a href="/repofix/jobs.html">Jobs</a>
+      
+      <a href="/repofix/policy.html">Policy</a>
+      
+      <a href="/repofix/benchmark.html">Benchmark</a>
+      
+    </nav>
+  </header>
+  <div class="snapshot">Read-only snapshot of the RepoFix dashboard, built 2026-12-16 from real runs. Runs 1–99: live GitHub App runs on repofix-demo. Runs 101+: benchmark runs, where GitHub is simulated. Nothing here can start a run. <a href="https://github.com/deepanshu-chauhan07/repofix">Source on GitHub</a>.</div><main>
+<p class="crumbs"><a href="/repofix/">Runs</a> / 125</p>
+<h1><span class="mono">#24</span> Tax should be 18%, not 10%</h1>
+<div id="live" data-stream="/runs/125/stream" data-partial="/runs/125/live">
+<p class="runhead"><span class="state state-warning">NEEDS_HUMAN</span>
+  · fix
+  · <span class="mono">ollama-qwen2.5-coder-7b</span> · <span class="mono">4m 55s</span>
+  · <span class="muted">no PR</span>
+  <br><span class="muted">could not reproduce the bug: the reproduction test did not fail with an assertion on the current code (agent stopped: finished)</span></p>
+<dl class="facts">
+  <div><dt>Type</dt><dd>fix</dd></div>
+  <div><dt>State</dt><dd><span class="state state-warning">NEEDS_HUMAN</span></dd></div>
+  <div><dt>Reason</dt><dd>could not reproduce the bug: the reproduction test did not fail with an assertion on the current code (agent stopped: finished)</dd></div>
+  <div><dt>Repo</dt><dd class="mono"><a href="https://github.com/deepanshu-chauhan07/repofix-demo/issues/24">deepanshu-chauhan07/repofix-demo</a></dd></div>
+  <div><dt>Base</dt><dd class="mono">fcb9e547ad</dd></div>
+  <div><dt>Model</dt><dd class="mono">ollama-qwen2.5-coder-7b</dd></div>
+  <div><dt>Tokens</dt><dd class="mono">9,016</dd></div>
+  <div><dt>Duration</dt><dd class="mono">4m 55s</dd></div>
+  <div><dt>Pull request</dt><dd class="mono">none</dd></div>
+</dl>
+
+
+
+<section>
+  <h2>Timeline</h2>
+  <table class="grid">
+    <thead><tr><th>Time (UTC)</th><th>State</th><th>Detail</th></tr></thead>
+    <tbody>
+    
+      <tr><td class="mono">23:41:38</td><td class="mono">RECEIVED</td><td>https://github.com/deepanshu-chauhan07/repofix-demo/issues/24</td></tr>
+    
+      <tr><td class="mono">23:41:49</td><td class="mono">TRIAGED</td><td>bug</td></tr>
+    
+      <tr><td class="mono">23:41:52</td><td class="mono">SANDBOX_READY</td><td>46 passing tests, 0 flaky</td></tr>
+    
+      <tr><td class="mono">23:46:33</td><td class="mono">NEEDS_HUMAN</td><td>could not reproduce the bug: the reproduction test did not fail with an assertion on the current code (agent stopped: finished)</td></tr>
+    
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Proof gate</h2>
+  <p class="muted">The proof gate did not run.</p>
+</section>
+
+<section>
+  <h2>Change</h2>
+  <p class="muted">No change was produced.</p>
+</section>
+
+<section>
+  <h2>Policy</h2>
+  
+  <p>Source: .repofix.yml at fcb9e54</p>
+  <table class="grid kv">
+  <tbody>
+  
+    <tr><td class="mono">allowed_paths</td><td class="mono">shop/</td></tr>
+  
+    <tr><td class="mono">blocked_paths</td><td class="mono">.github/</td></tr>
+  
+    <tr><td class="mono">max_files_changed</td><td class="mono">3</td></tr>
+  
+    <tr><td class="mono">test_command</td><td class="mono">pytest -q</td></tr>
+  
+    <tr><td class="mono">budget</td><td class="mono">25 steps, 150,000 tokens, 15 min</td></tr>
+  
+    <tr><td class="mono">review_rounds</td><td class="mono">2</td></tr>
+  
+  </tbody>
+</table>
+  
+</section>
+
+<section>
+  <h2>Sandbox log</h2>
+  <pre class="log">23:41:49 policy: .repofix.yml at fcb9e54
+23:41:49 sandbox: repofix-sbx-13d9547bdf6c
+23:41:52 baseline: 46 stable, 0 flaky
+</pre>
+</section>
+
+<section>
+  <h2>Agent steps <span class="muted">(3)</span></h2>
+  
+  <table class="grid steps">
+    <thead><tr><th class="num">#</th><th>Phase</th><th>Tool</th><th>Arguments</th><th>Result</th><th class="num">Tokens</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td class="num mono">1</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">write_test</td>
+        <td class="mono args">{"content": "import pytest\nfrom shop.tax import tax_for, total_with_tax\n\n@pytest.mark.parametrize(\u0027amount, expected_tax\u0027, [\n    (100.00, 10.00),\n    (200.00, 20.00),\n    (50.00, 5.00),\n])\ndef test_tax_rate(amount, expected_tax):\n    assert tax_for(amount) == expected_tax\n\n@pytest.mark.parametrize(\u0027amount, expected_total\u0027, [\n    (100.00, 110.00),\n    (200.00, 220.00),\n    (50.00, 55.00),\n])\ndef test_total_with_tax(amount, expected_total):\n    assert total_with_tax(amount) == expected_total"}</td>
+        <td><details><summary class="mono">wrote tests/test_repofix_24.py (18 lines)</summary><pre>wrote tests/test_repofix_24.py (18 lines)</pre></details></td>
+        <td class="num mono">1525</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">2</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">run_tests</td>
+        <td class="mono args">{"targets": ["tests/test_repofix_24.py"]}</td>
+        <td><details><summary class="mono">passed: 0, failed: 6</summary><pre>passed: 0, failed: 6
+FAILED tests/test_repofix_24.py::test_tax_rate[100.0-10.0]
+FAILED tests/test_repofix_24.py::test_tax_rate[200.0-20.0]
+FAILED tests/test_repofix_24.py::test_tax_rate[50.0-5.0]
+FAILED tests/test_repofix_24.py::test_total_with_tax[100.0-110.0]
+FAILED tests/test_repofix_24.py::test_total_with_tax[200.0-220.0]
+FAILED tests/test_repofix_24.py::test_total_with_tax[50.0-55.0]
+--- output (tail) ---
+               ^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: &#39;float&#39; and &#39;decimal.Decimal&#39;
+
+shop/tax.py:11: TypeError
+_______________________ test_total_with_tax[200.0-220.0] _______________________
+
+amount = 200.0, expected_total = 220.0
+
+    @pytest.mark.parametrize(&#39;amount, expected_total&#39;, [
+        (100.00, 110.00),
+        (200.00, 220.00),
+        (50.00, 55.00),
+    ])
+    def test_total_with_tax(amount, expected_total):
+&gt;       assert total_with_tax(amount) == expected_total
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_repofix_24.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+shop/tax.py:15: in total_with_tax
+    return amount + tax_for(amount, rate)
+                    ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+amount = 200.0, rate = Decimal(&#39;0.10&#39;)
+
+    def tax_for(amount: Decimal, rate: Decimal = DEFAULT_RATE) -&gt; Decimal:
+        if amount &lt; 0:
+            raise ValueError(&#34;amount cannot be negative&#34;)
+&gt;       return (amount * rate).quantize(Decimal(&#34;0.01&#34;), rounding=ROUND_HALF_UP)
+                ^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: &#39;float&#39; and &#39;decimal.Decimal&#39;
+
+shop/tax.py:11: TypeError
+________________________ test_total_with_tax[50.0-55.0] ________________________
+
+amount = 50.0, expected_total = 55.0
+
+    @pytest.mark.parametrize(&#39;amount, expected_total&#39;, [
+        (100.00, 110.00),
+        (200.00, 220.00),
+        (50.00, 55.00),
+    ])
+    def test_total_with_tax(amount, expected_total):
+&gt;       assert total_with_tax(amount) == expected_total
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_repofix_24.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+shop/tax.py:15: in total_with_tax
+    return amount + tax_for(amount, rate)
+                    ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+amount = 50.0, rate = Decimal(&#39;0.10&#39;)
+
+    def tax_for(amount: Decimal, rate: Decimal = DEFAULT_RATE) -&gt; Decimal:
+        if amount &lt; 0:
+            raise ValueError(&#34;amount cannot be negative&#34;)
+&gt;       return (amount * rate).quantize(Decimal(&#34;0.01&#34;), rounding=ROUND_HALF_UP)
+                ^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for *: &#39;float&#39; and &#39;decimal.Decimal&#39;
+
+shop/tax.py:11: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_repofix_24.py::test_tax_rate[100.0-10.0] - TypeError: unsup...
+FAILED tests/test_repofix_24.py::test_tax_rate[200.0-20.0] - TypeError: unsup...
+FAILED tests/test_repofix_24.py::test_tax_rate[50.0-5.0] - TypeError: unsuppo...
+FAILED tests/test_repofix_24.py::test_total_with_tax[100.0-110.0] - TypeError...
+FAILED tests/test_repofix_24.py::test_total_with_tax[200.0-220.0] - TypeError...
+FAILED tests/test_repofix_24.py::test_total_with_tax[50.0-55.0] - TypeError: ...
+6 failed in 0.06s
+</pre></details></td>
+        <td class="num mono">1598</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">3</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">finish</td>
+        <td class="mono args">{"summary": "The test fails because the tax calculation uses floats instead of Decimal, leading to type errors."}</td>
+        <td><details><summary class="mono">finished</summary><pre>finished</pre></details></td>
+        <td class="num mono">2839</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  
+</section>
+</div>
+</main>
+  
+</body>
+</html>

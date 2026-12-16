@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run 4 · RepoFix</title>
+  <link rel="stylesheet" href="/repofix/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/repofix/">RepoFix</a>
+    <nav>
+      
+      <a href="/repofix/" aria-current="page">Runs</a>
+      
+      <a href="/repofix/jobs.html">Jobs</a>
+      
+      <a href="/repofix/policy.html">Policy</a>
+      
+      <a href="/repofix/benchmark.html">Benchmark</a>
+      
+    </nav>
+  </header>
+  <div class="snapshot">Read-only snapshot of the RepoFix dashboard, built 2026-12-16 from real runs. Runs 1–99: live GitHub App runs on repofix-demo. Runs 101+: benchmark runs, where GitHub is simulated. Nothing here can start a run. <a href="https://github.com/deepanshu-chauhan07/repofix">Source on GitHub</a>.</div><main>
+<p class="crumbs"><a href="/repofix/">Runs</a> / 4</p>
+<h1><span class="mono">#1</span> Discount applied twice when cart has a bundle item</h1>
+<div id="live" data-stream="/runs/4/stream" data-partial="/runs/4/live">
+<p class="runhead"><span class="state state-good">VERIFIED</span>
+  · fix
+  · <span class="mono">fake</span> · <span class="mono">36s</span>
+  · <span class="muted">no PR</span>
+  </p>
+<dl class="facts">
+  <div><dt>Type</dt><dd>fix</dd></div>
+  <div><dt>State</dt><dd><span class="state state-good">VERIFIED</span></dd></div>
+  <div><dt>Reason</dt><dd>all proof checks passed (no PR mode)</dd></div>
+  <div><dt>Repo</dt><dd class="mono"><a href="https://github.com/deepanshu-chauhan07/repofix-demo/issues/1">deepanshu-chauhan07/repofix-demo</a></dd></div>
+  <div><dt>Base</dt><dd class="mono">3efcd022b6</dd></div>
+  <div><dt>Model</dt><dd class="mono">fake</dd></div>
+  <div><dt>Tokens</dt><dd class="mono">0</dd></div>
+  <div><dt>Duration</dt><dd class="mono">36s</dd></div>
+  <div><dt>Pull request</dt><dd class="mono">none</dd></div>
+</dl>
+
+
+
+<section>
+  <h2>Timeline</h2>
+  <table class="grid">
+    <thead><tr><th>Time (UTC)</th><th>State</th><th>Detail</th></tr></thead>
+    <tbody>
+    
+      <tr><td class="mono">15:07:48</td><td class="mono">RECEIVED</td><td>https://github.com/deepanshu-chauhan07/repofix-demo/issues/1</td></tr>
+    
+      <tr><td class="mono">15:07:48</td><td class="mono">TRIAGED</td><td>bug</td></tr>
+    
+      <tr><td class="mono">15:08:02</td><td class="mono">SANDBOX_READY</td><td>12 passing tests, 0 flaky</td></tr>
+    
+      <tr><td class="mono">15:08:11</td><td class="mono">REPRODUCED</td><td>1 assertion failure(s): tests/test_repofix_1.py::test_promoted_item_in_bundle_gets_only_bundle_discount</td></tr>
+    
+      <tr><td class="mono">15:08:18</td><td class="mono">PATCHED</td><td>2 files changed</td></tr>
+    
+      <tr><td class="mono">15:08:24</td><td class="mono">VERIFIED</td><td>all proof checks passed (no PR mode)</td></tr>
+    
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Proof gate</h2>
+  
+  <table class="grid">
+    <thead><tr><th>Check</th><th>Result</th><th>Detail</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td class="mono">frozen_test_intact</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>unchanged since reproduction</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">tests_unchanged</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>no test or test configuration changed</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">fail_to_pass</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>1 passed</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">pass_to_pass</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>12 tests still pass</td>
+      </tr>
+    
+      <tr>
+        <td class="mono">revert_check</td>
+        <td><span class="state state-good">passed</span></td>
+        <td>fails again without the fix</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  
+</section>
+
+<section>
+  <h2>Change</h2>
+  
+  <pre class="diff"><span class="meta">diff --git a/shop/cart.py b/shop/cart.py</span>
+<span class="meta">index 8ca5319..1bec320 100644</span>
+<span class="meta">--- a/shop/cart.py</span>
+<span class="meta">+++ b/shop/cart.py</span>
+<span class="hunk">@@ -50,5 +50,6 @@ class Cart:</span>
+<span class="ctx">     def total(self) -&gt; Decimal:</span>
+<span class="ctx">         total = self.subtotal()</span>
+<span class="ctx">         for line in self.lines:</span>
+<span class="del">-            total -= line.discount()</span>
+<span class="add">+            if not line.is_bundle:</span>
+<span class="add">+                total -= line.discount()</span>
+<span class="ctx">         return total - self.bundle_discount()</span>
+<span class="meta">diff --git a/tests/test_repofix_1.py b/tests/test_repofix_1.py</span>
+<span class="meta">new file mode 100644</span>
+<span class="meta">index 0000000..de91f99</span>
+<span class="meta">--- /dev/null</span>
+<span class="meta">+++ b/tests/test_repofix_1.py</span>
+<span class="hunk">@@ -0,0 +1,11 @@</span>
+<span class="add">+from decimal import Decimal</span>
+<span class="add">+</span>
+<span class="add">+from shop.cart import Cart</span>
+<span class="add">+from shop.pricing import Product</span>
+<span class="add">+</span>
+<span class="add">+</span>
+<span class="add">+def test_promoted_item_in_bundle_gets_only_bundle_discount():</span>
+<span class="add">+    cart = Cart()</span>
+<span class="add">+    cart.add(Product(&#34;MUG-01&#34;, &#34;Mug&#34;, Decimal(&#34;10.00&#34;)), 1, bundle_id=&#34;breakfast&#34;)</span>
+<span class="add">+    cart.add(Product(&#34;PLT-03&#34;, &#34;Plate&#34;, Decimal(&#34;8.00&#34;)), 1, bundle_id=&#34;breakfast&#34;)</span>
+<span class="add">+    assert cart.total() == Decimal(&#34;16.20&#34;)</span>
+</pre>
+  
+</section>
+
+<section>
+  <h2>Policy</h2>
+  <p class="muted">No policy was loaded for this run.</p>
+</section>
+
+<section>
+  <h2>Sandbox log</h2>
+  <p class="muted">No sandbox log.</p>
+</section>
+
+<section>
+  <h2>Agent steps <span class="muted">(7)</span></h2>
+  
+  <table class="grid steps">
+    <thead><tr><th class="num">#</th><th>Phase</th><th>Tool</th><th>Arguments</th><th>Result</th><th class="num">Tokens</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td class="num mono">1</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">read_file</td>
+        <td class="mono args">{"path": "shop/cart.py"}</td>
+        <td><details><summary class="mono">1: &#34;&#34;&#34;Shopping cart: lines, bundles and totals.</summary><pre>1: &#34;&#34;&#34;Shopping cart: lines, bundles and totals.
+2: 
+3: A bundle is a set of lines sold together. Bundle lines get the bundle discount instead of
+4: their own product promotion, so a customer never gets both on the same item.
+5: &#34;&#34;&#34;
+6: 
+7: from dataclasses import dataclass, field
+8: from decimal import Decimal
+9: 
+10: from shop.pricing import Product, percent_of, promotion_percent
+11: 
+12: BUNDLE_DISCOUNT_PERCENT = Decimal(&#34;10&#34;)
+13: 
+14: 
+15: @dataclass
+16: class CartLine:
+17:     product: Product
+18:     qty: int
+19:     bundle_id: str | None = None
+20: 
+21:     @property
+22:     def is_bundle(self) -&gt; bool:
+23:         return self.bundle_id is not None
+24: 
+25:     @property
+26:     def amount(self) -&gt; Decimal:
+27:         return self.product.price * self.qty
+28: 
+29:     def discount(self) -&gt; Decimal:
+30:         &#34;&#34;&#34;The product&#39;s own promotion for this line.&#34;&#34;&#34;
+31:         return percent_of(self.amount, promotion_percent(self.product.sku))
+32: 
+33: 
+34: @dataclass
+35: class Cart:
+36:     lines: list[CartLine] = field(default_factory=list)
+37: 
+38:     def add(self, product: Product, qty: int = 1, bundle_id: str | None = None) -&gt; None:
+39:         if qty &lt;= 0:
+40:             raise ValueError(&#34;quantity must be positive&#34;)
+41:         self.lines.append(CartLine(product, qty, bundle_id))
+42: 
+43:     def subtotal(self) -&gt; Decimal:
+44:         return sum((line.amount for line in self.lines), Decimal(&#34;0&#34;))
+45: 
+46:     def bundle_discount(self) -&gt; Decimal:
+47:         bundle_amount = sum((line.amount for line in self.lines if line.is_bundle), Decimal(&#34;0&#34;))
+48:         return percent_of(bundle_amount, BUNDLE_DISCOUNT_PERCENT)
+49: 
+50:     def total(self) -&gt; Decimal:
+51:         total = self.subtotal()
+52:         for line in self.lines:
+53:             total -= line.discount()
+54:         return total - self.bundle_discount()</pre></details></td>
+        <td class="num mono"></td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">2</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">write_test</td>
+        <td class="mono args">{"content": "from decimal import Decimal\n\nfrom shop.cart import Cart\nfrom shop.pricing import Product\n\n\ndef test_promoted_item_in_bundle_gets_only_bundle_discount():\n    cart = Cart()\n    cart.add(Product(\"MUG-01\", \"Mug\", Decimal(\"10.00\")), 1, bundle_id=\"breakfast\")\n    cart.add(Product(\"PLT-03\", \"Plate\", Decimal(\"8.00\")), 1, bundle_id=\"breakfast\")\n    assert cart.total() == Decimal(\"16.20\")\n"}</td>
+        <td><details><summary class="mono">wrote tests/test_repofix_1.py (11 lines)</summary><pre>wrote tests/test_repofix_1.py (11 lines)</pre></details></td>
+        <td class="num mono"></td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">3</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">run_tests</td>
+        <td class="mono args">{}</td>
+        <td><details><summary class="mono">passed: 12, failed: 1</summary><pre>passed: 12, failed: 1
+FAILED tests/test_repofix_1.py::test_promoted_item_in_bundle_gets_only_bundle_discount
+--- output (tail) ---
+........F....                                                            [100%]
+=================================== FAILURES ===================================
+____________ test_promoted_item_in_bundle_gets_only_bundle_discount ____________
+
+    def test_promoted_item_in_bundle_gets_only_bundle_discount():
+        cart = Cart()
+        cart.add(Product(&#34;MUG-01&#34;, &#34;Mug&#34;, Decimal(&#34;10.00&#34;)), 1, bundle_id=&#34;breakfast&#34;)
+        cart.add(Product(&#34;PLT-03&#34;, &#34;Plate&#34;, Decimal(&#34;8.00&#34;)), 1, bundle_id=&#34;breakfast&#34;)
+&gt;       assert cart.total() == Decimal(&#34;16.20&#34;)
+E       AssertionError: assert Decimal(&#39;14.20&#39;) == Decimal(&#39;16.20&#39;)
+E        +  where Decimal(&#39;14.20&#39;) = total()
+E        +    where total = Cart(lines=[CartLine(product=Product(sku=&#39;MUG-01&#39;, name=&#39;Mug&#39;, price=Decimal(&#39;10.00&#39;)), qty=1, bundle_id=&#39;breakfast&#39;), CartLine(product=Product(sku=&#39;PLT-03&#39;, name=&#39;Plate&#39;, price=Decimal(&#39;8.00&#39;)), qty=1, bundle_id=&#39;breakfast&#39;)]).total
+E        +  and   Decimal(&#39;16.20&#39;) = Decimal(&#39;16.20&#39;)
+
+tests/test_repofix_1.py:11: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_repofix_1.py::test_promoted_item_in_bundle_gets_only_bundle_discount
+1 failed, 12 passed in 0.20s
+</pre></details></td>
+        <td class="num mono"></td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">4</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">finish</td>
+        <td class="mono args">{"summary": "A bundle containing a promoted mug totals 14.20 instead of 16.20."}</td>
+        <td><details><summary class="mono">finished</summary><pre>finished</pre></details></td>
+        <td class="num mono"></td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">5</td>
+        <td class="mono">fix</td>
+        <td class="mono">edit_file</td>
+        <td class="mono args">{"new": "        for line in self.lines:\n            if not line.is_bundle:\n                total -= line.discount()\n", "old": "        for line in self.lines:\n            total -= line.discount()\n", "path": "shop/cart.py"}</td>
+        <td><details><summary class="mono">edited shop/cart.py</summary><pre>edited shop/cart.py</pre></details></td>
+        <td class="num mono"></td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">6</td>
+        <td class="mono">fix</td>
+        <td class="mono">run_tests</td>
+        <td class="mono args">{}</td>
+        <td><details><summary class="mono">passed: 13, failed: 0</summary><pre>passed: 13, failed: 0
+--- output (tail) ---
+.............                                                            [100%]
+13 passed in 0.15s
+</pre></details></td>
+        <td class="num mono"></td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">7</td>
+        <td class="mono">fix</td>
+        <td class="mono">finish</td>
+        <td class="mono args">{"root_cause": "Cart.total subtracted every line\u0027s own promotion, including bundle lines, which then got the bundle discount as well.", "summary": "Skip the product promotion for bundle lines in Cart.total."}</td>
+        <td><details><summary class="mono">finished</summary><pre>finished</pre></details></td>
+        <td class="num mono"></td>
+      </tr>
+    
+    </tbody>
+  </table>
+  
+</section>
+</div>
+</main>
+  
+</body>
+</html>

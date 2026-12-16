@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run 120 · RepoFix</title>
+  <link rel="stylesheet" href="/repofix/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/repofix/">RepoFix</a>
+    <nav>
+      
+      <a href="/repofix/" aria-current="page">Runs</a>
+      
+      <a href="/repofix/jobs.html">Jobs</a>
+      
+      <a href="/repofix/policy.html">Policy</a>
+      
+      <a href="/repofix/benchmark.html">Benchmark</a>
+      
+    </nav>
+  </header>
+  <div class="snapshot">Read-only snapshot of the RepoFix dashboard, built 2026-12-16 from real runs. Runs 1–99: live GitHub App runs on repofix-demo. Runs 101+: benchmark runs, where GitHub is simulated. Nothing here can start a run. <a href="https://github.com/deepanshu-chauhan07/repofix">Source on GitHub</a>.</div><main>
+<p class="crumbs"><a href="/repofix/">Runs</a> / 120</p>
+<h1><span class="mono">#19</span> Parcel weights in pounds are wrong</h1>
+<div id="live" data-stream="/runs/120/stream" data-partial="/runs/120/live">
+<p class="runhead"><span class="state state-warning">NEEDS_HUMAN</span>
+  · fix
+  · <span class="mono">ollama-qwen2.5-coder-7b</span> · <span class="mono">7m 34s</span>
+  · <span class="muted">no PR</span>
+  <br><span class="muted">no fix was produced (agent stopped: no_tool_call)</span></p>
+<dl class="facts">
+  <div><dt>Type</dt><dd>fix</dd></div>
+  <div><dt>State</dt><dd><span class="state state-warning">NEEDS_HUMAN</span></dd></div>
+  <div><dt>Reason</dt><dd>no fix was produced (agent stopped: no_tool_call)</dd></div>
+  <div><dt>Repo</dt><dd class="mono"><a href="https://github.com/deepanshu-chauhan07/repofix-demo/issues/19">deepanshu-chauhan07/repofix-demo</a></dd></div>
+  <div><dt>Base</dt><dd class="mono">74153478a6</dd></div>
+  <div><dt>Model</dt><dd class="mono">ollama-qwen2.5-coder-7b</dd></div>
+  <div><dt>Tokens</dt><dd class="mono">16,241</dd></div>
+  <div><dt>Duration</dt><dd class="mono">7m 34s</dd></div>
+  <div><dt>Pull request</dt><dd class="mono">none</dd></div>
+</dl>
+
+
+
+<section>
+  <h2>Timeline</h2>
+  <table class="grid">
+    <thead><tr><th>Time (UTC)</th><th>State</th><th>Detail</th></tr></thead>
+    <tbody>
+    
+      <tr><td class="mono">23:21:10</td><td class="mono">RECEIVED</td><td>https://github.com/deepanshu-chauhan07/repofix-demo/issues/19</td></tr>
+    
+      <tr><td class="mono">23:21:26</td><td class="mono">TRIAGED</td><td>bug</td></tr>
+    
+      <tr><td class="mono">23:21:29</td><td class="mono">SANDBOX_READY</td><td>46 passing tests, 0 flaky</td></tr>
+    
+      <tr><td class="mono">23:24:12</td><td class="mono">REPRODUCED</td><td>1 assertion failure(s): tests/test_repofix_19.py::test_kg_to_lb[10-22.05]</td></tr>
+    
+      <tr><td class="mono">23:28:44</td><td class="mono">NEEDS_HUMAN</td><td>no fix was produced (agent stopped: no_tool_call)</td></tr>
+    
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Proof gate</h2>
+  <p class="muted">The proof gate did not run.</p>
+</section>
+
+<section>
+  <h2>Change</h2>
+  <p class="muted">No change was produced.</p>
+</section>
+
+<section>
+  <h2>Policy</h2>
+  
+  <p>Source: .repofix.yml at 7415347</p>
+  <table class="grid kv">
+  <tbody>
+  
+    <tr><td class="mono">allowed_paths</td><td class="mono">shop/</td></tr>
+  
+    <tr><td class="mono">blocked_paths</td><td class="mono">.github/</td></tr>
+  
+    <tr><td class="mono">max_files_changed</td><td class="mono">3</td></tr>
+  
+    <tr><td class="mono">test_command</td><td class="mono">pytest -q</td></tr>
+  
+    <tr><td class="mono">budget</td><td class="mono">25 steps, 150,000 tokens, 15 min</td></tr>
+  
+    <tr><td class="mono">review_rounds</td><td class="mono">2</td></tr>
+  
+  </tbody>
+</table>
+  
+</section>
+
+<section>
+  <h2>Sandbox log</h2>
+  <pre class="log">23:21:26 policy: .repofix.yml at 7415347
+23:21:26 sandbox: repofix-sbx-13d9547bdf6c
+23:21:29 baseline: 46 stable, 0 flaky
+</pre>
+</section>
+
+<section>
+  <h2>Agent steps <span class="muted">(5)</span></h2>
+  
+  <table class="grid steps">
+    <thead><tr><th class="num">#</th><th>Phase</th><th>Tool</th><th>Arguments</th><th>Result</th><th class="num">Tokens</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td class="num mono">1</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">write_test</td>
+        <td class="mono args">{"content": "import pytest\nfrom shop.units import kg_to_lb\n\n@pytest.mark.parametrize(\u0027kg, expected\u0027, [\n    (10, 22.05),\n])\ndef test_kg_to_lb(kg, expected):\n    assert kg_to_lb(kg) == expected\n"}</td>
+        <td><details><summary class="mono">wrote tests/test_repofix_19.py (8 lines)</summary><pre>wrote tests/test_repofix_19.py (8 lines)</pre></details></td>
+        <td class="num mono">1446</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">2</td>
+        <td class="mono">reproduce</td>
+        <td class="mono">run_tests</td>
+        <td class="mono args">{"targets": ["tests/test_repofix_19.py"]}</td>
+        <td><details><summary class="mono">passed: 0, failed: 1</summary><pre>passed: 0, failed: 1
+FAILED tests/test_repofix_19.py::test_kg_to_lb[10-22.05]
+--- output (tail) ---
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________________ test_kg_to_lb[10-22.05] ____________________________
+
+kg = 10, expected = 22.05
+
+    @pytest.mark.parametrize(&#39;kg, expected&#39;, [
+        (10, 22.05),
+    ])
+    def test_kg_to_lb(kg, expected):
+&gt;       assert kg_to_lb(kg) == expected
+E       AssertionError: assert Decimal(&#39;22.00&#39;) == 22.05
+E        +  where Decimal(&#39;22.00&#39;) = kg_to_lb(10)
+
+tests/test_repofix_19.py:8: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_repofix_19.py::test_kg_to_lb[10-22.05] - AssertionError: as...
+1 failed in 0.04s
+</pre></details></td>
+        <td class="num mono">1518</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">3</td>
+        <td class="mono">fix</td>
+        <td class="mono">edit_file</td>
+        <td class="mono args">{"new": "return round(kg * 2.20462, 2)", "old": "return kg * 2.20462", "path": "shop/units.py"}</td>
+        <td><details><summary class="mono">ERROR: `old` must appear exactly once in shop/units.py; found 0 times</summary><pre>ERROR: `old` must appear exactly once in shop/units.py; found 0 times</pre></details></td>
+        <td class="num mono">1643</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">4</td>
+        <td class="mono">fix</td>
+        <td class="mono">edit_file</td>
+        <td class="mono args">{"new": "return round(kg * 2.20462, 2)", "old": "def kg_to_lb(kg):\\n    return kg * 2.20462", "path": "shop/units.py"}</td>
+        <td><details><summary class="mono">ERROR: `old` must appear exactly once in shop/units.py; found 0 times</summary><pre>ERROR: `old` must appear exactly once in shop/units.py; found 0 times</pre></details></td>
+        <td class="num mono">1739</td>
+      </tr>
+    
+      <tr>
+        <td class="num mono">5</td>
+        <td class="mono">fix</td>
+        <td class="mono">edit_file</td>
+        <td class="mono args">{"new": "return round(kg * 2.20462, 2)", "old": "def kg_to_lb(kg):\\n    return kg * 2.20462", "path": "shop/units.py"}</td>
+        <td><details><summary class="mono">ERROR: `old` must appear exactly once in shop/units.py; found 0 times</summary><pre>ERROR: `old` must appear exactly once in shop/units.py; found 0 times</pre></details></td>
+        <td class="num mono">1841</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  
+</section>
+</div>
+</main>
+  
+</body>
+</html>
